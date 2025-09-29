@@ -1,0 +1,43 @@
+.background {
+    background-image: url('../public/img/background/background.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.background_side_left {
+    position: absolute;
+    top: 0;
+    width: 50vw;
+    height: 100%;
+    background-size: 1px calc(var(--container-max-width) * 4096 / 2630);
+    z-index: -10;
+    background-repeat: repeat-x;
+    right: 50%;
+    background-image: url('../public/img/background/background-left.png');
+}
+
+.background_side_right {
+    position: absolute;
+    top: 0;
+    width: 50vw;
+    height: 100%;
+    background-size: 1px calc(var(--container-max-width) * 4096 / 2630);
+    z-index: -10;
+    background-repeat: repeat-x;
+    left: 50%;
+    background-image: url('../public/img/background/background-right.png');
+}
+
+.background_container {
+    position: relative;
+}
+
+.waves {
+    background-image: url('../public/img/background/back_img.png');
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+}
