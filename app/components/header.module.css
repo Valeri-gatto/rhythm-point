@@ -1,0 +1,186 @@
+.header {
+    background-color: var(--blck-900);
+    font-size: var(--fs-500);
+    padding: 1.5rem;
+    z-index: 3;
+    max-height: 80px;
+    width: 100%;
+    position: relative;
+}
+
+.header_position {
+    width: 100%;
+    position: relative;
+}
+
+.tags {
+    padding: 0.15em 0.73em;
+}
+
+.tags_active {
+    padding: 0.15em 0.73em;
+    border-radius: 32px;
+    background: var(--wht-700);
+}
+
+.burger_icon {
+    width: 1.7rem;
+    height: 1.2rem;
+    /* background-size: cover; */
+    background-color: var(--blck-900);
+    border: none;
+    cursor: pointer;
+}
+
+.burger_menu {
+    flex-direction: column;
+    padding: 1em 2.5em;
+    position: absolute;
+    justify-content: space-around;
+    animation: burger_menu_slide 100ms forwards;
+    transform: translateY(-100%);
+    right: 0;
+    background-color: var(--blck-900);
+    z-index: 2;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 2px 2px 5px var(--wht-800), -2px 0px 5px var(--wht-800);
+}
+
+@keyframes burger_menu_slide {
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@media screen and (max-width: 35rem) {
+    @keyframes burger_menu_slide {
+        100% {
+            transform: translateY(0%);
+        }
+    }
+
+    .burger_menu {
+        width: 100%;
+        transform: translateY(-100%);
+        top: 0;
+    }
+}
+
+.icon_close {
+    width: 1.4rem;
+    aspect-ratio: 1;
+    cursor: pointer;
+    /* background-image: url(../../assets/icons/cancel.svg);
+    background-size: contain; */
+    padding: 0;
+    background-color: inherit;
+    border: none;
+}
+
+.choose_city {
+    position: absolute;
+    right: 0;
+    top: 0;
+    justify-content: stretch;
+    /* мейби space-around */
+    align-items: flex-start;
+    min-width: 340px;
+    background-color: var(--blck-900);
+    z-index: 2;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 2px 2px 5px var(--wht-800), -2px 0px 5px var(--wht-800);
+    height: min(400px, calc(100vh - var(--headerHeight)));
+    padding: 1em 2.5em;
+    animation: burger_menu_slide 100ms forwards;
+    transform: translateY(-100%);
+}
+
+.choose_city_container {
+    padding: 1em;
+    gap: var(--gap-s);
+    border-bottom: 1px var(--wht-600) solid;
+    width: 100%;
+}
+
+.choose_city_input {
+    border-radius: 1.6rem;
+    background: var(--wht-600);
+    backdrop-filter: blur(10px);
+    padding: 0.36em 0.72em;
+}
+
+.choose_city_list {
+    overflow-y: scroll;
+    gap: var(--gap-s);
+    align-self: stretch;
+    padding-top: 1em;
+    padding-left: 1em;
+}
+
+.choose_city_list::-webkit-scrollbar {
+    background-color: var(--wht-700);
+    width: 5px;
+}
+
+.choose_city_list::-webkit-scrollbar-button {
+    display: none;
+}
+
+.choose_city_list::-webkit-scrollbar-thumb {
+    background-color: var(--wht-900);
+}
+
+.chose_city_list_item {
+    cursor: pointer;
+}
+
+.chose_city_list_item:hover {
+    font-weight: 700;
+}
+
+.location_btn {
+    cursor: pointer;
+    position: relative;
+    padding-left: var(--city-marker-padding);
+    margin-left: calc(var(--city-marker-padding) + var(--city-marker-width));
+}
+
+.location_btn:hover {
+    border-bottom: dotted 2px var(--wht-900);
+}
+
+/* .header__location_btn::before {
+    position: absolute;
+    content: '';
+    background-image: url('../../assets/icons/place.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: .1em;
+    right: 100%;
+    width: var(--city-marker-width);
+    height: 1em;
+} */
+
+.confirm_city {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 1.3em;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--gap-m);
+    width: 380px;
+    background-color: var(--blck-900);
+    z-index: 100;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 2px 2px 5px var(--wht-800), -2px 0px 5px var(--wht-800);
+}
+
+.confirm_city_buttons {
+    width: 100%;
+    gap: var(--gap-s);
+}
+
+.confirm_city_buttons>* {
+    flex: 2 1 50%;
+}

@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from "next"
+import "./globals.css"
 import { Cormorant_Infant, Comfortaa } from "next/font/google"
 import styles from "@/app/layout.module.css"
+import Header from "./components/Header";
 
 export const metadata: Metadata = {
   title: "Music",
@@ -20,7 +21,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${cormorant.className} ${comfortaa.variable}`}>
         <div className="container">
-          <header></header>
+          <Header />
           <div className={styles.background_container}>
             <div className={styles.background_side_left}></div>
             <div className={styles.background_side_right}></div>

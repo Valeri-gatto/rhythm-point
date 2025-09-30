@@ -167,6 +167,15 @@ a:hover {
     font-weight: 700;
 }
 
+.gap_l {
+    gap: var(--gap-l);
+}
+
+.flex {
+    display: flex;
+    gap: var(--gap-m);
+}
+
 .flex_sb {
     display: flex;
     justify-content: space-between;
@@ -213,6 +222,39 @@ a:hover {
 
 .invalid_data {
     background-color: var(--rd-800) !important;
+}
+
+.button {
+    padding: 0.36em 1.45em;
+    border-radius: 1.6em;
+    background-color: var(--wht-600);
+    font-family: Vela;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: var(--wht-700);
+}
+
+.button:active {
+    background-color: var(--wht-800);
+}
+
+.button_active {
+    background-color: var(--prpl-700);
+}
+
+.button_active:hover {
+    background-color: var(--prpl-800);
+}
+
+.button_active:active {
+    background-color: var(--prpl-900);
+}
+
+.button:disabled {
+    background-color: var(--wht-600);
+    cursor: inherit;
 }
 
 /* .page_not_found {
