@@ -6,6 +6,7 @@
     max-height: 80px;
     width: 100%;
     position: relative;
+    border-bottom: white 1px solid;
 }
 
 .header_position {
@@ -43,7 +44,7 @@
     background-color: var(--blck-900);
     z-index: 2;
     border-radius: 0 0 16px 16px;
-    box-shadow: 2px 2px 5px var(--wht-800), -2px 0px 5px var(--wht-800);
+    outline: white 1px solid;
 }
 
 @keyframes burger_menu_slide {
@@ -81,17 +82,17 @@
     position: absolute;
     right: 0;
     top: 0;
-    justify-content: stretch;
+    /* justify-content: stretch; */
     /* мейби space-around */
     align-items: flex-start;
     min-width: 340px;
     background-color: var(--blck-900);
     z-index: 2;
     border-radius: 0 0 16px 16px;
-    box-shadow: 2px 2px 5px var(--wht-800), -2px 0px 5px var(--wht-800);
+    outline: white 1px solid;
     height: min(400px, calc(100vh - var(--headerHeight)));
     padding: 1em 2.5em;
-    animation: burger_menu_slide 100ms forwards;
+    animation: burger_menu_slide 200ms ease-in-out forwards;
     transform: translateY(-100%);
 }
 
@@ -138,28 +139,22 @@
     font-weight: 700;
 }
 
+.location_btn_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-s);
+    width: 250px;
+}
+
 .location_btn {
     cursor: pointer;
-    position: relative;
-    padding-left: var(--city-marker-padding);
-    margin-left: calc(var(--city-marker-padding) + var(--city-marker-width));
+    padding: 0;
 }
 
 .location_btn:hover {
-    border-bottom: dotted 2px var(--wht-900);
+    text-decoration: underline var(--wht-900) 2px dotted;
 }
-
-/* .header__location_btn::before {
-    position: absolute;
-    content: '';
-    background-image: url('../../assets/icons/place.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    top: .1em;
-    right: 100%;
-    width: var(--city-marker-width);
-    height: 1em;
-} */
 
 .confirm_city {
     position: absolute;
@@ -173,7 +168,7 @@
     background-color: var(--blck-900);
     z-index: 100;
     border-radius: 0 0 16px 16px;
-    box-shadow: 2px 2px 5px var(--wht-800), -2px 0px 5px var(--wht-800);
+    outline: white 1px solid;
 }
 
 .confirm_city_buttons {

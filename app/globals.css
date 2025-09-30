@@ -34,8 +34,6 @@
     --icon-footer-size: 24px;
     --headerHeight: clamp(56px, 5vh + .5rem, 80px);
     --flex-menu-width: 15rem;
-    --city-marker-padding: .3em;
-    --city-marker-width: .7em;
     --container-max-width: 1440px;
     --pad-page: clamp(1rem, 4vw, 7rem);
     --size-btn-slider: 55px;
@@ -125,6 +123,13 @@ a:hover {
     text-decoration: underline var(--wht-900) 1px;
 }
 
+/* -----------------------------Font--------------------------------------------- */
+h1,
+h2 {
+    font-family: var(--font-south);
+    font-weight: 700;
+}
+
 
 /* ----------------------------Common class-------------------------------------- */
 .container {
@@ -165,6 +170,10 @@ a:hover {
 .link_active {
     color: var(--wht-900);
     font-weight: 700;
+}
+
+.gap_s {
+    gap: var(--gap-s);
 }
 
 .gap_l {

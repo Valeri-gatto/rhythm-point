@@ -8,7 +8,7 @@ export default function ConfirmCityMenu({ city, change, confirm }: ConfirmCityMe
             <span>
                 Ваш город {city}?
             </span>
-            <div className={`${styles.confirm_city_buttons} flex_column`}>
+            <div className={`${styles.confirm_city_buttons} flex`}>
                 <Button text="Да" active={true} onClick={() => confirm()} />
                 <Button text="Сменить" active={false} onClick={() => change()} />
             </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { createRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import styles from "@/app/components/header.module.css"
@@ -29,9 +29,9 @@ export default function Header() {
         setShownSelectCityMenu(true);
         confirmationNotNeeded();
     }
-    const btnEl = useRef<HTMLButtonElement | null>(null);
+    const btnEl = createRef<HTMLButtonElement>();
     const tags = <Tags activePath={pathname} />;
-    const locationBtn = <div className="flex">
+    const locationBtn = <div className={styles.location_btn_container}>
         <Image src={place} alt="location_img" />
         <button ref={btnEl} className={`${styles.location_btn} bold`} onClick={() => { setShownSelectCityMenu(!shownSelectCityMenu); confirmationNotNeeded(); }}>{selectedCity.city}</button>
     </div>;
@@ -42,5 +42,7 @@ export default function Header() {
     </>
 
 
-    return <NavBar tags={tags} locationBtn={locationBtn} subHeaderMenus={subHeaderMenus} />
+    return (<header>
+        <NavBar tags={tags} locationBtn={locationBtn} subHeaderMenus={subHeaderMenus} />
+    </header>)
 }

@@ -1,7 +1,7 @@
 import { StaticImageData } from "next/image"
-import { JSX } from "react"
+import { JSX, ReactElement } from "react"
 
-export type Info = {
+export type EventInfo = {
     id: string,
     back_img: StaticImageData,
     genre_name: string,
@@ -35,7 +35,7 @@ export type ConfirmCityMenuProps = {
 export type SelectCityMenuProps = {
     city: string,
     setSelected: (n: number | null) => void,
-    btnRef: React.RefObject<HTMLButtonElement>
+    btnRef: React.RefObject<HTMLButtonElement | null>
 }
 
 export type ButtonProps = {
@@ -43,4 +43,42 @@ export type ButtonProps = {
     active: boolean,
     disabled?: boolean,
     onClick: () => void
+}
+
+export type FooterStructure = {
+    name: string,
+    value: ReactElement,
+}
+
+export type AllGenres = "pop" | "rock" | "hiphop" | "jazz" | "folk" | "classical" | "blues" | "techno";
+export type AllRusGenres = "Поп" | "Рок" | "Хип-хоп" | "Джаз" | "Фолк" | "Классика" | "Блюз" | "Техно";
+export type AllRusEvents = "Концерты" | "Фестивали" | "Премии" | "Конкурсы" | "Лекции";
+
+export type History = {
+    year: number,
+    header: string,
+    text: string,
+    img1: StaticImageData,
+    img2: StaticImageData,
+}
+
+export type Popular = {
+    cover: StaticImageData,
+    song: string,
+    singer: string,
+}
+
+export type Playlist = {
+    album: StaticImageData,
+    name: string,
+    author: string,
+    time: string,
+}
+
+export type GenrePageInfo = {
+    name: string,
+    img: StaticImageData,
+    history: History[],
+    albums: Popular[],
+    hits: Playlist[],
 }

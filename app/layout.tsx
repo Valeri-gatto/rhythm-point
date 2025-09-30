@@ -1,16 +1,36 @@
 import type { Metadata } from "next"
 import "./globals.css"
-import { Cormorant_Infant, Comfortaa } from "next/font/google"
+import localFont from "next/font/local"
 import styles from "@/app/layout.module.css"
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
   title: "Music",
   description: "Music website",
 };
 
-export const cormorant = Cormorant_Infant({ weight: "500" });
-export const comfortaa = Comfortaa({ weight: "700", variable: '--font-title' });
+const font_south = localFont({
+  src: "../public/fonts/South/South.woff2",
+  variable: "--font-south"
+})
+
+const font_vela = localFont({
+  src: [
+    {
+      path: "../public/fonts/VelaSans/Static/Web/VelaSans-Regular.woff",
+      weight: "400",
+    },
+    {
+      path: "../public/fonts/VelaSans/Static/Web/VelaSans-Bold.woff",
+      weight: "700",
+    },
+    {
+      path: "../public/fonts/VelaSans/Static/Web/VelaSans-ExtraLight.woff",
+      weight: "300",
+    },
+  ]
+})
 
 export default function RootLayout({
   children,
@@ -19,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.className} ${comfortaa.variable}`}>
+      <body className={`${font_vela.className} ${font_south.variable}`}>
         <div className="container">
           <Header />
           <div className={styles.background_container}>
@@ -30,7 +50,7 @@ export default function RootLayout({
               {children}
             </div>
           </div>
-          <footer></footer>
+          <Footer />
         </div>
       </body >
     </html >

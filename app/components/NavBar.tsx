@@ -24,19 +24,19 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
 
     return (
         <>
-            <header className={`${styles.header} flex_sb`}>
+            <nav className={`${styles.header} flex_sb`}>
                 <Image src={logo} className="logo" alt="logo" />
                 {
                     size === "PC" ?
                         <>
-                            <div className="flex_sb gap-l">
+                            <div className="flex_sb gap_l">
                                 {tags}
                             </div>
                             {locationBtn}
                         </>
                         : <Image src={burger} className={styles.burger_icon} onClick={handleClick} alt="burger_icon" />
                 }
-            </header >
+            </nav >
             <div className={styles.header_position}>
                 {showMenu &&
                     <div className={`${styles.burger_menu} flex_sb gap_l`}>
