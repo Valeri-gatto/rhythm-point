@@ -1,6 +1,10 @@
+import Image from "next/image"
 import styles from "@/app/components/genres.module.css"
 import { genre_page_info } from "@/app/data/genres"
-import Image from "next/image";
+import GenreHistory from "@/app/components/GenreHistory"
+import Albums from "@/app/components/Albums"
+import Hits from "@/app/components/Hits"
+import EventsCarousel from "@/app/components/EventsCarousel"
 
 export default function AboutGenrePage() {
     // в рамках демо рассмотрена только страница в жанре "поп", в проекте использовался бы хук usePathname
@@ -23,10 +27,10 @@ export default function AboutGenrePage() {
                 </div>
             </div>
             <div className={`${styles.inner} flex_column section_gap`}>
-                {/* <MusicHistory history={genre.history} />
+                <GenreHistory history={genre.history} />
                 <Albums albums={genre.albums} />
                 <Hits playlist={genre.hits} />
-                <EventsCarousel genre={'pop'} /> */}
+                <EventsCarousel genre={'pop'} />
             </div>
         </main>
     )

@@ -1,6 +1,6 @@
 import backImg from "@/public/img/events/pop.jpg"
 import Elvis1 from "@/public/img/history/Elvis1.png"
-import Elvis2 from "@/public/img/history/Elvis1.png"
+import Elvis2 from "@/public/img/history/Elvis2.png"
 import Jackson1 from "@/public/img/history/Jackson1.png"
 import Jackson2 from "@/public/img/history/Jackson2.png"
 import Spears1 from "@/public/img/history/Spears1.png"

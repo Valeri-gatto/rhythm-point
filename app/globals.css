@@ -28,7 +28,7 @@
     --gap-l: 1.5em;
     --gap-xl: 1.7em;
     --gap-xxl: 2em;
-    --gap-section: clamp(2rem, 12vh, 6rem);
+    --gap-section: clamp(2rem, 5vh, 6rem);
     --gap-section-inner: 20px;
     /* specific */
     --icon-footer-size: 24px;

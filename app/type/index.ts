@@ -75,10 +75,18 @@ export type History = {
     img2: StaticImageData,
 }
 
+export type GenreHistoryProps = {
+    history: History[]
+}
+
 export type Popular = {
     cover: StaticImageData,
     song: string,
     singer: string,
+}
+
+export type GenreAlbumsProps = {
+    albums: Popular[]
 }
 
 export type Playlist = {
@@ -86,6 +94,10 @@ export type Playlist = {
     name: string,
     author: string,
     time: string,
+}
+
+export type GenreHitsProps = {
+    playlist: Playlist[]
 }
 
 export type GenrePageInfo = {

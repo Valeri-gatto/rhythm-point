@@ -132,33 +132,24 @@
     padding: 0 var(--pad-page);
 }
 
-.about_genre__history {
-    gap: var(--gap-m);
-}
-
-.about_genre__history_years {
+.years {
     width: 100%;
-    font-family: South;
+    font-family: var(--font-south);
     color: var(--wht-800);
     font-size: var(--fs-700);
 }
 
-.about_genre__history_year:hover {
-    text-decoration: none;
+.year:hover {
     color: var(--wht-900);
+    cursor: pointer;
 }
 
-.about_genre__history_year_active {
+.year_active {
     color: var(--wht-900);
+    cursor: pointer;
 }
 
-.about_genre__history_content {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: var(--gap-m);
-}
-
-.about_genre__history_content_text {
+.content {
     border-radius: 0.73rem;
     background: var(--wht-600);
     padding: 1.27em;
@@ -166,61 +157,61 @@
     flex-basis: 70%;
 }
 
-.about_genre__history_content_text_header {
+.content_title {
     font-size: var(--fs-600);
 }
 
-.about_genre__history_content_img {
-    display: flex;
-    gap: var(--gap-m);
+.image_container {
+    flex-wrap: nowrap;
 }
 
-.about_genre__history_content_img_container {
-    height: 100%;
-}
-
-@media screen and (max-width: 45rem) {
-    .about_genre__history_content {
+@media screen and (max-width: 65rem) {
+    .content_container {
         flex-direction: column;
     }
 }
 
-.about_genre__albums {
+.image {
+    min-width: 0;
+    align-self: center;
+    width: 100%;
+    flex-shrink: 1;
+    object-fit: contain;
+}
+
+.albums {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     justify-items: center;
 }
 
 @media screen and (max-width: 45rem) {
-    .about_genre__albums {
+    .albums {
         grid-template-columns: repeat(auto-fit, minmax(50%, 1fr));
     }
 }
 
-.about_genre__album {
+.album {
     padding: 0.4em;
     max-width: 230px;
     cursor: pointer;
     gap: var(--gap-m);
+    width: 100%;
 }
 
-.about_genre__album_img {
+.album_img {
     border-radius: 1.3rem;
     object-fit: cover;
     transition: transform 0.2s ease-in-out;
+    width: 100%;
+    height: auto;
 }
 
-.about_genre__album_img:hover {
+.album_img:hover {
     transform: scale(1.07);
 }
 
-.about_genre__hits {
-    display: flex;
-    gap: var(--gap-m);
-    max-height: 585px;
-}
-
-.about_genre__hits_playlist {
+.playlist {
     flex-grow: 1;
     width: 0;
     background-color: var(--wht-600);
@@ -230,17 +221,17 @@
     max-height: 585px;
 }
 
-.about_genre__hits_card {
+.card {
     padding: .8em;
     cursor: default;
     border-radius: 1em;
 }
 
-.about_genre__hits_card:hover {
+.card:hover {
     outline: 1px var(--wht-900) solid;
 }
 
-.about_genre__hits_card_details {
+.card_info {
     display: grid;
     column-gap: var(--gap-m);
     grid-template-areas:
@@ -248,14 +239,14 @@
         'image artist';
 }
 
-.about_genre__hits_card_img {
+.card_img {
     grid-area: image;
 }
 
-.about_genre__hits_card_title {
+.card_title {
     grid-area: title;
 }
 
-.about_genre__hits_card_artist {
+.card_artist {
     grid-area: artist;
 }
