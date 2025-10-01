@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const font_south = localFont({
-  src: "../public/fonts/South/South.woff2",
+  src: "../public/fonts/South/South.woff",
   variable: "--font-south"
 })
 

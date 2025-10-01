@@ -1,4 +1,4 @@
-import { GenrePageInfo } from "../type";
+import { EventInfo } from "../type";
 import Ev1 from "@/public/img/events/event1.png"
 import Ev2 from "@/public/img/events/event2.png"
 import Ev3 from "@/public/img/events/event3.png"
@@ -15,7 +15,7 @@ function getTs(skipDays: number, hour: number, minute = 0) {
     return d.getTime() / 1000;
 }
 
-export const events: GenrePageInfo[] = [
+export const events: EventInfo[] = [
     {
         id: "melnitsa",
         back_img: Ev1,

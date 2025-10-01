@@ -90,7 +90,6 @@ ul {
 body {
     line-height: 1.5;
     min-height: 100vh;
-    font-family: Vela;
     font-size: var(--fs-400);
     background-color: var(--blck-900);
     color: var(--wht-900);
@@ -127,7 +126,6 @@ a:hover {
 h1,
 h2 {
     font-family: var(--font-south);
-    font-weight: 700;
 }
 
 
@@ -217,7 +215,7 @@ h2 {
 
 .section_header {
     text-transform: uppercase;
-    font-family: South;
+    font-family: var(--font-south);
     font-size: var(--fs-700);
     line-height: 1;
     cursor: default;
@@ -237,7 +235,7 @@ h2 {
     padding: 0.36em 1.45em;
     border-radius: 1.6em;
     background-color: var(--wht-600);
-    font-family: Vela;
+    font-family: inherit;
     cursor: pointer;
 }
 

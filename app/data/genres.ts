@@ -23,13 +23,57 @@ import hit7 from "@/public/img/hits/alb7.png"
 import hit8 from "@/public/img/hits/alb8.png"
 import hit9 from "@/public/img/hits/alb9.png"
 import hit10 from "@/public/img/hits/alb10.png"
-import { AllRusEvents, AllRusGenres, GenrePageInfo } from "@/app/type";
+import micro from "@/public/img/instruments/micro.png"
+import drum from "@/public/img/instruments/drum.png"
+import record_player from "@/public/img/instruments/record_player.png"
+import sax from "@/public/img/instruments/sax.png"
+import guitar from "@/public/img/instruments/guitar.png"
+import piano from "@/public/img/instruments/piano.png"
+import banjo from "@/public/img/instruments/banjo.png"
+import dj_console from "@/public/img/instruments/dj_console.png"
+import { AllRusEvents, AllRusGenres, GenreButton, GenrePageInfo } from "@/app/type";
 
 export const genres_list = ["pop", "rock", "hiphop", "jazz", "folk", "classical", "blues", "techno"];
 export const genres_rus_list: AllRusGenres[] = ["Поп", "Рок", "Хип-хоп", "Джаз", "Фолк", "Классика", "Блюз", "Техно"];
 export const events_rus_type: AllRusEvents[] = ["Концерты", "Фестивали", "Премии", "Конкурсы", "Лекции"];
 
-export const info: { [key in 'pop']: GenrePageInfo } = {
+export const genres: GenreButton[] = [
+    {
+        id: 'pop',
+        name: 'Поп',
+        img: micro
+    }, {
+        id: 'rock',
+        name: 'Рок',
+        img: drum,
+    }, {
+        id: 'hiphop',
+        name: 'Хип-хоп',
+        img: record_player,
+    }, {
+        id: 'jazz',
+        name: 'Джаз',
+        img: sax,
+    }, {
+        id: 'blues',
+        name: 'Блюз',
+        img: guitar,
+    }, {
+        id: 'classical',
+        name: 'Классика',
+        img: piano,
+    }, {
+        id: 'folk',
+        name: 'Фолк',
+        img: banjo,
+    }, {
+        id: 'techno',
+        name: 'Техно',
+        img: dj_console,
+    }
+]
+
+export const genrePageInfo: { [key in 'pop']: GenrePageInfo } = {
     pop: {
         name: 'Поп музыка',
         img: backImg,

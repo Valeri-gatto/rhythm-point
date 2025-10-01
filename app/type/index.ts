@@ -82,3 +82,13 @@ export type GenrePageInfo = {
     albums: Popular[],
     hits: Playlist[],
 }
+
+export type GenreButton = {
+    id: AllGenres,
+    name: string,
+    img: StaticImageData,
+}
+
+export type EventsCarouselProps = {
+    genre?: AllGenres,
+}

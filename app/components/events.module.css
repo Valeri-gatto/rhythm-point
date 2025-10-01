@@ -1,0 +1,612 @@
+.event {
+    padding: 2em var(--pad-page);
+    position: relative;
+    z-index: 1;
+}
+
+.event__calendar_month {
+    font-size: var(--fs-600);
+    text-transform: capitalize;
+}
+
+.event__calendar_container {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--event-card-gap) / 4);
+    margin: 0px calc(0px - var(--size-btn-slider) - var(--event-card-gap) / 4);
+}
+
+.event__calendar_inner {
+    display: flex;
+    align-items: end;
+    position: relative;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    font-size: var(--fs-500);
+}
+
+.event__calendar_outer_date {
+    padding-inline: .3em;
+}
+
+.event__calendar_outer_date_bg_start {
+    border-radius: 16px 0 0 16px;
+}
+
+.event__calendar_outer_date_bg_end {
+    border-radius: 0 16px 16px 0;
+}
+
+.event__calendar_outer_date_bg {
+    background-color: var(--wht-600);
+}
+
+.event__calendar_inner_date {
+    align-items: center;
+    gap: var(--gap-s);
+    border-radius: 50%;
+    padding: .5em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.event__calendar_inner_date:hover {
+    border-radius: 16px;
+    background-color: var(--wht-700);
+}
+
+.event__calendar_inner_date_selected {
+    background-color: var(--wht-800);
+    border-radius: 16px;
+}
+
+.event__calendar_inner_date_day {
+    font-size: var(--fs-600);
+}
+
+.event__calendar_inner_date_week {
+    text-transform: capitalize;
+    font-size: var(--fs-500);
+}
+
+.event__calendar_inner_date_weekend {
+    color: var(--prpl-700);
+}
+
+.event__filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+}
+
+@media screen and (min-width: 30rem) {
+    .event__filters {
+        flex-direction: row;
+    }
+}
+
+.event__filters_container {
+    position: relative;
+}
+
+.event__filters_dropdown {
+    background-color: var(--prpl-700);
+    border-radius: 1em;
+    gap: var(--gap-m);
+    padding: 0.3em 1em;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+.event__filters_dropdown:hover {
+    background-color: var(--prpl-800);
+}
+
+.event__filters_list {
+    position: absolute;
+    width: 100%;
+    background-color: var(--prpl-800);
+    border-radius: 1em;
+    padding: .8em;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 2;
+    gap: var(--gap-m);
+    line-height: 1;
+    outline: 1px solid var(--wht-900);
+}
+
+.event__filters_list_item {
+    cursor: pointer;
+}
+
+.event__filters_list_item:hover {
+    font-weight: 700;
+}
+
+.event__grid {
+    font-size: var(--fs-300);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: var(--gap-m);
+}
+
+.event__no_filters {
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-xl);
+    font-size: var(--fs-600);
+}
+
+.card {
+    width: inherit;
+    height: inherit;
+    position: relative;
+    border-radius: 1em;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.back_img {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease-in-out;
+    object-fit: cover;
+}
+
+.card:hover .back_img {
+    transform: scale(1.05);
+}
+
+.card_info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background-color: var(--wht-600);
+    padding: 1.4em;
+    align-items: start;
+}
+
+.card_info_details {
+    font-size: 0.8em;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--gap-xl);
+}
+
+.card_info_details>:first-child {
+    list-style: none;
+}
+
+.card_info_name {
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.card_info_price {
+    margin-top: 0.5em;
+}
+
+.about_event {
+    position: relative;
+    z-index: 1;
+}
+
+.about_event__header {
+    font-size: var(--fs-600);
+}
+
+.about_event__header_img_container {
+    height: 360px;
+}
+
+.about_event__header_img {
+    object-fit: cover;
+}
+
+.about_event__header_info_name {
+    font-size: var(--fs-800);
+}
+
+.about_event__header_info {
+    width: clamp(370px, 40vw, 600px);
+}
+
+@media screen and (max-width: 30rem) {
+    .about_event__header_info {
+        backdrop-filter: none;
+    }
+}
+
+.about_event__address {
+    gap: var(--gap-s);
+}
+
+.about_event__inner {
+    padding: 0 var(--pad-page) 2em var(--pad-page);
+}
+
+.about_event__address_img {
+    border-radius: 1em;
+}
+
+.about_event__buying_progress {
+    gap: var(--gap-l);
+}
+
+.about_event__buying_progress_stages {
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress_text {
+    color: var(--wht-800);
+    font-size: var(--fs-600);
+}
+
+.about_event__buying_progress_grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress_grid_sell {
+    background-color: var(--wht-600);
+    height: clamp(3px, 3vh, 11px);
+    border-radius: 1em;
+}
+
+.about_event__buying_progress_grid_sell_active {
+    background-color: var(--prpl-800);
+}
+
+.about_event__buying_progress_scene {
+    gap: var(--gap-l);
+    padding: 1.5em;
+    background-color: var(--wht-600);
+    border-radius: .5em;
+}
+
+.about_event__buying_progress_scene_prices {
+    display: flex;
+    gap: var(--gap-m);
+}
+
+.about_event__buying_progress_scene_price {
+    background-color: var(--wht-700);
+    padding: .3em .8em;
+    border-radius: 1em;
+    font-size: var(--fs-300);
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress_scene_price_color {
+    display: inline-block;
+    height: 1em;
+    width: 1em;
+    border-radius: 50%;
+}
+
+.about_event__buying_progress_seats {
+    display: grid;
+    grid-template-rows: repeat(auto-fit, minmax(10px, 1fr));
+    justify-items: center;
+    gap: var(--gap-s);
+    flex-grow: 1;
+}
+
+.about_event__buying_progress_seats_row {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: var(--fs-200);
+}
+
+.about_event__buying_progress_seat {
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+}
+
+.about_event__buying_progress_seat:hover {
+    transform: scale(1.3);
+}
+
+.about_event__buying_progress_seat.occupied {
+    background-color: var(--wht-700) !important;
+    transform: scale(1);
+    cursor: default;
+}
+
+.about_event__buying_progress_seats_selected_gap {
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress_seat.selected {
+    transform: scale(1.3);
+    position: relative;
+}
+
+.about_event__buying_progress_seat.selected::before {
+    position: absolute;
+    content: '.';
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    right: calc(50% - 2.5px);
+    bottom: calc(50% - 2.5px);
+    background-color: var(--wht-900);
+    overflow: hidden;
+}
+
+.about_event__buying_progress_seats_selected_container {
+    display: flex;
+    justify-content: start;
+    gap: var(--gap-s);
+    flex-wrap: wrap;
+}
+
+.about_event__buying_progress_seats_selected {
+    line-height: 1;
+    gap: var(--gap-s);
+    padding: 0.8em 1em;
+    background-color: var(--wht-600);
+    border-radius: .5em;
+}
+
+.about_event__buying_progress_seats_common {
+    flex-basis: 10%;
+    align-self: flex-start;
+    justify-items: flex-end;
+    flex-wrap: nowrap;
+}
+
+.about_event__buying_progress_seats_selected_info {
+    gap: var(--gap-s);
+    min-width: 7em;
+}
+
+.about_event__buying_progress_seats_selected_info_place {
+    color: var(--wht-800);
+}
+
+/* .about_event__buying_progress_seats_selected_close {
+    background-image: url('../../assets/icons/group.svg');
+    width: 1.8rem;
+    background-color: hsla(0, 0%, 0%, 0);
+} */
+
+.about_event__buying_progress_buttons {
+    justify-self: start;
+    display: flex;
+    gap: var(--gap-m);
+}
+
+.about_event__buying_progress_start {
+    gap: var(--gap-m);
+}
+
+.about_event__buying_progress_data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        'name surname'
+        'phone mail'
+        'tos tos';
+    gap: var(--gap-l);
+}
+
+.about_event__buying_progress_data_name {
+    grid-area: name;
+}
+
+.about_event__buying_progress_data_surname {
+    grid-area: surname;
+}
+
+.about_event__buying_progress_data_phone {
+    grid-area: phone;
+}
+
+.about_event__buying_progress_data_mail {
+    grid-area: mail;
+}
+
+.about_event__buying_progress_data_tos {
+    grid-area: tos;
+}
+
+.about_event__buying_progress_data_input {
+    background-color: var(--wht-600);
+    border-radius: 16px;
+    padding: .5em 1em;
+    width: 100%;
+}
+
+.about_event__buying_progress_data_tos {
+    display: flex;
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress_data_tos_input[type="checkbox"] {
+    accent-color: var(--prpl-700);
+    width: 1em;
+    height: 1em;
+    align-self: center;
+}
+
+.PhoneInput>:first-child {
+    display: none;
+}
+
+.PhoneInput input {
+    background-color: var(--wht-600);
+    border-radius: 16px;
+    padding: .5em 1em;
+    width: 100%;
+}
+
+.about_event__buying_progress_code {
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress_code_container {
+    display: flex;
+    gap: var(--gap-s);
+    width: 100%;
+}
+
+.about_event__buying_progress_code_num {
+    background-color: var(--wht-600);
+    border-radius: 16px;
+    font-size: var(--fs-600);
+    padding: .5em;
+    max-width: 60px;
+    text-align: center;
+}
+
+.about_event__buying_progress_code_num::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+.invalid>input {
+    background-color: var(--rd-800);
+}
+
+
+.about_event__buying_progress__payment {
+    align-items: start;
+    gap: var(--gap-xl);
+}
+
+.about_event__buying_progress__payment_method {
+    gap: var(--gap-m);
+    flex-basis: 40%;
+}
+
+@media screen and (max-width: 30rem) {
+    .about_event__buying_progress__payment {
+        flex-direction: column;
+
+    }
+
+    .about_event__buying_progress__payment_method {
+        width: 80%;
+    }
+}
+
+.about_event__buying_progress__payment_title {
+    font-size: var(--fs-600);
+}
+
+.about_event__buying_progress__payment_list {
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress__payment_container {
+    border-radius: 0.73rem;
+    background: var(--wht-600);
+    padding: 0.5em;
+}
+
+.about_event__buying_progress__payment_container>label+label {
+    position: relative;
+}
+
+.about_event__buying_progress__payment_container>label+label::before {
+    position: absolute;
+    content: '.';
+    width: 100%;
+    height: 1px;
+    bottom: 100%;
+    background-color: var(--wht-600);
+}
+
+.about_event__buying_progress__payment_card {
+    display: flex;
+    position: relative;
+    padding: 0.4em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.about_event__buying_progress__payment_card_name {
+    display: flex;
+    gap: var(--gap-s);
+}
+
+.about_event__buying_progress__payment_card_input {
+    display: none;
+}
+
+.about_event__buying_progress__payment_card_check_mark {
+    position: absolute;
+    right: 0;
+    height: 20px;
+    width: 20px;
+    top: calc(50% - 10px);
+    display: inline-block;
+    background-color: var(--wht-600);
+    border-radius: 50%;
+}
+
+.about_event__buying_progress__payment_card_input:checked+.about_event__buying_progress__payment_card_check_mark {
+    background-color: var(--prpl-700) !important;
+}
+
+.about_event__buying_progress__payment_card_check_mark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.about_event__buying_progress__payment_card_input:checked+.about_event__buying_progress__payment_card_check_mark:after {
+    display: block;
+}
+
+.about_event__buying_progress__payment_card .about_event__buying_progress__payment_card_check_mark:after {
+    top: 5px;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--wht-900);
+}
+
+.about_event__buying_progress__payment_order {
+    gap: var(--gap-m);
+    flex-basis: 40%;
+}
+
+.about_event__buying_progress__payment_order_info {
+    font-size: var(--fs-400);
+}
+
+.about_event__buying_progress__payment_order_info>*+* {
+    position: relative;
+}
+
+.about_event__buying_progress__payment_order_info>*+*::before {
+    position: absolute;
+    content: '.';
+    width: 100%;
+    height: 1px;
+    bottom: 100%;
+    background-color: var(--wht-600);
+    overflow: hidden;
+}
+
+.about_event__buying_progress__payment_order_info_item {
+    padding: 0.6em;
+}
