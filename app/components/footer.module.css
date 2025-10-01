@@ -22,7 +22,7 @@
 .social_media>* {
     cursor: pointer;
     aspect-ratio: 1;
-    width: 2rem;
+    object-fit: cover;
 }
 
 .social_media>*:hover {

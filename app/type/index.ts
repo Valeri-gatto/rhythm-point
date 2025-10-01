@@ -53,6 +53,19 @@ export type FooterStructure = {
 export type AllGenres = "pop" | "rock" | "hiphop" | "jazz" | "folk" | "classical" | "blues" | "techno";
 export type AllRusGenres = "Поп" | "Рок" | "Хип-хоп" | "Джаз" | "Фолк" | "Классика" | "Блюз" | "Техно";
 export type AllRusEvents = "Концерты" | "Фестивали" | "Премии" | "Конкурсы" | "Лекции";
+export type PartOfGenres = "pop" | "rock" | "hiphop" | "jazz" | "folk" | "classical";
+
+export type Test = {
+    question: string,
+    answers: {
+        genre: PartOfGenres,
+        text: string,
+    }[],
+};
+export type TestResult = {
+    genre: string,
+    description: string,
+}
 
 export type History = {
     year: number,

@@ -73,7 +73,7 @@ export const genres: GenreButton[] = [
     }
 ]
 
-export const genrePageInfo: { [key in 'pop']: GenrePageInfo } = {
+export const genre_page_info: { [key in 'pop']: GenrePageInfo } = {
     pop: {
         name: 'Поп музыка',
         img: backImg,

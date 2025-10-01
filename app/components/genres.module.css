@@ -1,0 +1,261 @@
+.genres {
+    padding: 2em var(--pad-page);
+    position: relative;
+    z-index: 1;
+}
+
+.test {
+    flex-basis: 60%;
+    gap: var(--gap-m);
+}
+
+.test_img {
+    width: clamp(200px, 30vw, 450px);
+    aspect-ratio: 4/3;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 30rem) {
+    .test {
+        flex-basis: 100%;
+    }
+
+    .test_img {
+        display: none;
+    }
+
+    .test_button {
+        text-align: center;
+    }
+}
+
+.test_answer {
+    cursor: pointer;
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 0.5rem;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.test_answer:hover {
+    text-decoration: underline;
+}
+
+.test_input {
+    display: none;
+}
+
+.test_check_mark {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    height: 24px;
+    width: 24px;
+    display: inline-block;
+    background-color: var(--wht-600);
+    border-radius: 50%;
+}
+
+.test_answer:hover .test_input+.test_check_mark {
+    background-color: var(--wht-700);
+}
+
+.test_input:checked+.test_check_mark {
+    background-color: var(--prpl-900) !important;
+}
+
+.test_check_mark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.test_input:checked+.test_check_mark:after {
+    display: block;
+}
+
+.test_answer .test_check_mark:after {
+    top: 8px;
+    left: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--wht-900);
+}
+
+.about_genre {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 2em;
+}
+
+.preview {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.preview_container {
+    width: 100%;
+}
+
+.preview_img {
+    width: inherit;
+    height: inherit;
+}
+
+.preview_text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    padding-left: 3em;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.preview_name {
+    font-family: var(--font-south);
+    line-height: 1;
+    font-size: var(--fs-900);
+}
+
+.inner {
+    padding: 0 var(--pad-page);
+}
+
+.about_genre__history {
+    gap: var(--gap-m);
+}
+
+.about_genre__history_years {
+    width: 100%;
+    font-family: South;
+    color: var(--wht-800);
+    font-size: var(--fs-700);
+}
+
+.about_genre__history_year:hover {
+    text-decoration: none;
+    color: var(--wht-900);
+}
+
+.about_genre__history_year_active {
+    color: var(--wht-900);
+}
+
+.about_genre__history_content {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--gap-m);
+}
+
+.about_genre__history_content_text {
+    border-radius: 0.73rem;
+    background: var(--wht-600);
+    padding: 1.27em;
+    gap: var(--gap-s);
+    flex-basis: 70%;
+}
+
+.about_genre__history_content_text_header {
+    font-size: var(--fs-600);
+}
+
+.about_genre__history_content_img {
+    display: flex;
+    gap: var(--gap-m);
+}
+
+.about_genre__history_content_img_container {
+    height: 100%;
+}
+
+@media screen and (max-width: 45rem) {
+    .about_genre__history_content {
+        flex-direction: column;
+    }
+}
+
+.about_genre__albums {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    justify-items: center;
+}
+
+@media screen and (max-width: 45rem) {
+    .about_genre__albums {
+        grid-template-columns: repeat(auto-fit, minmax(50%, 1fr));
+    }
+}
+
+.about_genre__album {
+    padding: 0.4em;
+    max-width: 230px;
+    cursor: pointer;
+    gap: var(--gap-m);
+}
+
+.about_genre__album_img {
+    border-radius: 1.3rem;
+    object-fit: cover;
+    transition: transform 0.2s ease-in-out;
+}
+
+.about_genre__album_img:hover {
+    transform: scale(1.07);
+}
+
+.about_genre__hits {
+    display: flex;
+    gap: var(--gap-m);
+    max-height: 585px;
+}
+
+.about_genre__hits_playlist {
+    flex-grow: 1;
+    width: 0;
+    background-color: var(--wht-600);
+    border-radius: 1em;
+    padding: 1.2em;
+    overflow-y: auto;
+    max-height: 585px;
+}
+
+.about_genre__hits_card {
+    padding: .8em;
+    cursor: default;
+    border-radius: 1em;
+}
+
+.about_genre__hits_card:hover {
+    outline: 1px var(--wht-900) solid;
+}
+
+.about_genre__hits_card_details {
+    display: grid;
+    column-gap: var(--gap-m);
+    grid-template-areas:
+        'image title'
+        'image artist';
+}
+
+.about_genre__hits_card_img {
+    grid-area: image;
+}
+
+.about_genre__hits_card_title {
+    grid-area: title;
+}
+
+.about_genre__hits_card_artist {
+    grid-area: artist;
+}
