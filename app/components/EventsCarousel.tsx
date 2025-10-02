@@ -31,8 +31,8 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
         <section className="flex_column section_inner_gap">
             <h1 className="section_header">События в городе {city}</h1>
             <div className={styles.events_container}>
-                <button className={styles.button_nav_prev} onClick={() => { handleClick('left') }}>
-                    <Image className={styles.slider} src={slider} alt="button_previous" />
+                <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
+                    <Image className="slider" src={slider} alt="button_previous" />
                 </button>
 
                 <div className={styles.events} ref={scroll_block}>
@@ -43,8 +43,8 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
                     ))}
                 </div>
 
-                <button className={styles.button_nav} onClick={() => { handleClick('right') }}>
-                    <Image className={styles.slider} src={slider} alt="button_next" />
+                <button className="button_nav" onClick={() => { handleClick('right') }}>
+                    <Image className="slider" src={slider} alt="button_next" />
                 </button>
             </div>
         </section >

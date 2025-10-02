@@ -117,3 +117,7 @@ export type GenreButton = {
 export type EventsCarouselProps = {
     genre?: AllGenres,
 }
+
+export type CalendarProps = {
+    setSelectedDays: (d: [Date, Date]) => void
+}

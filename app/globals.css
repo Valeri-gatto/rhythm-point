@@ -195,9 +195,11 @@ h2 {
 }
 
 .angle {
-    fill: var(--wht-900);
+    filter: invert(1);
     width: 1em;
+    height: auto;
     aspect-ratio: 1;
+    object-fit: contain;
 }
 
 .section_inner_gap {
@@ -257,6 +259,52 @@ h2 {
 .button:disabled {
     background-color: var(--wht-600);
     cursor: inherit;
+}
+
+.button_nav {
+    height: var(--size-btn-slider);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--wht-600);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button_nav_prev {
+    transform: rotate(180deg);
+    height: var(--size-btn-slider);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--wht-600);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button_nav:hover,
+.button_nav_prev:hover {
+    background-color: var(--wht-700);
+}
+
+.button_nav:active,
+.button_nav_prev:active {
+    background-color: var(--wht-800);
+}
+
+@media screen and (max-width: 35rem) {
+
+    .button_nav,
+    .button_nav_prev {
+        display: none;
+    }
+}
+
+.slider {
+    aspect-ratio: 1;
+    object-fit: contain;
 }
 
 /* .page_not_found {
