@@ -1,7 +1,7 @@
 import { EventInfo } from "../type";
 import Ev1 from "@/public/img/events/event1.png"
 import Ev2 from "@/public/img/events/event2.png"
-import Ev3 from "@/public/img/events/event3.png"
+import Ev3 from "@/public/img/events/event3.2.png"
 import Ev4 from "@/public/img/events/event4.png"
 import Ev5 from "@/public/img/events/event5.png"
 import Ev6 from "@/public/img/events/event6.png"

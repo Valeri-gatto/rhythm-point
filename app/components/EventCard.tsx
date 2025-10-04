@@ -11,7 +11,7 @@ export default function EventCard({ info }: { info: EventInfo }) {
 
     return (
         <article className={styles.card}>
-            <Link href={`/events/${info.name}`}>
+            <Link className={styles.card_link} href={`/events/${info.name}`}>
                 <Image className={styles.back_img} src={info.back_img} alt={info.name} />
                 <div className={`${styles.card_info} flex_column flex_sb`}>
                     <div>

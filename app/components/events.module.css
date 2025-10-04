@@ -174,7 +174,12 @@
     border-radius: 1em;
     overflow: hidden;
     display: inline-block;
-    font-size: var(--fs-200);
+    font-size: var(--fs-400);
+}
+
+.card_link {
+    display: block;
+    height: 100%;
 }
 
 .back_img {
@@ -198,6 +203,12 @@
     background-color: var(--wht-600);
     padding: 1em;
     align-items: start;
+    transition: all .3s ease-in-out;
+}
+
+.card:hover .card_info {
+    backdrop-filter: none;
+    background-color: transparent;
 }
 
 .card_info_details {
@@ -225,42 +236,50 @@
     z-index: 1;
 }
 
-.about_event__header {
+.header {
     font-size: var(--fs-600);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
 }
 
-.about_event__header_img_container {
+
+/* .header_back_img {
+    width: 100%;
     height: 360px;
-}
-
-.about_event__header_img {
     object-fit: cover;
-}
+} */
 
-.about_event__header_info_name {
+.title {
     font-size: var(--fs-800);
+    /* font-size: 1.5em; */
+    line-height: 1;
 }
 
-.about_event__header_info {
+.header_details {
+    font-size: 0.8em;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--gap-xl);
+
+}
+
+.header_details>:first-child {
+    list-style: none;
+}
+
+.header_info {
     width: clamp(370px, 40vw, 600px);
 }
 
 @media screen and (max-width: 30rem) {
-    .about_event__header_info {
+    .header_info {
         backdrop-filter: none;
     }
 }
 
-.about_event__address {
-    gap: var(--gap-s);
-}
-
-.about_event__inner {
+.about_event_inner {
     padding: 0 var(--pad-page) 2em var(--pad-page);
-}
-
-.about_event__address_img {
-    border-radius: 1em;
 }
 
 .about_event__buying_progress {
