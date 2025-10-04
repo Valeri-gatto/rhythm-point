@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'
 
 export function useWindowSize() {
     const [windowSize, setWindowSize] = useState<"Mobile" | "Tablet" | "PC" | undefined>(undefined);

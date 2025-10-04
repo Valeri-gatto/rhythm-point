@@ -1,5 +1,6 @@
 import { StaticImageData } from "next/image"
-import { JSX, ReactElement } from "react"
+import { JSX, ReactElement, ReactNode } from "react"
+import { Value } from 'react-phone-number-input'
 
 export type EventInfo = {
     id: string,
@@ -54,6 +55,7 @@ export type AllGenres = "pop" | "rock" | "hiphop" | "jazz" | "folk" | "classical
 export type AllRusGenres = "Поп" | "Рок" | "Хип-хоп" | "Джаз" | "Фолк" | "Классика" | "Блюз" | "Техно";
 export type AllRusEvents = "Концерты" | "Фестивали" | "Премии" | "Конкурсы" | "Лекции";
 export type PartOfGenres = "pop" | "rock" | "hiphop" | "jazz" | "folk" | "classical";
+export type Sectors = "rear_sector" | "lateral_sector" | "central_sector" | "front_sector";
 
 export type Test = {
     question: string,
@@ -61,7 +63,8 @@ export type Test = {
         genre: PartOfGenres,
         text: string,
     }[],
-};
+}
+
 export type TestResult = {
     genre: string,
     description: string,
@@ -121,3 +124,87 @@ export type EventsCarouselProps = {
 export type CalendarProps = {
     setSelectedDays: (d: [Date, Date]) => void
 }
+
+export type PurchaseProviderProps = {
+    children: ReactNode,
+    eventName: EventInfo,
+}
+
+export interface SignUpFormState {
+    name: string;
+    surname: string;
+    phone: Value | undefined;
+    email: string;
+    tosAgreed: boolean;
+}
+
+export interface SignUpFormStateWithValidity extends SignUpFormState {
+    validity: {
+        name: boolean,
+        surname: boolean,
+        phone: boolean,
+        email: boolean,
+    }
+}
+
+export type PurchaseInformation = {
+    signUpInfo: SignUpFormStateWithValidity,
+    step: number,
+    canProceed: boolean[],
+    seats: string[],
+    totalPrice: number,
+    emailCode: string,
+    eventName: EventInfo | undefined,
+    card: string,
+}
+
+export type Actions = {
+    type: 'seatClicked',
+    seat: string,
+    price: number,
+} | {
+    type: 'nextStep' | 'prevStep' | 'restart',
+} | {
+    type: 'addContactInfo',
+    info: SignUpFormState,
+} | {
+    type: 'addEmailCode',
+    code: string,
+} | {
+    type: 'addCard',
+    card: string,
+}
+
+export type Seat = {
+    seat_number: number,
+    row: number,
+    sector: Sectors,
+    isOccupied: boolean,
+}
+
+export type SeatsInitialData = {
+    seats: {
+        [key in string]: Seat
+    },
+    sectors: SectorsData,
+}
+
+export type SectorsPrice = {
+    price: number,
+    color: string,
+}
+
+export type SectorsData = {
+    [key in Sectors]: SectorsPrice
+}
+
+export type SeatProps = {
+    sector: SectorsPrice,
+    seat: Seat,
+    isSelected: boolean,
+    onSeatClick: () => void
+}
+
+export type UIState = 'inactive' | 'active' | 'disabled';
+export type DataState = 'editing' | 'validating' | 'invalid' | 'valid';
+export type EmailCode = string[];

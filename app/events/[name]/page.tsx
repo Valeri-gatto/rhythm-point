@@ -1,10 +1,12 @@
 'use client'
 
 import { notFound, usePathname } from "next/navigation"
+import Image from "next/image"
 import styles from "@/app/components/events.module.css"
 import { events } from "@/app/data/events"
 import { MapProvider } from "@/providers/map-provider"
-import Image from "next/image"
+import { PurchaseProvider } from "@/app/contexts/PurchaseContext"
+import Purchase from "@/app/components/Purchase"
 
 export default function AboutEventPage() {
     const pathname = usePathname();
@@ -40,9 +42,9 @@ export default function AboutEventPage() {
                     <h1 className="section_header">О концерте</h1>
                     <p>В новом шоу «Навсегда» {info.name} представит новую временную историю своей жизни, с самыми яркими её моментами, запечатлёнными в невероятных инсталляциях, с космическим светом и масштабным живым звуком. Это будет показано через череду песен, отражающих разные периоды её творчества. В шоу войдут как песни из нового, долгожданного альбома, так и уже полюбившиеся слушателям хиты в новом звучании. На два часа зритель попадёт под купол не только музыки и жизни, а также проникнет в закулисье артиста! Каждый сможет почувствовать себя частью этого грандиозного шоу</p>
                 </section>
-                {/* <PurchaseProvider eventName={info}>
+                <PurchaseProvider eventName={info}>
                     <Purchase />
-                </PurchaseProvider> */}
+                </PurchaseProvider>
                 <section className="flex_column section_inner_gap">
                     <h1 className="section_header">Адрес</h1>
                     <MapProvider lat={info.coordinates.lat} lng={info.coordinates.lng}>
