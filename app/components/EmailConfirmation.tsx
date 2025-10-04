@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react"
-import { useInformation, useInformationDispatch } from "@/app/contexts/PurchaseContext"
+import { useInformation } from "@/providers/purchase-provider"
 import styles from "@/app/components/events.module.css"
 import { DataState, EmailCode, UIState } from "@/app/type"
 
@@ -15,12 +15,11 @@ function splitCode(code: string): EmailCode {
 }
 
 export default function EmailConfirmation() {
-    const { emailCode, signUpInfo: { email } } = useInformation();
+    const [{ emailCode, signUpInfo: { email } }, dispatch] = useInformation();
     const input_nums = useRef<HTMLDivElement>(null);
     const [code, setCode] = useState<EmailCode>(splitCode(emailCode));
     const [uiState, setUiState] = useState<UIState>(emailCode ? 'disabled' : 'inactive');
     const [dataState, setDataState] = useState<DataState>(emailCode ? 'valid' : 'editing');
-    const dispatch = useInformationDispatch();
 
     function codeCheck(code: EmailCode): Promise<boolean> {
         const codeStr = code.join('');

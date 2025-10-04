@@ -1,11 +1,10 @@
 import Input from "react-phone-number-input"
-import { useInformation, useInformationDispatch } from "@/app/contexts/PurchaseContext"
+import { useInformation } from "@/providers/purchase-provider"
 import styles from "@/app/components/events.module.css"
 import { SignUpFormState } from "@/app/type"
 
 export default function ContactInformation() {
-    const dispatch = useInformationDispatch();
-    const { signUpInfo } = useInformation();
+    const [{ signUpInfo }, dispatch] = useInformation();
 
     function updateFormData<N extends keyof SignUpFormState>(name: N, value: SignUpFormState[N]) {
         const newData = { ...signUpInfo, [name]: value };

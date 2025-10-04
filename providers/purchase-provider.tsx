@@ -1,8 +1,6 @@
-'use client'
-
-import { createContext, Dispatch, useContext, useReducer } from 'react'
+import { Actions, PurchaseInformation, PurchaseProviderProps, SignUpFormStateWithValidity } from "@/app/type"
+import { createContext, useContext, useReducer } from "react"
 import { isValidPhoneNumber } from 'react-phone-number-input'
-import { Actions, PurchaseInformation, PurchaseProviderProps, SignUpFormStateWithValidity } from '@/app/type'
 
 const initialData: PurchaseInformation = {
     signUpInfo: {
@@ -26,37 +24,6 @@ const initialData: PurchaseInformation = {
     card: '',
     eventName: undefined,
 };
-
-const PurchaseContext = createContext<PurchaseInformation>({} as PurchaseInformation);
-const PurchaseDispatchContext = createContext<React.Dispatch<Actions>>({} as Dispatch<Actions>);
-
-export function PurchaseProvider({ children, eventName }: PurchaseProviderProps) {
-    const [information, dispatch] = useReducer(
-        informationReducer,
-        {
-            ...initialData,
-            eventName
-        },
-    );
-
-    return
-
-    // (
-    // <PurchaseDispatchContext.Provider value= { dispatch } >
-    // <PurchaseContext.Provider value={ information }>
-    //     { children }
-    //     </PurchaseContext.Provider>
-    //     </PurchaseDispatchContext.Provider>
-    // );
-}
-
-export function useInformation() {
-    return useContext(PurchaseContext);
-}
-
-export function useInformationDispatch() {
-    return useContext(PurchaseDispatchContext);
-}
 
 function informationReducer(information: PurchaseInformation, action: Actions): PurchaseInformation {
     function setCanProceed(val: boolean) {
@@ -143,4 +110,30 @@ function informationReducer(information: PurchaseInformation, action: Actions): 
         default:
             throw new Error('Unknown action type')
     }
+}
+
+const PurchaseContext = createContext<[PurchaseInformation, React.Dispatch<Actions>] | null>(null);
+
+export function PurchaseProvider({ children, eventName }: PurchaseProviderProps) {
+    const [information, dispatch] = useReducer(
+        informationReducer,
+        {
+            ...initialData,
+            eventName
+        },
+    );
+
+    return (
+        <PurchaseContext.Provider value={[information, dispatch]}>
+            {children}
+        </PurchaseContext.Provider>
+    );
+}
+
+export function useInformation() {
+    const provider = useContext(PurchaseContext);
+    if (!provider) {
+        throw new Error("Use only within PurchaseProvider")
+    }
+    return provider;
 }

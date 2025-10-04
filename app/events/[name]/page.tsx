@@ -5,7 +5,7 @@ import Image from "next/image"
 import styles from "@/app/components/events.module.css"
 import { events } from "@/app/data/events"
 import { MapProvider } from "@/providers/map-provider"
-import { PurchaseProvider } from "@/app/contexts/PurchaseContext"
+import { PurchaseProvider } from "@/providers/purchase-provider"
 import Purchase from "@/app/components/Purchase"
 
 export default function AboutEventPage() {

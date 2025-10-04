@@ -1,4 +1,4 @@
-import { useInformation, useInformationDispatch } from "@/app/contexts/PurchaseContext"
+import { useInformation } from "@/providers/purchase-provider"
 import styles from "@/app/components/events.module.css"
 import Button from "@/app/components/Button"
 import Seating from "@/app/components/Seating"
@@ -8,10 +8,9 @@ import Payment from "@/app/components/Payment"
 
 
 export default function Purchase() {
-    const info = useInformation();
+    const [info, dispatch] = useInformation();
     const step = info.step;
     const stages = ['Выберите место', 'Введите данные для получения билета', 'Подтвердите почту', 'Оплатите заказ'];
-    const dispatch = useInformationDispatch();
 
     const confirmation = <>
         <p className="bold">Заказ оплачен</p>

@@ -4,13 +4,12 @@ import sbp from "@/public/icons/payment/sbp.svg"
 import mastercard from "@/public/icons/payment/mastercard.svg"
 import mir from "@/public/icons/payment/mir.svg"
 import add from "@/public/icons/payment/add.svg"
-import { useInformation, useInformationDispatch } from "@/app/contexts/PurchaseContext"
+import { useInformation } from "@/providers/purchase-provider"
 import { seatsData } from "@/app/data/seating"
 
 export default function Payment() {
     const payment = [{ name: 'СБП', icon: sbp }, { name: 'Mastercard', icon: mastercard }, { name: 'Мир', icon: mir }, { name: 'Другая карта', icon: add }];
-    const info = useInformation();
-    const dispatch = useInformationDispatch();
+    const [info, dispatch] = useInformation();
     let day: string = '';
     let time: string = '';
     if (info.eventName) {

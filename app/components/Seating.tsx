@@ -2,13 +2,12 @@ import styles from "@/app/components/events.module.css"
 import Image from "next/image"
 import { groupSeatsByRow, seatsData } from "@/app/data/seating"
 import close from "@/public/icons/group.svg"
-import { useInformation, useInformationDispatch } from "@/app/contexts/PurchaseContext"
+import { useInformation } from "@/providers/purchase-provider"
 import Seat from "@/app/components/Seat"
 
 export default function Seating() {
     const hallData = seatsData;
-    const { seats, totalPrice } = useInformation();
-    const dispatch = useInformationDispatch();
+    const [{ seats, totalPrice }, dispatch] = useInformation();
     const groupedSeats = groupSeatsByRow(hallData.seats);
 
     function handleSeatClick(seatId: string, price: number) {
