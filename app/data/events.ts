@@ -31,7 +31,7 @@ export const events: EventInfo[] = [
         ts: getTs(5, 20, 30),
     },
     {
-        id: "depo",
+        id: "boulevard-depo",
         back_img: Ev2,
         genre_name: "Хип-хоп",
         genre: "hiphop",
@@ -45,7 +45,7 @@ export const events: EventInfo[] = [
         ts: getTs(2, 22, 0),
     },
     {
-        id: "gagarina",
+        id: "polina-gagarina",
         back_img: Ev3,
         genre_name: "Поп",
         genre: "pop",
@@ -59,7 +59,7 @@ export const events: EventInfo[] = [
         ts: getTs(8, 20, 0),
     },
     {
-        id: "bessonov",
+        id: "ivan-bessonov",
         back_img: Ev4,
         genre_name: "Классика",
         genre: "classical",
@@ -73,7 +73,7 @@ export const events: EventInfo[] = [
         ts: getTs(11, 19, 30),
     },
     {
-        id: "polna",
+        id: "eva-polna",
         back_img: Ev5,
         genre_name: "Поп",
         genre: "pop",
@@ -101,7 +101,7 @@ export const events: EventInfo[] = [
         ts: getTs(16, 20, 20),
     },
     {
-        id: "mary",
+        id: "mary-gu",
         back_img: Ev7,
         genre_name: "Поп",
         genre: "pop",
@@ -115,7 +115,7 @@ export const events: EventInfo[] = [
         ts: getTs(18, 18, 0),
     },
     {
-        id: "butman",
+        id: "igor-butman",
         back_img: Ev8,
         genre_name: "Джаз",
         genre: "jazz",
@@ -129,7 +129,7 @@ export const events: EventInfo[] = [
         ts: getTs(20, 19, 0),
     },
     {
-        id: "bilan",
+        id: "dima-bilan",
         back_img: Ev9,
         genre_name: "Поп",
         genre: "pop",

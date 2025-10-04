@@ -2,6 +2,7 @@
 
 import { Libraries, useJsApiLoader, Marker, GoogleMap, Circle } from '@react-google-maps/api';
 import { ReactNode, useMemo } from 'react';
+import styles from "@/app/components/events.module.css"
 
 export function MapProvider({ children, lat, lng }: { children: ReactNode, lat: number, lng: number }) {
     const { isLoaded: scriptLoaded, loadError } = useJsApiLoader({
@@ -17,9 +18,9 @@ export function MapProvider({ children, lat, lng }: { children: ReactNode, lat: 
     if (!scriptLoaded) return <p>Map Script is loading ...</p>
 
     return (
-        <div style={{ height: "50vh", width: "100%", borderRadius: "30px", overflow: "hidden" }} >
-            <GoogleMap center={center} zoom={14}>
-                <Marker draggable animation={google.maps.Animation.DROP} position={{ lat: lat, lng: lng }} />
+        <div className={`${styles.address_container} flex_column gap_s`}>
+            <GoogleMap mapContainerStyle={{ width: "100%", height: "100%" }} center={center} zoom={15}>
+                <Marker position={{ lat: lat, lng: lng }} />
                 <Circle options={{ fillColor: "FFFFFF", strokeWeight: 2 }} />
             </GoogleMap>
             {children}

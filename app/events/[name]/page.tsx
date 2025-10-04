@@ -19,8 +19,8 @@ export default function AboutEventPage() {
     return (
         <main className={`${styles.about_event} flex_column section_gap`}>
             <section className={styles.header}>
-                <Image className={styles.back_img} src={info.back_img} alt={info.name} />
-                <div className={`${styles.header_info, styles.card_info} flex_column flex_sb`} >
+                <Image className={styles.header_back_img} src={info.back_img} alt={info.name} />
+                <div className={`${styles.header_info} flex_column flex_sb`} >
                     <div>
                         <ul className={styles.header_details}>
                             <li>{info.genre_name}</li>
@@ -45,15 +45,13 @@ export default function AboutEventPage() {
                 </PurchaseProvider> */}
                 <section className="flex_column section_inner_gap">
                     <h1 className="section_header">Адрес</h1>
-                    <div className="flex_column gap_s">
-                        <MapProvider lat={info.coordinates.lat} lng={info.coordinates.lng}>
-                            <div>
-                                <p>{info.location}</p>
-                                <p>ул. Карла Маркса, 116</p>
-                                <p>+7 (473) 252–26–34</p>
-                            </div>
-                        </MapProvider>
-                    </div>
+                    <MapProvider lat={info.coordinates.lat} lng={info.coordinates.lng}>
+                        <div>
+                            <p>{info.location}</p>
+                            <p>ул. Карла Маркса, 116</p>
+                            <p>+7 (473) 252–26–34</p>
+                        </div>
+                    </MapProvider>
                 </section >
             </div>
         </main >
