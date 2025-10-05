@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import styles from "@/app/components/header.module.css"
+import styles from "@/app/header.module.css"
 import { TagsProps } from '../type'
 
 

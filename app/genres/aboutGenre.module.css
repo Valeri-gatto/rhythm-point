@@ -1,92 +1,3 @@
-.genres {
-    padding: 2em var(--pad-page);
-    position: relative;
-    z-index: 1;
-}
-
-.test {
-    flex-basis: 60%;
-    gap: var(--gap-m);
-}
-
-.test_img {
-    width: clamp(200px, 30vw, 450px);
-    aspect-ratio: 4/3;
-    object-fit: contain;
-}
-
-@media screen and (max-width: 30rem) {
-    .test {
-        flex-basis: 100%;
-    }
-
-    .test_img {
-        display: none;
-    }
-
-    .test_button {
-        text-align: center;
-    }
-}
-
-.test_answer {
-    cursor: pointer;
-    display: block;
-    position: relative;
-    padding-left: 35px;
-    margin-bottom: 0.5rem;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
-.test_answer:hover {
-    text-decoration: underline;
-}
-
-.test_input {
-    display: none;
-}
-
-.test_check_mark {
-    position: absolute;
-    top: 3px;
-    left: 0;
-    height: 24px;
-    width: 24px;
-    display: inline-block;
-    background-color: var(--wht-600);
-    border-radius: 50%;
-}
-
-.test_answer:hover .test_input+.test_check_mark {
-    background-color: var(--wht-700);
-}
-
-.test_input:checked+.test_check_mark {
-    background-color: var(--prpl-900) !important;
-}
-
-.test_check_mark:after {
-    content: "";
-    position: absolute;
-    display: none;
-}
-
-.test_input:checked+.test_check_mark:after {
-    display: block;
-}
-
-.test_answer .test_check_mark:after {
-    top: 8px;
-    left: 8px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--wht-900);
-}
-
 .about_genre {
     position: relative;
     z-index: 1;
@@ -175,6 +86,7 @@
     min-width: 0;
     align-self: center;
     width: 100%;
+    height: auto;
     flex-shrink: 1;
     object-fit: contain;
 }
@@ -210,6 +122,7 @@
 .album_img:hover {
     transform: scale(1.07);
 }
+
 
 .playlist {
     flex-grow: 1;

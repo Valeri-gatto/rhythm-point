@@ -1,0 +1,233 @@
+.events {
+    padding: 2em var(--pad-page);
+    position: relative;
+    z-index: 1;
+}
+
+.month {
+    font-size: var(--fs-600);
+    text-transform: capitalize;
+}
+
+.calendar_container {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--event-card-gap) / 4);
+}
+
+.calendar_inner {
+    display: flex;
+    align-items: end;
+    position: relative;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    font-size: var(--fs-500);
+}
+
+.outer_bg {
+    background-color: var(--wht-600);
+    padding-inline: .3em;
+}
+
+.outer_date {
+    padding-inline: .3em;
+}
+
+.outer_date_start {
+    border-radius: 16px 0 0 16px;
+    background-color: var(--wht-600);
+    padding-inline: .3em;
+}
+
+.outer_date_end {
+    border-radius: 0 16px 16px 0;
+    background-color: var(--wht-600);
+    padding-inline: .3em;
+}
+
+.date {
+    align-items: center;
+    gap: var(--gap-s);
+    border-radius: 50%;
+    padding: .5em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.date:hover {
+    border-radius: 16px;
+    background-color: var(--wht-700);
+}
+
+.date_selected {
+    background-color: var(--wht-800);
+    border-radius: 16px;
+    align-items: center;
+    gap: var(--gap-s);
+    padding: .5em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.day {
+    font-size: var(--fs-600);
+}
+
+.week {
+    text-transform: capitalize;
+    font-size: var(--fs-500);
+}
+
+.weekend {
+    color: var(--prpl-700);
+    text-transform: capitalize;
+    font-size: var(--fs-500);
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+}
+
+@media screen and (min-width: 30rem) {
+    .filters {
+        flex-direction: row;
+    }
+}
+
+.filters_container {
+    position: relative;
+}
+
+.dropdown {
+    background-color: var(--prpl-700);
+    border-radius: 1em;
+    gap: var(--gap-m);
+    padding: 0.3em 1em;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+.dropdown:hover {
+    background-color: var(--prpl-800);
+}
+
+.filters_list {
+    position: absolute;
+    width: 100%;
+    background-color: var(--prpl-800);
+    border-radius: 1em;
+    padding: .8em;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 2;
+    gap: var(--gap-m);
+    line-height: 1;
+    outline: 1px solid var(--wht-900);
+}
+
+.filter_item {
+    cursor: pointer;
+}
+
+.filter_item:hover {
+    font-weight: 700;
+}
+
+.events_grid {
+    font-size: var(--fs-300);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--gap-m);
+}
+
+.events_no_filters {
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-xl);
+    font-size: var(--fs-600);
+    flex-direction: column-reverse;
+}
+
+@media screen and (min-width: 30rem) {
+    .events_no_filters {
+        flex-direction: row;
+    }
+}
+
+.melody {
+    object-fit: contain;
+    width: 10em;
+    height: auto;
+}
+
+.card {
+    width: inherit;
+    height: inherit;
+    position: relative;
+    border-radius: 1em;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.card_link {
+    display: block;
+    height: 100%;
+}
+
+.back_img {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease-in-out;
+    object-fit: cover;
+    min-height: 240px;
+}
+
+.card:hover .back_img {
+    transform: scale(1.05);
+}
+
+.card_info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    max-width: 65%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background-color: var(--wht-600);
+    padding: 1.2em;
+    align-items: start;
+    transition: all .3s ease-in-out;
+}
+
+.card:hover .card_info {
+    backdrop-filter: none;
+    background-color: transparent;
+}
+
+.card_info_details {
+    font-size: 0.8em;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--gap-xl);
+}
+
+.card_info_details>:first-child {
+    list-style: none;
+}
+
+.card_info_name {
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.card_info_price {
+    margin-top: 0.5em;
+}

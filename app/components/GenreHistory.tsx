@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import styles from "@/app/components/genres.module.css"
+import styles from "@/app/genres/aboutGenre.module.css"
 import { GenreHistoryProps } from "@/app/type"
 
 export default function GenreHistory({ history }: GenreHistoryProps) {

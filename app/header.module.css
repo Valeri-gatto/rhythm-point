@@ -69,10 +69,9 @@
 
 .icon_close {
     width: 1.4rem;
+    height: auto;
     aspect-ratio: 1;
     cursor: pointer;
-    /* background-image: url(../../assets/icons/cancel.svg);
-    background-size: contain; */
     padding: 0;
     background-color: inherit;
     border: none;
@@ -82,8 +81,6 @@
     position: absolute;
     right: 0;
     top: 0;
-    /* justify-content: stretch; */
-    /* мейби space-around */
     align-items: flex-start;
     min-width: 340px;
     background-color: var(--blck-900);

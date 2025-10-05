@@ -1,5 +1,5 @@
 import Image from "next/image"
-import styles from "@/app/components/events.module.css"
+import styles from "@/app/events/buying.module.css"
 import sbp from "@/public/icons/payment/sbp.svg"
 import mastercard from "@/public/icons/payment/mastercard.svg"
 import mir from "@/public/icons/payment/mir.svg"
@@ -21,20 +21,18 @@ export default function Payment() {
     return (<div className={`${styles.payment} flex_sb`} >
         <div className={`${styles.payment_method} flex_column`}>
             <p className={styles.payment_title}>Способ оплаты</p>
-            <div className="flex_column gap_s">
-                <ul className={`${styles.payment_container} flex_column`}>
-                    {payment.map((el, idx) => {
-                        return (
-                            <label className={styles.payment_card} key={idx} onClick={() => dispatch({ type: 'addCard', card: el.name })}>
-                                <div className="flex gap_s">
-                                    <Image className="icon_payment" src={el.icon} alt={el.name} />
-                                    <p>{el.name}</p>
-                                </div>
-                                <input className={styles.card_input} type="radio" name="radio" />
-                                <span className={styles.payment_check_mark}></span>
-                            </label>)
-                    })}
-                </ul>
+            <div className={`${styles.payment_container} flex_column gap_s`}>
+                {payment.map((el, idx) => {
+                    return (
+                        <label className={styles.payment_card} key={idx} onClick={() => dispatch({ type: 'addCard', card: el.name })}>
+                            <div className="flex gap_s">
+                                <Image className="icon_payment" src={el.icon} alt={el.name} />
+                                <p>{el.name}</p>
+                            </div>
+                            <input className={styles.card_input} type="radio" name="radio" />
+                            <span className={styles.payment_check_mark}></span>
+                        </label>)
+                })}
             </div>
         </div>
 

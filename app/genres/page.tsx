@@ -1,4 +1,4 @@
-import styles from "@/app/components/genres.module.css"
+import styles from "@/app/genres/genres.module.css"
 import GenresList from "@/app/components/GenresList"
 import GenresTest from "@/app/components/GenresTest"
 

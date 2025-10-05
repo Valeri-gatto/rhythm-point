@@ -1,7 +1,7 @@
 'use client'
 
 import Image from "next/image"
-import styles from "@/app/components/genres.module.css"
+import styles from "@/app/genres/aboutGenre.module.css"
 import { GenreHitsProps } from "@/app/type"
 import { useWindowSize } from "@/app/contexts/SizeContext"
 

@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import styles from "@/app/components/header.module.css"
+import Image from 'next/image'
+import styles from "@/app/header.module.css"
 import close from "@/public/icons/close_dark_bg.svg"
 import { cities } from "@/app/contexts/CityContext"
-import { SelectCityMenuProps } from '../type';
-import Image from 'next/image';
+import { SelectCityMenuProps } from "@/app/type"
 
 function filterCities(searchText: string, listOfCities: string[]): string[] {
     if (!searchText) {

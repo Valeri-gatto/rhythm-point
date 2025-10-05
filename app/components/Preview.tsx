@@ -1,4 +1,4 @@
-import styles from "@/app/components/home.module.css"
+import styles from "@/app/home.module.css"
 import Image from "next/image"
 import img1 from "@/public/img/preview/prev_img1.png"
 import img2 from "@/public/img/preview/prev_img2.png"

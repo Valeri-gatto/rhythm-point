@@ -1,6 +1,6 @@
 import { GenreAlbumsProps } from "@/app/type"
 import Image from "next/image"
-import styles from "@/app/components/genres.module.css"
+import styles from "@/app/genres/aboutGenre.module.css"
 
 
 export default function Albums({ albums }: GenreAlbumsProps) {

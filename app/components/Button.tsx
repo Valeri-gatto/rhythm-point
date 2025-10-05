@@ -1,4 +1,4 @@
-import { ButtonProps } from "../type"
+import { ButtonProps } from "@/app/type"
 
 export default function Button({ text, active, disabled, onClick }: ButtonProps) {
     return (

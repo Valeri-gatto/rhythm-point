@@ -1,5 +1,5 @@
 import Image from "next/image"
-import styles from "@/app/components/genres.module.css"
+import styles from "@/app/genres/aboutGenre.module.css"
 import { genre_page_info } from "@/app/data/genres"
 import GenreHistory from "@/app/components/GenreHistory"
 import Albums from "@/app/components/Albums"

@@ -1,4 +1,4 @@
-import styles from "@/app/components/home.module.css"
+import styles from "@/app/home.module.css"
 import Preview from "@/app/components/Preview"
 import AboutUs from "@/app/components/AboutUs"
 import GenresList from "@/app/components/GenresList"

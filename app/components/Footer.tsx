@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import styles from "@/app/components/footer.module.css"
+import styles from "@/app/footer.module.css"
 import logo from "@/public/icons/logo.svg"
 import vk from "@/public/icons/social/vk.svg"
 import youtube from "@/public/icons/social/youtube.svg"

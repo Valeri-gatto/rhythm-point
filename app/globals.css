@@ -133,6 +133,7 @@ h2 {
 
 .logo {
     width: 9rem;
+    height: auto;
 }
 
 @media (min-width: 35em) {
@@ -221,6 +222,7 @@ h2 {
 .icon_payment {
     aspect-ratio: 1;
     width: 1.5em;
+    height: auto;
     display: inline-block;
 }
 
@@ -305,6 +307,17 @@ h2 {
 .slider {
     aspect-ratio: 1;
     object-fit: contain;
+}
+
+.PhoneInput>:first-child {
+    display: none;
+}
+
+.PhoneInput input {
+    background-color: var(--wht-600);
+    border-radius: 16px;
+    padding: .5em 1em;
+    width: 100%;
 }
 
 /* .page_not_found {

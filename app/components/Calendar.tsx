@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { CalendarProps } from "@/app/type"
-import styles from "@/app/components/events.module.css"
+import styles from "@/app/events/events.module.css"
 import slider from "@/public/icons/slider.svg"
 
 function generateCalendar(days = 31): Date[] {

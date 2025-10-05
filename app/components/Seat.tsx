@@ -1,14 +1,13 @@
 import { SeatProps } from "@/app/type"
-import styles from "@/app/components/events.module.css"
-
+import styles from "@/app/events/buying.module.css"
 
 export default function Seat({ sector, seat, isSelected, onSeatClick }: SeatProps) {
     const getSeatClassName = () => {
         let className = styles.seat;
         if (seat.isOccupied) {
-            className += styles.occupied;
+            className = styles.seat_occupied;
         } else if (isSelected) {
-            className += styles.selected;
+            className = styles.seat_selected;
         }
         return className;
     };

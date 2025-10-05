@@ -1,5 +1,5 @@
 import Link from "next/link"
-import styles from "@/app/components/events.module.css"
+import styles from "@/app/events/events.module.css"
 import { EventInfo } from "@/app/type"
 import Image from "next/image"
 import Button from "@/app/components/Button"

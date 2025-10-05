@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useSyncExternalStore } from "react"
-import styles from "@/app/components/home.module.css"
+import styles from "@/app/home.module.css"
 import Image from "next/image"
 import slider from "@/public/icons/slider.svg"
 import { EventsCarouselProps } from "@/app/type"

@@ -1,4 +1,4 @@
-import styles from "@/app/components/events.module.css"
+import styles from "@/app/events/buying.module.css"
 import Image from "next/image"
 import { groupSeatsByRow, seatsData } from "@/app/data/seating"
 import close from "@/public/icons/group.svg"
@@ -24,7 +24,7 @@ export default function Seating() {
     return (
         <div className="flex flex_column">
             <div className={`${styles.scene} flex_column`}>
-                <div className="flex">
+                <div className={`${styles.prices_container} flex`}>
                     {Object.values(hallData.sectors).map((sector, idx) => <div className={`${styles.price} flex_sb`} key={idx}>
                         <span className={styles.price_color} style={{ backgroundColor: `${sector.color}` }}></span>
                         <span>{new Intl.NumberFormat("ru-RU").format(sector.price)}</span></div>)}
@@ -59,7 +59,6 @@ export default function Seating() {
                                 <p>{new Intl.NumberFormat("ru-RU").format(price)} ₽</p>
                             </div>
                             <Image className={styles.icon_close} src={close} alt="close" onClick={() => handleSeatClick(seatId, price)} />
-                            {/* <button className="about_event__buying_progress_seats_selected_close header__icon_close" onClick={() => handleSeatClick(seatId, price)}></button> */}
                         </div>;
                     })}
                 </div>

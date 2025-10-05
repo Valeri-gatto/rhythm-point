@@ -1,12 +1,12 @@
 'use client'
 
-import styles from "@/app/components/header.module.css"
+import { useEffect, useState } from 'react'
+import styles from "@/app/header.module.css"
+import Image from "next/image"
 import logo from "@/public/icons/logo.svg"
 import burger from "@/public/icons/burger.svg"
-import { useEffect, useState } from 'react'
-import { useWindowSize } from '../contexts/SizeContext';
-import Image from "next/image";
-import { NavBarProps } from "../type";
+import { useWindowSize } from "@/app/contexts/SizeContext"
+import { NavBarProps } from "@/app/type"
 
 export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProps) {
     const [showMenu, setShowMenu] = useState(false);

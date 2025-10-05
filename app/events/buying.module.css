@@ -1,0 +1,355 @@
+.step {
+    color: var(--wht-800);
+    font-size: var(--fs-600);
+}
+
+.buying_progress_grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap-s);
+}
+
+.grid_sell {
+    background-color: var(--wht-600);
+    height: clamp(3px, 3vh, 11px);
+    border-radius: 1em;
+}
+
+.grid_sell_active {
+    background-color: var(--prpl-800);
+    height: clamp(3px, 3vh, 11px);
+    border-radius: 1em;
+}
+
+.scene {
+    gap: var(--gap-l);
+    padding: 1.5em;
+    background-color: var(--wht-600);
+    border-radius: .5em;
+}
+
+.prices_container {
+    flex-wrap: wrap;
+}
+
+.price {
+    background-color: var(--wht-700);
+    padding: .3em .8em;
+    border-radius: 1em;
+    font-size: var(--fs-300);
+    gap: var(--gap-s);
+}
+
+.price_color {
+    display: inline-block;
+    height: 1em;
+    width: 1em;
+    border-radius: 50%;
+}
+
+.seats {
+    display: grid;
+    grid-template-rows: repeat(auto-fit, minmax(10px, 1fr));
+    justify-items: center;
+    gap: var(--gap-s);
+    flex-grow: 1;
+}
+
+.seats_row {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: var(--fs-200);
+}
+
+.seat {
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+}
+
+.seat:hover {
+    transform: scale(1.3);
+}
+
+.seat_occupied {
+    background-color: var(--wht-700) !important;
+    transform: scale(1);
+    cursor: default;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+}
+
+.seat_selected {
+    transform: scale(1.3);
+    position: relative;
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+}
+
+.seat_selected::before {
+    position: absolute;
+    content: '.';
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    right: calc(50% - 2.5px);
+    bottom: calc(50% - 2.5px);
+    background-color: var(--wht-900);
+    overflow: hidden;
+}
+
+.selected_seats_container {
+    display: flex;
+    justify-content: start;
+    gap: var(--gap-s);
+    flex-wrap: wrap;
+}
+
+.selected_seats {
+    line-height: 1;
+    gap: var(--gap-s);
+    padding: 0.8em 1em;
+    background-color: var(--wht-600);
+    border-radius: .5em;
+}
+
+.seats_common {
+    flex-basis: 10%;
+    align-self: flex-start;
+    justify-items: flex-end;
+    flex-wrap: nowrap;
+}
+
+.selected_seats_info {
+    gap: var(--gap-s);
+    min-width: 7em;
+}
+
+.place {
+    color: var(--wht-800);
+}
+
+.icon_close {
+    width: 1.8rem;
+    height: auto;
+    background-color: hsla(0, 0%, 0%, 0);
+    aspect-ratio: 1;
+    cursor: pointer;
+    background-size: contain;
+    padding: 0;
+    border: none;
+}
+
+.navigation_buttons {
+    justify-self: start;
+    display: flex;
+    gap: var(--gap-m);
+}
+
+.data {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        'name'
+        'surname'
+        'phone'
+        'mail'
+        'tos';
+    gap: var(--gap-m);
+}
+
+@media screen and (min-width: 30rem) {
+    .data {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            'name surname'
+            'phone mail'
+            'tos tos';
+        gap: var(--gap-l);
+    }
+}
+
+.name {
+    grid-area: name;
+}
+
+.surname {
+    grid-area: surname;
+}
+
+.phone {
+    grid-area: phone;
+}
+
+.mail {
+    grid-area: mail;
+}
+
+.tos {
+    grid-area: tos;
+}
+
+.data_input {
+    background-color: var(--wht-600);
+    border-radius: 16px;
+    padding: .5em 1em;
+    width: 100%;
+}
+
+.tos_input[type="checkbox"] {
+    accent-color: var(--prpl-700);
+    width: 1em;
+    height: 1em;
+    align-self: center;
+}
+
+.code_container,
+.invalid_code {
+    display: flex;
+    gap: var(--gap-s);
+    width: 100%;
+}
+
+.invalid_code>input {
+    background-color: var(--rd-800);
+}
+
+.code_num {
+    background-color: var(--wht-600);
+    border-radius: 16px;
+    font-size: var(--fs-400);
+    padding: .5em;
+    max-width: 60px;
+    text-align: center;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.code_num::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+@media screen and (min-width: 30rem) {
+    .code_num {
+        font-size: var(--fs-600);
+    }
+}
+
+.invalid>input {
+    background-color: var(--rd-800);
+}
+
+.payment {
+    align-items: start;
+    gap: var(--gap-xl);
+}
+
+.payment_method {
+    gap: var(--gap-m);
+    flex-basis: 40%;
+}
+
+@media screen and (max-width: 30rem) {
+    .payment {
+        flex-direction: column;
+    }
+
+    .payment_method {
+        width: 80%;
+    }
+}
+
+.payment_title {
+    font-size: var(--fs-600);
+}
+
+.payment_container {
+    border-radius: 0.73rem;
+    background: var(--wht-600);
+    padding: 0.5em;
+}
+
+.payment_card {
+    display: flex;
+    position: relative;
+    padding: 0.4em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.card_input {
+    display: none;
+}
+
+.payment_check_mark {
+    position: absolute;
+    right: 0;
+    height: 20px;
+    width: 20px;
+    top: calc(50% - 10px);
+    display: inline-block;
+    background-color: var(--wht-600);
+    border-radius: 50%;
+}
+
+.card_input:checked+.payment_check_mark {
+    background-color: var(--prpl-700) !important;
+}
+
+.payment_check_mark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.card_input:checked+.payment_check_mark:after {
+    display: block;
+}
+
+.payment_card .payment_check_mark:after {
+    top: 5px;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--wht-900);
+}
+
+.order {
+    gap: var(--gap-m);
+    flex-basis: 45%;
+}
+
+.order_info {
+    font-size: var(--fs-400);
+    border-radius: 0.73rem;
+    background: var(--wht-600);
+    padding: 0.5em;
+}
+
+.order_info>*+* {
+    position: relative;
+}
+
+.order_info>*+*::before {
+    position: absolute;
+    content: '.';
+    width: 100%;
+    height: 1px;
+    bottom: 100%;
+    background-color: var(--wht-600);
+    overflow: hidden;
+}
+
+.order_item {
+    padding: 0.6em;
+    gap: var(--gap-m);
+}

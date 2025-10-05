@@ -1,6 +1,6 @@
 import Input from "react-phone-number-input"
 import { useInformation } from "@/providers/purchase-provider"
-import styles from "@/app/components/events.module.css"
+import styles from "@/app/events/buying.module.css"
 import { SignUpFormState } from "@/app/type"
 
 export default function ContactInformation() {
@@ -24,12 +24,12 @@ export default function ContactInformation() {
             <div className={styles.data}>
                 <div className={styles.name} >
                     <label>Имя
-                        <input className={signUpInfo.validity.name ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.name} name="name" type="text" placeholder="Иван" onChange={handleChange} />
+                        <input className={signUpInfo.validity.name ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.name} name="name" type="text" placeholder="Иван" onChange={handleChange} autoComplete="off" />
                     </label>
                 </div>
                 <div className={styles.surname}>
                     <label>Фамилия
-                        <input className={signUpInfo.validity.surname ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.surname} name="surname" type="text" placeholder="Иванов" onChange={handleChange} />
+                        <input className={signUpInfo.validity.surname ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.surname} name="surname" type="text" placeholder="Иванов" onChange={handleChange} autoComplete="off" />
                     </label>
                 </div>
                 <div className={styles.phone}>
@@ -41,12 +41,13 @@ export default function ContactInformation() {
                             international
                             defaultCountry="RU"
                             value={signUpInfo.phone}
-                            onChange={(phoneNum) => updateFormData('phone', phoneNum)} />
+                            onChange={(phoneNum) => updateFormData('phone', phoneNum)}
+                            autoComplete="off" />
                     </label>
                 </div>
                 <div className={styles.mail}>
                     <label>Адрес электронной почты
-                        <input className={signUpInfo.validity.email ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.email} name="email" type="email" placeholder="ivanov@yandex.ru" onChange={handleChange} />
+                        <input className={signUpInfo.validity.email ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.email} name="email" type="email" placeholder="ivanov@yandex.ru" onChange={handleChange} autoComplete="off" />
                     </label>
                 </div>
                 <form className={`${styles.tos} flex gap_s`}>

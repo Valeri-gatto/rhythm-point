@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import styles from "@/app/components/genres.module.css"
+import styles from "@/app/genres/genres.module.css"
 import resultImg from "@/public/img/test/test_img.png"
 import defaultImg from "@/public/img/test/melody.png"
 import { PartOfGenres } from "@/app/type"

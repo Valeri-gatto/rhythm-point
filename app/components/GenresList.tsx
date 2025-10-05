@@ -1,4 +1,4 @@
-import styles from "@/app/components/home.module.css"
+import styles from "@/app/home.module.css"
 import { genres } from "@/app/data/genres"
 import Image from "next/image"
 import Link from "next/link"

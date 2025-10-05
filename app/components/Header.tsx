@@ -3,7 +3,7 @@
 import { createRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import styles from "@/app/components/header.module.css"
+import styles from "@/app/header.module.css"
 import place from "@/public/icons/place.svg"
 import { CityStore, confirmationNotNeeded, setCurrentCityIdx } from "@/app/contexts/CityContext"
 import NavBar from "@/app/components/NavBar"
