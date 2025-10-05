@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react'
 import styles from "@/app/header.module.css"
 import Image from "next/image"
-import logo from "@/public/icons/logo.svg"
-import burger from "@/public/icons/burger.svg"
+import Logo from "@/public/icons/logo.svg"
+import Burger from "@/public/icons/burger.svg"
 import { useWindowSize } from "@/app/contexts/SizeContext"
 import { NavBarProps } from "@/app/type"
 
@@ -25,7 +25,7 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
     return (
         <>
             <nav className={`${styles.header} flex_sb`}>
-                <Image src={logo} className="logo" alt="logo" />
+                <Logo className="logo" />
                 {
                     size === "PC" ?
                         <>
@@ -34,7 +34,7 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
                             </div>
                             {locationBtn}
                         </>
-                        : <Image src={burger} className={styles.burger_icon} onClick={handleClick} alt="burger_icon" />
+                        : <Burger className={styles.burger_icon} onClick={handleClick} />
                 }
             </nav >
             <div className={styles.header_position}>

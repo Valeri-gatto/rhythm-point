@@ -1,10 +1,9 @@
 'use client'
 
 import { createRef, useState, useSyncExternalStore } from 'react'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import styles from "@/app/header.module.css"
-import place from "@/public/icons/place.svg"
+import Place from "@/public/icons/place.svg"
 import { CityStore, confirmationNotNeeded, setCurrentCityIdx } from "@/app/contexts/CityContext"
 import NavBar from "@/app/components/NavBar"
 import Tags from "@/app/components/Tags"
@@ -32,7 +31,7 @@ export default function Header() {
     const btnEl = createRef<HTMLButtonElement>();
     const tags = <Tags activePath={pathname} />;
     const locationBtn = <div className={styles.location_btn_container}>
-        <Image src={place} alt="location_img" />
+        <Place />
         <button ref={btnEl} className={`${styles.location_btn} bold`} onClick={() => { setShownSelectCityMenu(!shownSelectCityMenu); confirmationNotNeeded(); }}>{selectedCity.city}</button>
     </div>;
 

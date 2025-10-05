@@ -1,10 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
 import { CalendarProps } from "@/app/type"
 import styles from "@/app/events/events.module.css"
-import slider from "@/public/icons/slider.svg"
+import Slider from "../../public/icons/slider.svg"
 
 function generateCalendar(days = 31): Date[] {
     const calendar: Date[] = [];
@@ -99,7 +98,7 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
         <span className={`${styles.month} bold`}>{monthName(curMonth)}</span>
         <div className={styles.calendar_container}>
             <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
-                <Image className={styles.slider} src={slider} alt="button_previous" />
+                <Slider className={styles.slider} />
             </button>
             <div className={styles.calendar_inner} ref={scroll_block} onScroll={scrollCalendar}>
                 {calendar.map((date, idx) => {
@@ -114,7 +113,7 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
                 })}
             </div>
             <button className="button_nav" onClick={() => { handleClick('right') }}>
-                <Image className={styles.slider} src={slider} alt="button_next" />
+                <Slider className={styles.slider} />
             </button>
         </div>
     </section>)

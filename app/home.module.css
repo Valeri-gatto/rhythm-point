@@ -116,6 +116,7 @@
     background: var(--wht-600);
     padding: 1em;
     position: relative;
+    max-height: 200px;
 }
 
 .genre_container:hover {
@@ -153,6 +154,7 @@
     object-fit: contain;
     width: 100%;
     height: auto;
+    max-height: 150px;
 }
 
 @media screen and (min-width: 570px) {

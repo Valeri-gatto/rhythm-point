@@ -2,8 +2,7 @@
 
 import { useRef, useSyncExternalStore } from "react"
 import styles from "@/app/home.module.css"
-import Image from "next/image"
-import slider from "@/public/icons/slider.svg"
+import Slider from "@/public/icons/slider.svg"
 import { EventsCarouselProps } from "@/app/type"
 import { CityStore } from "@/app/contexts/CityContext"
 import { events } from "@/app/data/events"
@@ -32,7 +31,7 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
             <h1 className="section_header">События в городе {city}</h1>
             <div className={styles.events_container}>
                 <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
-                    <Image className="slider" src={slider} alt="button_previous" />
+                    <Slider className="slider" />
                 </button>
 
                 <div className={styles.events} ref={scroll_block}>
@@ -44,7 +43,7 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
                 </div>
 
                 <button className="button_nav" onClick={() => { handleClick('right') }}>
-                    <Image className="slider" src={slider} alt="button_next" />
+                    <Slider className="slider" />
                 </button>
             </div>
         </section >

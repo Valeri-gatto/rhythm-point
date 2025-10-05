@@ -323,6 +323,12 @@
     background: var(--wht-900);
 }
 
+.line {
+    width: 100%;
+    border: none;
+    border: 1px solid var(--wht-600);
+}
+
 .order {
     gap: var(--gap-m);
     flex-basis: 45%;
@@ -333,20 +339,6 @@
     border-radius: 0.73rem;
     background: var(--wht-600);
     padding: 0.5em;
-}
-
-.order_info>*+* {
-    position: relative;
-}
-
-.order_info>*+*::before {
-    position: absolute;
-    content: '.';
-    width: 100%;
-    height: 1px;
-    bottom: 100%;
-    background-color: var(--wht-600);
-    overflow: hidden;
 }
 
 .order_item {

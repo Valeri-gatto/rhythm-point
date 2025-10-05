@@ -1,19 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import styles from "@/app/footer.module.css"
-import logo from "@/public/icons/logo.svg"
-import vk from "@/public/icons/social/vk.svg"
-import youtube from "@/public/icons/social/youtube.svg"
-import instagram from "@/public/icons/social/instagram.svg"
-import telegram from "@/public/icons/social/telegram.svg"
-import phone from "@/public/icons/contacts/phone.svg"
-import mail from "@/public/icons/contacts/mail.svg"
-import navigation from "@/public/icons/contacts/navigation.svg"
-import { useWindowSize } from "@/app/contexts/SizeContext"
-import { FooterStructure } from '../type'
 import Link from 'next/link'
-import Image from 'next/image'
+import styles from "@/app/footer.module.css"
+import Logo from "@/public/icons/logo.svg"
+import Vk from "@/public/icons/social/vk.svg"
+import Youtube from "@/public/icons/social/youtube.svg"
+import Instagram from "@/public/icons/social/instagram.svg"
+import Telegram from "@/public/icons/social/telegram.svg"
+import Phone from "@/public/icons/contacts/phone.svg"
+import Mail from "@/public/icons/contacts/mail.svg"
+import Navigation from "@/public/icons/contacts/navigation.svg"
+import { useWindowSize } from "@/app/contexts/SizeContext"
+import { FooterStructure } from "@/app/type"
+
 
 
 export default function Footer() {
@@ -55,15 +55,15 @@ export default function Footer() {
             name: 'Контакты',
             value: <ul className={`list flex_column gap_l ${styles.list}`}>
                 <li className={styles.contacts}>
-                    <Image src={phone} alt="phone_icon" />
+                    <Phone />
                     <span>+7 495 123-45-67</span>
                 </li>
                 <li className={styles.contacts}>
-                    <Image src={mail} alt="mail_icon" />
+                    <Mail />
                     <span>tochkaritma@yandex.ru</span>
                 </li>
                 <li className={styles.contacts}>
-                    <Image src={navigation} alt="navigation_icon" />
+                    <Navigation />
                     <span>ул. Музыкальная, д. 123, <br />
                         офис 100, г. Москва, Россия</span>
                 </li>
@@ -74,14 +74,14 @@ export default function Footer() {
     return (
         <footer className={styles.footer}>
             <div className="flex_column gap_l">
-                <Image src={logo} className="logo" alt="logo" />
+                <Logo className="logo" />
                 <div className="flex flex_column">
                     <p className="bold">Следи за нами</p>
                     <div className={`${styles.social_media} flex`}>
-                        <Image src={vk} alt="vk_icon" />
-                        <Image src={instagram} alt="instagram_icon" />
-                        <Image src={youtube} alt="youtube_icon" />
-                        <Image src={telegram} alt="telegram_icon" />
+                        <Vk />
+                        <Instagram />
+                        <Youtube />
+                        <Telegram />
                     </div>
                 </div>
                 <p className={styles.copyright}>

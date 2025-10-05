@@ -7,8 +7,8 @@ import { AllRusEvents, AllRusGenres, EventInfo } from "@/app/type"
 import { events_rus_type, genres_rus_list } from "@/app/data/genres"
 import { events } from "@/app/data/events"
 import styles from "@/app/events/events.module.css"
-import angleUp from "@/public/icons/angle-up.svg"
-import angleDown from "@/public/icons/angle-down.svg"
+import AngleUp from "@/public/icons/angle-up.svg"
+import AngleDown from "@/public/icons/angle-down.svg"
 import melody from "@/public/img/test/melody.png"
 import EventCard from "@/app/components/EventCard"
 import Calendar from "@/app/components/Calendar"
@@ -53,7 +53,7 @@ export default function EventsPage() {
                 <div className={styles.filters_container} onClick={() => setShownEv(!shownEv)}>
                     <div className={`${styles.dropdown} flex_sb`}>
                         <span>{selectedEvent ?? "Все события"}</span>
-                        {shownEv ? <Image src={angleUp} className="angle" alt="angle_up" /> : <Image src={angleDown} className="angle" alt="angle_down" />}
+                        {shownEv ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
                     {shownEv && (<ul className={`${styles.filters_list} list flex_column flex_sb`}>
                         <li className={styles.filter_item} onClick={() => setSelectedEvent(undefined)}>Все события</li>
@@ -66,7 +66,7 @@ export default function EventsPage() {
                 <div className={styles.filters_container} onClick={() => setShownGen(!shownGen)}>
                     <div className={`${styles.dropdown} flex_sb`}>
                         <span>{selectedGenre ?? "Жанры"}</span>
-                        {shownGen ? <Image src={angleUp} className="angle" alt="angle_up" /> : <Image src={angleDown} className="angle" alt="angle_down" />}
+                        {shownGen ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
                     {shownGen && (<ul className={`${styles.filters_list} list flex_column flex_sb`}>
                         <li className={styles.filter_item} onClick={() => setSelectedGenre(undefined)}> Все жанры</li>

@@ -1,9 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Image from 'next/image'
 import styles from "@/app/header.module.css"
-import close from "@/public/icons/close_dark_bg.svg"
+import Close from "@/public/icons/close_dark_bg.svg"
 import { cities } from "@/app/contexts/CityContext"
 import { SelectCityMenuProps } from "@/app/type"
 
@@ -57,7 +56,7 @@ export default function SelectCityMenu({ city, setSelected, btnRef }: SelectCity
             <div className={`${styles.choose_city_container} flex_column`}>
                 <div className="flex_sb bold">
                     <span>Выберите город</span>
-                    <Image src={close} className={styles.icon_close} onClick={() => setSelected(null)} alt="close_icon" />
+                    <Close className={styles.icon_close} onClick={() => setSelected(null)} />
                 </div>
                 <input value={searchTerm} placeholder={city} className={styles.choose_city_input} type="text" onChange={(e) => setSearchTerm(e.target.value)} />
             </div>

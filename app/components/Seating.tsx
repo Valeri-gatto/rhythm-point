@@ -1,7 +1,6 @@
 import styles from "@/app/events/buying.module.css"
-import Image from "next/image"
 import { groupSeatsByRow, seatsData } from "@/app/data/seating"
-import close from "@/public/icons/group.svg"
+import Close from "@/public/icons/group.svg"
 import { useInformation } from "@/providers/purchase-provider"
 import Seat from "@/app/components/Seat"
 
@@ -58,7 +57,7 @@ export default function Seating() {
                                 <p className={styles.place}>{seat.row} ряд, {seat.seat_number} место</p>
                                 <p>{new Intl.NumberFormat("ru-RU").format(price)} ₽</p>
                             </div>
-                            <Image className={styles.icon_close} src={close} alt="close" onClick={() => handleSeatClick(seatId, price)} />
+                            <Close className={styles.icon_close} onClick={() => handleSeatClick(seatId, price)} />
                         </div>;
                     })}
                 </div>
