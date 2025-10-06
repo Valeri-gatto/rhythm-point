@@ -308,6 +308,11 @@ h2 {
     }
 }
 
+.special {
+    font-style: italic;
+    text-decoration: underline;
+}
+
 .slider {
     aspect-ratio: 1;
     object-fit: contain;
@@ -324,11 +329,11 @@ h2 {
     width: 100%;
 }
 
-/* .page_not_found {
+.page_not_found {
     position: relative;
     z-index: 1;
     text-align: center;
     padding: 10% 0;
     line-height: 2;
     font-size: var(--fs-600);
-} */
+}
