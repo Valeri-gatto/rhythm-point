@@ -50,12 +50,12 @@ export default function EventsPage() {
             <h1 className="section_header">События в городе {city}</h1>
             <Calendar setSelectedDays={selectDays} />
             <div className={styles.filters}>
-                <div className={styles.filters_container} onClick={() => setShownEv(!shownEv)}>
+                <div className={styles.filters_container} onClick={() => setShownEv(!shownEv)} role="button">
                     <div className={`${styles.dropdown} flex_sb`}>
-                        <span>{selectedEvent ?? "Все события"}</span>
+                        <span id="label-for-events">{selectedEvent ?? "Все события"}</span>
                         {shownEv ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
-                    {shownEv && (<ul className={`${styles.filters_list} list flex_column flex_sb`}>
+                    {shownEv && (<ul className={`${styles.filters_list} list flex_column flex_sb`} aria-labelledby="label-for-events">
                         <li className={styles.filter_item} onClick={() => setSelectedEvent(undefined)}>Все события</li>
                         {events_rus_type.map(ev => {
                             return <li className={styles.filter_item} key={ev} onClick={() => setSelectedEvent(ev)}>{ev}</li>
@@ -63,12 +63,12 @@ export default function EventsPage() {
                     </ul>
                     )}
                 </div>
-                <div className={styles.filters_container} onClick={() => setShownGen(!shownGen)}>
+                <div className={styles.filters_container} onClick={() => setShownGen(!shownGen)} role="button">
                     <div className={`${styles.dropdown} flex_sb`}>
-                        <span>{selectedGenre ?? "Жанры"}</span>
+                        <span id="label-for-genres">{selectedGenre ?? "Жанры"}</span>
                         {shownGen ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
-                    {shownGen && (<ul className={`${styles.filters_list} list flex_column flex_sb`}>
+                    {shownGen && (<ul className={`${styles.filters_list} list flex_column flex_sb`} aria-labelledby="label-for-genres">
                         <li className={styles.filter_item} onClick={() => setSelectedGenre(undefined)}> Все жанры</li>
                         {genres_rus_list.map(genre => {
                             return <li className={styles.filter_item} key={genre} onClick={() => setSelectedGenre(genre)}>{genre}</li>

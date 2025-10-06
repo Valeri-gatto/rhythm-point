@@ -94,7 +94,7 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
 
 
 
-    return (<section>
+    return (<section aria-labelledby="filtered-by-date">
         <span className={`${styles.month} bold`}>{monthName(curMonth)}</span>
         <div className={styles.calendar_container}>
             <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
@@ -102,7 +102,7 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
             </button>
             <div className={styles.calendar_inner} ref={scroll_block} onScroll={scrollCalendar}>
                 {calendar.map((date, idx) => {
-                    return <div key={idx} className={getOuterClass(idx)} onClick={() => selectDay(idx)}>
+                    return <div role="button" key={idx} className={getOuterClass(idx)} onClick={() => selectDay(idx)}>
                         <div className={getInnerClass(idx)}>
                             <span className={`${styles.day} bold`}>{date.getDate()}</span>
                             <span className={(date.getDay() === 6) || (date.getDay() === 0) ? styles.weekend : styles.week}>

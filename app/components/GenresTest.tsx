@@ -85,8 +85,8 @@ export default function GenresTest() {
                     <ul>
                         {test[stageTest].answers.map((answer, index) => {
                             return (
-                                <label className={styles.test_answer} key={index} onClick={() => selectedAnswer(index)}> {answer.text}
-                                    <input className={styles.test_input} type="radio" name="radio" checked={choices[stageTest] === index} />
+                                <label className={styles.test_answer} key={index} onClick={() => selectedAnswer(index)} aria-labelledby={`label-for-${answer.text}`} role="button"> {answer.text}
+                                    <input id={`label-for-${answer.text}`} className={styles.test_input} type="radio" name="radio" checked={choices[stageTest] === index} />
                                     <span className={styles.test_check_mark}></span>
                                 </label>
                             )
@@ -103,7 +103,7 @@ export default function GenresTest() {
 
 
     return (
-        <section className="flex_sb">
+        <section className="flex_sb" aria-labelledby="test-your-genre">
             <div className={`${styles.test} flex_column`}>
                 {testBody}
             </div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import styles from "@/app/header.module.css"
-import Image from "next/image"
 import Logo from "@/public/icons/logo.svg"
 import Burger from "@/public/icons/burger.svg"
 import { useWindowSize } from "@/app/contexts/SizeContext"
@@ -34,7 +33,7 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
                             </div>
                             {locationBtn}
                         </>
-                        : <Burger className={styles.burger_icon} onClick={handleClick} />
+                        : <div aria-label="menu" role="button" onClick={handleClick}><Burger className={styles.burger_icon} /></div>
                 }
             </nav >
             <div className={styles.header_position}>

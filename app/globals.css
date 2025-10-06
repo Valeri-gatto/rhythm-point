@@ -117,6 +117,10 @@ a:hover {
     text-decoration: underline var(--wht-900) 1px;
 }
 
+svg {
+    display: block;
+}
+
 /* -----------------------------Font--------------------------------------------- */
 h1,
 h2 {
@@ -221,7 +225,7 @@ h2 {
 
 .icon_payment {
     aspect-ratio: 1;
-    width: 1.5em;
+    width: 1.8em;
     height: auto;
     display: inline-block;
 }

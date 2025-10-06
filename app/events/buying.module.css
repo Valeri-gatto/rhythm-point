@@ -285,6 +285,10 @@
     user-select: none;
 }
 
+.add_card {
+    filter: invert(1);
+}
+
 .card_input {
     display: none;
 }

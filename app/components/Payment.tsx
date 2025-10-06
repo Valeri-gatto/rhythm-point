@@ -2,7 +2,7 @@ import styles from "@/app/events/buying.module.css"
 import Sbp from "@/public/icons/payment/sbp.svg"
 import Mastercard from "@/public/icons/payment/mastercard.svg"
 import Mir from "@/public/icons/payment/mir.svg"
-import AddCard from "@/public/icons/payment/add_box.svg"
+import AddCard from "@/public/icons/payment/add_card.svg"
 import { useInformation } from "@/providers/purchase-provider"
 import { seatsData } from "@/app/data/seating"
 
@@ -31,7 +31,7 @@ export default function Payment() {
                             <input className={styles.card_input} type="radio" name="radio" />
                             <span className={styles.payment_check_mark}></span>
                         </label>
-                        <hr className={styles.line} />
+                        <hr className={styles.line} aria-hidden="true" />
                     </>)
                 })}
                 <label className={styles.payment_card} onClick={() => dispatch({ type: 'addCard', card: 'another' })}>
@@ -52,7 +52,7 @@ export default function Payment() {
                     <p className="bold">{info.eventName?.name}</p>
                     <p>{`${day}, ${time}, ${info.eventName?.location}`}</p>
                 </div>
-                <hr className={styles.line} />
+                <hr className={styles.line} aria-hidden="true" />
                 <div className={styles.order_item}>
                     {info.seats.map((seatId, idx) => {
                         const seat = seatsData.seats[seatId];
@@ -62,7 +62,7 @@ export default function Payment() {
                         </div>
                     })}
                 </div>
-                <hr className={styles.line} />
+                <hr className={styles.line} aria-hidden="true" />
                 <div className={`${styles.order_item} flex_sb`}>
                     <p>Итоговая стоимость</p>
                     <span>{info.totalPrice} ₽</span>

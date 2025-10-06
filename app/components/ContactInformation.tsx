@@ -23,17 +23,17 @@ export default function ContactInformation() {
         <>
             <div className={styles.data}>
                 <div className={styles.name} >
-                    <label>Имя
-                        <input className={signUpInfo.validity.name ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.name} name="name" type="text" placeholder="Иван" onChange={handleChange} autoComplete="off" />
+                    <label id="label-for-username">Имя
+                        <input className={signUpInfo.validity.name ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.name} name="name" type="text" placeholder="Иван" onChange={handleChange} autoComplete="off" aria-labelledby="label-for-username" />
                     </label>
                 </div>
                 <div className={styles.surname}>
-                    <label>Фамилия
-                        <input className={signUpInfo.validity.surname ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.surname} name="surname" type="text" placeholder="Иванов" onChange={handleChange} autoComplete="off" />
+                    <label id="label-for-surname">Фамилия
+                        <input className={signUpInfo.validity.surname ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.surname} name="surname" type="text" placeholder="Иванов" onChange={handleChange} autoComplete="off" aria-labelledby="label-for-surname" />
                     </label>
                 </div>
                 <div className={styles.phone}>
-                    <label>Номер телефона
+                    <label id="label-for-phone_number">Номер телефона
                         <Input
                             className={!signUpInfo.validity.phone ? styles.invalid : ''}
                             placeholder="+7 900 555-35-35"
@@ -42,12 +42,14 @@ export default function ContactInformation() {
                             defaultCountry="RU"
                             value={signUpInfo.phone}
                             onChange={(phoneNum) => updateFormData('phone', phoneNum)}
-                            autoComplete="off" />
+                            autoComplete="off"
+                            aria-labelledby="label-for-phone_number"
+                        />
                     </label>
                 </div>
                 <div className={styles.mail}>
-                    <label>Адрес электронной почты
-                        <input className={signUpInfo.validity.email ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.email} name="email" type="email" placeholder="ivanov@yandex.ru" onChange={handleChange} autoComplete="off" />
+                    <label id="label-for-mail">Адрес электронной почты
+                        <input className={signUpInfo.validity.email ? styles.data_input : `${styles.data_input} invalid_data`} value={signUpInfo.email} name="email" type="email" placeholder="ivanov@yandex.ru" onChange={handleChange} autoComplete="off" aria-labelledby="label-for-mail" />
                     </label>
                 </div>
                 <form className={`${styles.tos} flex gap_s`}>

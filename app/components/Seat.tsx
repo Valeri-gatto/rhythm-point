@@ -12,5 +12,5 @@ export default function Seat({ sector, seat, isSelected, onSeatClick }: SeatProp
         return className;
     };
 
-    return <div className={getSeatClassName()} style={{ backgroundColor: `${sector.color}` }} onClick={onSeatClick}></div>
+    return <div className={getSeatClassName()} style={{ backgroundColor: `${sector.color}` }} onClick={onSeatClick} role="button"></div>
 }

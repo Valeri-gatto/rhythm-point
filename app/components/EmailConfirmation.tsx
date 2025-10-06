@@ -138,7 +138,7 @@ export default function EmailConfirmation() {
         <>
             <div className="flex_column gap_s">
                 <p>На почту <span className="bold">{email}</span> был выслан шестизначный код. Введи его в поле ниже, чтобы продолжить покупку</p>
-                <div ref={input_nums} className={dataState === styles.invalid ? styles.invalid_code : styles.code_container} onFocus={focused} onClick={focused} onBlur={blurred} >
+                <div ref={input_nums} className={dataState === styles.invalid ? styles.invalid_code : styles.code_container} onFocus={focused} onClick={focused} onBlur={blurred} role="button" >
                     {code.map((el, idx) => <input readOnly disabled={uiState === 'disabled'} key={idx} className={`${styles.code_num} bold`} max="1" type="number" value={el} onKeyDown={keyDown} />)}
                 </div>
                 <p style={{ color: "var(--rd-900)" }}>В рамках demo введите код 000000</p>
