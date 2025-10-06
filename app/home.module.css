@@ -10,7 +10,7 @@
     line-height: 1;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: var(--gap-s);
+    gap: 0;
 }
 
 .preview_text_1 {
@@ -26,7 +26,7 @@
 .preview_text_2 {
     place-self: center;
     align-self: end;
-    grid-column-start: 3;
+    grid-column-start: 4;
     grid-column-end: 6;
     grid-row-start: 2;
     grid-row-end: 3;
@@ -52,7 +52,7 @@
     display: inline-block;
     place-self: center;
     object-fit: contain;
-    width: 28vw;
+    width: 16vw;
     height: auto;
 }
 
@@ -64,7 +64,7 @@
     display: inline-block;
     place-self: center;
     object-fit: contain;
-    width: 40vw;
+    width: 32vw;
     height: auto;
 }
 
@@ -76,7 +76,7 @@
     display: inline-block;
     place-self: center;
     object-fit: contain;
-    width: 20vw;
+    width: 12vw;
     height: auto;
 }
 
