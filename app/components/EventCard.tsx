@@ -11,23 +11,23 @@ export default function EventCard({ info }: { info: EventInfo }) {
 
     return (
         <article className={styles.card}>
-            <Link className={styles.card_link} href={`/events/${info.id}`}>
-                <Image className={styles.back_img} src={info.back_img} alt={info.name} />
-                <div className={`${styles.card_info} flex_column flex_sb`}>
+            <Link className={styles["card-link"]} href={`/events/${info.id}`}>
+                <Image className={styles["back-img"]} src={info.back_img} alt={info.name} />
+                <div className={`${styles["card-info"]} flex-column flex-sb`}>
                     <div>
-                        <ul className={styles.card_info_details}>
+                        <ul className={styles["card-info-details"]}>
                             <li>{info.genre_name}</li>
                             <li>{info.type}</li>
                             <li>{info.age}+</li>
                         </ul>
-                        <span className={`${styles.card_info_name} bold`}>{info.name}</span>
+                        <span className={`${styles["card-info-name"]} bold`}>{info.name}</span>
                     </div>
                     <div>
                         <div>
                             <p>{day}, {time}</p>
                             <p>{info.location}</p>
                         </div>
-                        <div className={styles.card_info_price}>
+                        <div className={styles["card-info-price"]}>
                             <Button text={`От ${info.price} ₽`} active={true} onClick={() => { }} />
                         </div>
                     </div>

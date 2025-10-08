@@ -4,11 +4,11 @@ import Button from "@/app/components/Button"
 
 export default function ConfirmCityMenu({ city, change, confirm }: ConfirmCityMenuProps) {
     return (
-        <div className={`${styles.confirm_city} flex_column`}>
+        <div className={`${styles["confirm-city"]} flex-column`}>
             <span>
                 Ваш город {city}?
             </span>
-            <div className={`${styles.confirm_city_buttons} flex`}>
+            <div className={`${styles["confirm-city-buttons"]} flex`}>
                 <Button text="Да" active={true} onClick={() => confirm()} />
                 <Button text="Сменить" active={false} onClick={() => change()} />
             </div>

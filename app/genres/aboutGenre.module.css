@@ -1,4 +1,4 @@
-.about_genre {
+.about-genre {
     padding-bottom: 2em;
 }
 
@@ -8,16 +8,16 @@
     overflow: hidden;
 }
 
-.preview_container {
+.preview-container {
     width: 100%;
 }
 
-.preview_img {
+.preview-img {
     width: inherit;
     height: inherit;
 }
 
-.preview_text {
+.preview-text {
     position: absolute;
     top: 0;
     left: 0;
@@ -31,7 +31,7 @@
     flex-wrap: wrap;
 }
 
-.preview_name {
+.preview-name {
     font-family: var(--font-south);
     line-height: 1;
     font-size: var(--fs-900);
@@ -53,7 +53,7 @@
     cursor: pointer;
 }
 
-.year_active {
+.year-active {
     color: var(--wht-900);
     cursor: pointer;
 }
@@ -65,17 +65,17 @@
     gap: var(--gap-s);
 }
 
-.content_title {
+.content-title {
     font-size: var(--fs-600);
 }
 
-.image_container {
+.image-container {
     flex-wrap: nowrap;
     align-self: center;
 }
 
-@media screen and (max-width: 65rem) {
-    .content_container {
+@media screen and (width <= 65rem) {
+    .content-container {
         flex-direction: column;
     }
 }
@@ -95,7 +95,7 @@
     justify-items: center;
 }
 
-@media screen and (max-width: 45rem) {
+@media screen and (width <= 45rem) {
     .albums {
         grid-template-columns: repeat(auto-fit, minmax(50%, 1fr));
     }
@@ -109,7 +109,7 @@
     width: 100%;
 }
 
-.album_img {
+.album-img {
     border-radius: 1.3rem;
     object-fit: cover;
     transition: transform 0.2s ease-in-out;
@@ -117,7 +117,7 @@
     height: auto;
 }
 
-.album_img:hover {
+.album-img:hover {
     transform: scale(1.07);
 }
 
@@ -142,7 +142,7 @@
     outline: 1px var(--wht-900) solid;
 }
 
-.card_info {
+.card-info {
     display: grid;
     column-gap: var(--gap-m);
     grid-template-areas:
@@ -150,14 +150,14 @@
         'image artist';
 }
 
-.card_img {
+.card-img {
     grid-area: image;
 }
 
-.card_title {
+.card-title {
     grid-area: title;
 }
 
-.card_artist {
+.card-artist {
     grid-area: artist;
 }

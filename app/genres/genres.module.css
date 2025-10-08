@@ -7,48 +7,48 @@
     gap: var(--gap-m);
 }
 
-.test_img {
+.test-img {
     width: clamp(200px, 30vw, 450px);
     height: auto;
     aspect-ratio: 4/3;
     object-fit: contain;
 }
 
-@media screen and (max-width: 30rem) {
+@media screen and (width <= 30rem) {
     .test {
         flex-basis: 100%;
     }
 
-    .test_img {
+    .test-img {
         display: none;
     }
 
-    .test_button {
+    .test-button {
         text-align: center;
     }
 }
 
-.test_answer {
+.test-answer {
     cursor: pointer;
     display: block;
     position: relative;
     padding-left: 35px;
     margin-bottom: 0.5rem;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
+    user-select: none;
+    user-select: none;
+    user-select: none;
     user-select: none;
 }
 
-.test_answer:hover {
+.test-answer:hover {
     text-decoration: underline;
 }
 
-.test_input {
+.test-input {
     display: none;
 }
 
-.test_check_mark {
+.test-check-mark {
     position: absolute;
     top: 3px;
     left: 0;
@@ -59,25 +59,25 @@
     border-radius: 50%;
 }
 
-.test_answer:hover .test_input+.test_check_mark {
+.test-answer:hover .test-input+.test-check-mark {
     background-color: var(--wht-700);
 }
 
-.test_input:checked+.test_check_mark {
+.test-input:checked+.test-check-mark {
     background-color: var(--prpl-900) !important;
 }
 
-.test_check_mark:after {
+.test-check-mark::after {
     content: "";
     position: absolute;
     display: none;
 }
 
-.test_input:checked+.test_check_mark:after {
+.test-input:checked+.test-check-mark::after {
     display: block;
 }
 
-.test_answer .test_check_mark:after {
+.test-answer .test-check-mark::after {
     top: 8px;
     left: 8px;
     width: 8px;

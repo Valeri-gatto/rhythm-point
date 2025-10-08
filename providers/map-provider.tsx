@@ -18,7 +18,7 @@ export function MapProvider({ children, lat, lng }: { children: ReactNode, lat: 
     if (!scriptLoaded) return <p>Map Script is loading ...</p>
 
     return (
-        <div className={`${styles.address_container} flex_column gap_s`}>
+        <div className={`${styles["address-container"]} flex-column gap-s`}>
             <GoogleMap mapContainerStyle={{ width: "100%", height: "100%" }} center={center} zoom={15}>
                 <Marker position={{ lat: lat, lng: lng }} />
                 <Circle options={{ fillColor: "FFFFFF", strokeWeight: 2 }} />

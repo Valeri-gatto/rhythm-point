@@ -54,22 +54,22 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
 
     function getOuterClass(idx: number) {
         if (startIdx === undefined || endIdx === undefined || idx < startIdx || idx > endIdx || (startIdx === endIdx)) {
-            return styles.outer_date
+            return styles["outer-date"]
         }
         if (idx === startIdx) {
-            return styles.outer_date_start
+            return styles["outer-date-start"]
         } else if (idx === endIdx) {
-            return styles.outer_date_end
+            return styles["outer-date-end"]
         } else {
-            return styles.outer_bg
+            return styles["outer-bg"]
         }
     }
 
     function getInnerClass(idx: number) {
         if (idx === startIdx || idx === endIdx) {
-            return `${styles.date_selected} flex_column`;
+            return `${styles["date-selected"]} flex-column`;
         } else {
-            return `${styles.date} flex_column`;
+            return `${styles.date} flex-column`;
         }
     }
 
@@ -96,11 +96,11 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
 
     return (<section aria-labelledby="filtered-by-date">
         <span className={`${styles.month} bold`}>{monthName(curMonth)}</span>
-        <div className={styles.calendar_container}>
-            <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
+        <div className={styles["calendar-container"]}>
+            <button className="button-nav_prev" onClick={() => { handleClick('left') }}>
                 <Slider className={styles.slider} />
             </button>
-            <div className={styles.calendar_inner} ref={scroll_block} onScroll={scrollCalendar}>
+            <div className={styles["calendar-inner"]} ref={scroll_block} onScroll={scrollCalendar}>
                 {calendar.map((date, idx) => {
                     return <div role="button" key={idx} className={getOuterClass(idx)} onClick={() => selectDay(idx)}>
                         <div className={getInnerClass(idx)}>
@@ -112,7 +112,7 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
                     </div>
                 })}
             </div>
-            <button className="button_nav" onClick={() => { handleClick('right') }}>
+            <button className="button-nav" onClick={() => { handleClick('right') }}>
                 <Slider className={styles.slider} />
             </button>
         </div>

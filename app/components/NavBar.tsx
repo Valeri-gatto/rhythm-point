@@ -23,24 +23,24 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
 
     return (
         <div className="container">
-            <nav className={`${styles.header_inner} flex_sb`}>
+            <nav className={`${styles["header-inner"]} flex-sb`}>
                 <Logo className="logo" />
                 {
                     size === "PC" ?
                         <>
-                            <div className="flex_sb gap_l">
+                            <div className="flex-sb gap-l">
                                 {tags}
                             </div>
                             {locationBtn}
                         </>
-                        : <div aria-label="menu" role="button" onClick={handleClick}><Burger className={styles.burger_icon} /></div>
+                        : <div aria-label="menu" role="button" onClick={handleClick}><Burger className={styles["burger-icon"]} /></div>
                 }
             </nav >
-            <div className={styles.header_position}>
+            <div className={styles["header-position"]}>
                 {showMenu &&
-                    <div className={`${styles.burger_menu} flex_sb gap_l`}>
+                    <div className={`${styles["burger-menu"]} flex-sb gap-l`}>
                         {locationBtn}
-                        <div className="flex_column gap_l">
+                        <div className="flex-column gap-l">
                             {tags}
                         </div >
                     </div >

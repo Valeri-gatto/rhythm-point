@@ -18,13 +18,13 @@ export default function Purchase() {
     </>
 
     return (
-        <section className="flex_column section_inner_gap">
-            <h1 className="section_header">Покупка билетов</h1>
-            <div className="flex_column gap_l">
-                <div className="flex_column gap_s">
+        <section className="flex-column section-inner_gap">
+            <h1 className="section-header">Покупка билетов</h1>
+            <div className="flex-column gap-l">
+                <div className="flex-column gap-s">
                     <p className={styles.step}>{stages[step]}</p>
-                    <div className={styles.buying_progress_grid}>
-                        {stages.map((el, idx) => <span key={el} className={step >= idx ? styles.grid_sell_active : styles.grid_sell} ></span>)}
+                    <div className={styles["buying-progress-grid"]}>
+                        {stages.map((el, idx) => <span key={el} className={step >= idx ? styles["grid-sell-active"] : styles["grid-sell"]} ></span>)}
                     </div>
                 </div>
                 {step === 0 && <Seating />}
@@ -32,7 +32,7 @@ export default function Purchase() {
                 {step === 2 && <EmailConfirmation />}
                 {step === 3 && <Payment />}
                 {step === 4 && confirmation}
-                <div className={styles.navigation_buttons}>
+                <div className={styles["navigation-buttons"]}>
                     {step > 0 && <Button text='Назад' active={false} onClick={() => dispatch({ type: 'prevStep' })} />}
                     <Button text={step === 3 ? 'Оплатить' : 'Далее'} active={true} disabled={!info.canProceed[step]} onClick={() => dispatch({ type: 'nextStep' })} />
                     {step === stages.length && <Button text='На главную' active={true} onClick={() => { dispatch({ type: 'restart' }) }} />}

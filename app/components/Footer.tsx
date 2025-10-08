@@ -27,7 +27,7 @@ export default function Footer() {
     const footer_info: FooterStructure[] = [
         {
             name: 'Жанры',
-            value: <ul className={`list flex_column ${styles.list}`}>
+            value: <ul className={`list flex-column ${styles.list}`}>
                 <Link href='/genres/pop'>Поп</Link>
                 <Link href='/genres/rock'>Рок</Link>
                 <Link href='/genres/classical'>Классика</Link>
@@ -38,14 +38,14 @@ export default function Footer() {
         },
         {
             name: 'Билеты',
-            value: <ul className={`list flex_column ${styles.list}`}>
+            value: <ul className={`list flex-column ${styles.list}`}>
                 <li><a>Акции и скидки</a></li>
                 <li><a>Условия возврата</a></li>
             </ul>
         },
         {
             name: 'Поддержка',
-            value: <ul className={`list flex_column ${styles.list}`}>
+            value: <ul className={`list flex-column ${styles.list}`}>
                 <li><a>Техническая поддержка</a></li>
                 <li><a>Политика конфиденциальности</a></li>
                 <li><a>Пользовательское соглашение</a></li>
@@ -53,7 +53,7 @@ export default function Footer() {
         },
         {
             name: 'Контакты',
-            value: <ul className={`list flex_column gap_l ${styles.list}`}>
+            value: <ul className={`list flex-column gap-l ${styles.list}`}>
                 <li className={styles.contacts}>
                     <Phone />
                     <span>+7 495 123-45-67</span>
@@ -73,12 +73,12 @@ export default function Footer() {
 
     return (
         <footer className={styles.footer}>
-            <div className={`${styles.footer_inner} container`}>
-                <div className="flex_column gap_l">
+            <div className={`${styles["footer-inner"]} container`}>
+                <div className="flex-column gap-l">
                     <Logo className="logo" />
-                    <div className="flex flex_column">
+                    <div className="flex flex-column">
                         <p className="bold">Следи за нами</p>
-                        <div className={`${styles.social_media} flex`}>
+                        <div className={`${styles["social-media"]} flex`}>
                             <Vk />
                             <Instagram />
                             <Youtube />
@@ -92,21 +92,21 @@ export default function Footer() {
                 </div>
 
                 {size === "PC" ?
-                    <div className={styles.inner_structure}>
+                    <div className={styles["inner-structure"]}>
                         {footer_info.map(column =>
-                            <div className="flex_column gap_s" key={column.name}>
+                            <div className="flex-column gap-s" key={column.name}>
                                 <h3 className="bold">{column.name}</h3>
                                 {column.value}
                             </div>
                         )}
                     </div>
                     :
-                    <div className={styles.inner_aside_structure}>
+                    <div className={styles["inner-aside-structure"]}>
                         <div>
-                            <ul className={`list flex_column ${styles.list}`}>
+                            <ul className={`list flex-column ${styles.list}`}>
                                 {footer_info.map((column, idx) =>
                                     <li key={column.name}>
-                                        <a className={idx === shownFooter ? "link link_active" : "link"} onClick={() => handleFooterClick(idx)}>{column.name}</a>
+                                        <a className={idx === shownFooter ? "link link-active" : "link"} onClick={() => handleFooterClick(idx)}>{column.name}</a>
                                     </li>
                                 )}
                             </ul>

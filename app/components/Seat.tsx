@@ -5,9 +5,9 @@ export default function Seat({ sector, seat, isSelected, onSeatClick }: SeatProp
     const getSeatClassName = () => {
         let className = styles.seat;
         if (seat.isOccupied) {
-            className = styles.seat_occupied;
+            className = styles["seat-occupied"];
         } else if (isSelected) {
-            className = styles.seat_selected;
+            className = styles["seat-selected"];
         }
         return className;
     };

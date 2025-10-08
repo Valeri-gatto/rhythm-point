@@ -7,12 +7,12 @@ import img3 from "@/public/img/preview/prev_img3.png"
 export default function Preview() {
     return (
         <section className={styles.preview}>
-            <span className={styles.preview_text_1}>УЗНАЙ</span>
-            <Image className={styles.preview_img_2} src={img2} alt="party" />
-            <Image className={styles.preview_img_1} src={img1} alt="guitar_player" />
-            <span className={styles.preview_text_2}>БОЛЬШЕ</span>
-            <span className={styles.preview_text_3}>О&nbsp;МУЗЫКЕ</span>
-            <Image className={styles.preview_img_3} src={img3} alt="singer" />
+            <span className={styles["preview-text-1"]}>УЗНАЙ</span>
+            <Image className={styles["preview-img-2"]} src={img2} alt="party" />
+            <Image className={styles["preview-img-1"]} src={img1} alt="guitar_player" />
+            <span className={styles["preview-text-2"]}>БОЛЬШЕ</span>
+            <span className={styles["preview-text-3"]}>О&nbsp;МУЗЫКЕ</span>
+            <Image className={styles["preview-img-3"]} src={img3} alt="singer" />
         </section>
     )
 }

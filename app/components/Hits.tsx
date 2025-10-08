@@ -10,11 +10,11 @@ export default function Hits({ playlist }: GenreHitsProps) {
 
     function madeCard() {
         const list = playlist.map((info) => {
-            return <div key={info.name} className={`${styles.card} flex_sb`}>
-                <div className={styles.card_info}>
-                    <Image className={styles.card_img} src={info.album} alt="cover" />
-                    <span className={`${styles.card_title} bold`}>{info.name}</span>
-                    <span className={styles.card_artist}>{info.author}</span>
+            return <div key={info.name} className={`${styles.card} flex-sb`}>
+                <div className={styles["card-info"]}>
+                    <Image className={styles["card-img"]} src={info.album} alt="cover" />
+                    <span className={`${styles["card-title"]} bold`}>{info.name}</span>
+                    <span className={styles["card-artist"]}>{info.author}</span>
                 </div>
                 <span>{info.time}</span>
             </div >
@@ -34,8 +34,8 @@ export default function Hits({ playlist }: GenreHitsProps) {
     }
 
     return (
-        <section className="flex_column section_inner_gap">
-            <h1 className="section_header">Хиты месяца</h1>
+        <section className="flex-column section-inner_gap">
+            <h1 className="section-header">Хиты месяца</h1>
             <div className="flex">
                 {madeCard()}
             </div>

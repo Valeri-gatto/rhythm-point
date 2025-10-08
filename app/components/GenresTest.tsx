@@ -58,9 +58,9 @@ export default function GenresTest() {
         case -1:
             testBody =
                 <>
-                    <h1 className="section_header">Какой жанр тебе подходит?</h1>
+                    <h1 className="section-header">Какой жанр тебе подходит?</h1>
                     <p>Мы все разные, и у каждого из нас есть свой уникальный музыкальный вкус. Но какой жанр действительно резонирует с твоей личностью? Пройди тест и узнай, какой музыкальный жанр подходит именно тебе</p>
-                    <div className={styles.test_button}>
+                    <div className={styles["test-button"]}>
                         <Button text='Начать' active={true} onClick={() => setStageTest(0)} />
                     </div>
                 </>
@@ -68,9 +68,9 @@ export default function GenresTest() {
         case test.length:
             testBody =
                 <>
-                    <h1 className="section_header">Музыка для твоей души — {testResult[resultGenre || 'pop'].genre}</h1>
+                    <h1 className="section-header">Музыка для твоей души — {testResult[resultGenre || 'pop'].genre}</h1>
                     <p>{testResult[resultGenre || 'pop'].description}</p>
-                    <div className={styles.test_button}>
+                    <div className={styles["test-button"]}>
                         <Button text='Пройти ещё раз' active={true} onClick={() => { setStageTest(0); setResultGenre(undefined); setChoices([]) }} />
                     </div>
                 </>
@@ -85,15 +85,15 @@ export default function GenresTest() {
                     <ul>
                         {test[stageTest].answers.map((answer, index) => {
                             return (
-                                <label className={styles.test_answer} key={index} onClick={() => selectedAnswer(index)} id={`label-for-${answer.text}`} role="button"> {answer.text}
-                                    <input aria-labelledby={`label-for-${answer.text}`} className={styles.test_input} type="radio" name="radio" checked={choices[stageTest] === index} />
-                                    <span className={styles.test_check_mark}></span>
+                                <label className={styles["test-answer"]} key={index} onClick={() => selectedAnswer(index)} id={`label-for-${answer.text}`} role="button"> {answer.text}
+                                    <input aria-labelledby={`label-for-${answer.text}`} className={styles["test-input"]} type="radio" name="radio" checked={choices[stageTest] === index} />
+                                    <span className={styles["test-check-mark"]}></span>
                                 </label>
                             )
                         })}
                     </ul>
                     {stageTest !== 0 &&
-                        <div className={styles.test_button}>
+                        <div className={styles["test-button"]}>
                             <Button text='Назад' active={false} onClick={() => setStageTest(stageTest - 1)} />
                         </div>
                     }
@@ -103,11 +103,11 @@ export default function GenresTest() {
 
 
     return (
-        <section className="flex_sb" aria-labelledby="test-your-genre">
-            <div className={`${styles.test} flex_column`}>
+        <section className="flex-sb" aria-labelledby="test-your-genre">
+            <div className={`${styles.test} flex-column`}>
                 {testBody}
             </div>
-            <Image className={styles.test_img} src={resultGenre ? resultImg : defaultImg} alt="music" />
+            <Image className={styles["test-img"]} src={resultGenre ? resultImg : defaultImg} alt="music" />
         </section >
     )
 }

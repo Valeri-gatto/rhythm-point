@@ -17,16 +17,16 @@ export default function AboutGenrePage() {
     const genre = genre_page_info.pop;
 
     return (
-        <main className={`${styles.about_genre} flex_column section_gap`}>
+        <main className={`${styles["about-genre"]} flex-column section-gap`}>
             <div className={styles.preview}>
-                <div className={styles.preview_container}>
-                    <Image className={styles.preview_img} src={genre.img} alt={genre.name} />
+                <div className={styles["preview-container"]}>
+                    <Image className={styles["preview-img"]} src={genre.img} alt={genre.name} />
                 </div>
-                <div className={styles.preview_text}>
-                    <span className={styles.preview_name}>{genre.name}</span>
+                <div className={styles["preview-text"]}>
+                    <span className={styles["preview-name"]}>{genre.name}</span>
                 </div>
             </div>
-            <div className={`${styles.inner} flex_column section_gap`}>
+            <div className={`${styles.inner} flex-column section-gap`}>
                 <GenreHistory history={genre.history} />
                 <Albums albums={genre.albums} />
                 <Hits playlist={genre.hits} />

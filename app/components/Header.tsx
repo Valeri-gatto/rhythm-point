@@ -30,9 +30,9 @@ export default function Header() {
     }
     const btnEl = createRef<HTMLButtonElement>();
     const tags = <Tags activePath={pathname} />;
-    const locationBtn = <div className={styles.location_btn_container}>
+    const locationBtn = <div className={styles["location-btn-container"]}>
         <Place />
-        <button ref={btnEl} className={`${styles.location_btn} bold`} onClick={() => { setShownSelectCityMenu(!shownSelectCityMenu); confirmationNotNeeded(); }}>{selectedCity.city}</button>
+        <button ref={btnEl} className={`${styles["location-btn"]} bold`} onClick={() => { setShownSelectCityMenu(!shownSelectCityMenu); confirmationNotNeeded(); }}>{selectedCity.city}</button>
     </div>;
 
     const subHeaderMenus = <>

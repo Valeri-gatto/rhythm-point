@@ -43,14 +43,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${font_vela.className} ${font_south.variable} ${styles.relative}`}>
-        <div className={styles.back_img_container}>
-          <Image className={styles.back_img} src={backImg} alt="background" loading="eager" priority={true} />
+        <div className={styles["back-img-container"]}>
+          <Image className={styles["back-img"]} src={backImg} alt="background" loading="eager" priority={true} />
         </div>
-        <div className={styles.top_content}>
+        <div className={styles["top-content"]}>
           <Header />
           <div className="container">
-            <div className={styles.back_img_container_wav}></div>
-            <div className={styles.top_content}>
+            <div className={styles["back-img-container-wav"]}></div>
+            <div className={styles["top-content"]}>
               {children}
             </div>
           </div>

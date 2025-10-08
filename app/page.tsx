@@ -6,7 +6,7 @@ import EventsCarousel from "@/app/components/EventsCarousel"
 
 export default function HomePage() {
   return (
-    <main className={`${styles.main} flex_column section_gap`}>
+    <main className={`${styles.main} flex-column section-gap`}>
       <Preview />
       <AboutUs />
       <GenresList />

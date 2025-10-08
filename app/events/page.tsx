@@ -46,43 +46,43 @@ export default function EventsPage() {
 
 
     return (
-        <main className={`${styles.events} flex_column section_inner_gap`}>
-            <h1 className="section_header">События в городе {city}</h1>
+        <main className={`${styles.events} flex-column section-inner_gap`}>
+            <h1 className="section-header">События в городе {city}</h1>
             <Calendar setSelectedDays={selectDays} />
             <div className={styles.filters}>
-                <div className={styles.filters_container} onClick={() => setShownEv(!shownEv)} role="button">
-                    <div className={`${styles.dropdown} flex_sb`}>
+                <div className={styles["filters-container"]} onClick={() => setShownEv(!shownEv)} role="button">
+                    <div className={`${styles.dropdown} flex-sb`}>
                         <span id="label-for-events">{selectedEvent ?? "Все события"}</span>
                         {shownEv ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
-                    {shownEv && (<ul className={`${styles.filters_list} list flex_column flex_sb`} aria-labelledby="label-for-events">
-                        <li className={styles.filter_item} onClick={() => setSelectedEvent(undefined)}>Все события</li>
+                    {shownEv && (<ul className={`${styles["filters-list"]} list flex-column flex-sb`} aria-labelledby="label-for-events">
+                        <li className={styles["filters-item"]} onClick={() => setSelectedEvent(undefined)}>Все события</li>
                         {events_rus_type.map(ev => {
-                            return <li className={styles.filter_item} key={ev} onClick={() => setSelectedEvent(ev)}>{ev}</li>
+                            return <li className={styles["filters-item"]} key={ev} onClick={() => setSelectedEvent(ev)}>{ev}</li>
                         })}
                     </ul>
                     )}
                 </div>
-                <div className={styles.filters_container} onClick={() => setShownGen(!shownGen)} role="button">
-                    <div className={`${styles.dropdown} flex_sb`}>
+                <div className={styles["filters-container"]} onClick={() => setShownGen(!shownGen)} role="button">
+                    <div className={`${styles.dropdown} flex-sb`}>
                         <span id="label-for-genres">{selectedGenre ?? "Жанры"}</span>
                         {shownGen ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
-                    {shownGen && (<ul className={`${styles.filters_list} list flex_column flex_sb`} aria-labelledby="label-for-genres">
-                        <li className={styles.filter_item} onClick={() => setSelectedGenre(undefined)}> Все жанры</li>
+                    {shownGen && (<ul className={`${styles["filters-list"]} list flex-column flex-sb`} aria-labelledby="label-for-genres">
+                        <li className={styles["filters-item"]} onClick={() => setSelectedGenre(undefined)}> Все жанры</li>
                         {genres_rus_list.map(genre => {
-                            return <li className={styles.filter_item} key={genre} onClick={() => setSelectedGenre(genre)}>{genre}</li>
+                            return <li className={styles["filters-item"]} key={genre} onClick={() => setSelectedGenre(genre)}>{genre}</li>
                         })}
                     </ul>
                     )}
                 </div>
             </div>
             {
-                (cardList.length !== 0) ? (<section className={styles.events_grid}>
+                (cardList.length !== 0) ? (<section className={styles["events-grid"]}>
                     {cardList.map((ev, idx) => {
                         return <EventCard key={idx} info={ev} />
                     })}
-                </section>) : (<section className={styles.events_no_filters}>
+                </section>) : (<section className={styles["events-no-filters"]}>
                     <Image className={styles.melody} src={melody} alt="melody" />
                     <p>К сожалению, мероприятий, соответствующих вашему запросу, не найдено</p>
                 </section>)

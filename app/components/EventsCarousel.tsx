@@ -27,20 +27,20 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
     }
 
     return (
-        <section className="flex_column section_inner_gap">
-            <h1 className="section_header">События в городе {city}</h1>
-            <div className={styles.events_container}>
-                <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
+        <section className="flex-column section-inner_gap">
+            <h1 className="section-header">События в городе {city}</h1>
+            <div className={styles["events-container"]}>
+                <button className="button-nav_prev" onClick={() => { handleClick('left') }}>
                     <Slider className="slider" />
                 </button>
                 <div className={styles.events} ref={scroll_block}>
                     {shownEvents.map(ev => (
-                        <div key={ev.id} className={styles.event_card}>
+                        <div key={ev.id} className={styles["event-card"]}>
                             <EventCard info={ev} />
                         </div>
                     ))}
                 </div>
-                <button className="button_nav" onClick={() => { handleClick('right') }}>
+                <button className="button-nav" onClick={() => { handleClick('right') }}>
                     <Slider className="slider" />
                 </button>
             </div>

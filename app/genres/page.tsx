@@ -4,7 +4,7 @@ import GenresTest from "@/app/components/GenresTest"
 
 export default function GenresPage() {
     return (
-        <main className={`${styles.genres} flex_column section_gap`}>
+        <main className={`${styles.genres} flex-column section-gap`}>
             <GenresTest />
             <GenresList />
         </main>
