@@ -33,7 +33,6 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
                 <button className="button_nav_prev" onClick={() => { handleClick('left') }}>
                     <Slider className="slider" />
                 </button>
-
                 <div className={styles.events} ref={scroll_block}>
                     {shownEvents.map(ev => (
                         <div key={ev.id} className={styles.event_card}>
@@ -41,7 +40,6 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
                         </div>
                     ))}
                 </div>
-
                 <button className="button_nav" onClick={() => { handleClick('right') }}>
                     <Slider className="slider" />
                 </button>

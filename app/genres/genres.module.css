@@ -1,7 +1,5 @@
 .genres {
     padding: 2em var(--pad-page);
-    position: relative;
-    z-index: 1;
 }
 
 .test {

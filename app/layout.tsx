@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import "./globals.css"
 import localFont from "next/font/local"
-import styles from "@/app/layout.module.css"
+import backImg from "@/public/img/background/background.png"
+import styles from "@/app/home.module.css"
 import Header from "@/app/components/Header"
 import Footer from "@/app/components/Footer"
 
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
 
 const font_south = localFont({
   src: "../public/fonts/South/South.woff",
-  variable: "--font-south"
+  variable: "--font-south",
+  preload: true
 })
 
 const font_vela = localFont({
@@ -39,18 +42,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${font_vela.className} ${font_south.variable}`}>
+      <body className={`${font_vela.className} ${font_south.variable} ${styles.relative}`}>
+        <div className={styles.back_img_container}>
+          <Image className={styles.back_img} src={backImg} alt="background" loading="eager" priority={true} />
+        </div>
         <div className="container">
-          <Header />
-          <div className={styles.background_container}>
-            <div className={styles.background_side_left}></div>
-            <div className={styles.background_side_right}></div>
-            <div className={styles.background}>
-              <div className={styles.waves}></div>
-              {children}
-            </div>
+          <div className={styles.back_img_container_wav}></div>
+          <div className={styles.top_content}>
+            <Header />
+            {children}
+            <Footer />
           </div>
-          <Footer />
         </div>
       </body >
     </html >

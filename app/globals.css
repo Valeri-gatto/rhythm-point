@@ -133,6 +133,7 @@ h2 {
     max-width: var(--container-max-width);
     min-width: 320px;
     margin: 0 auto;
+    position: relative;
 }
 
 .logo {
@@ -330,8 +331,6 @@ h2 {
 }
 
 .page_not_found {
-    position: relative;
-    z-index: 1;
     text-align: center;
     padding: 10% 0;
     line-height: 2;

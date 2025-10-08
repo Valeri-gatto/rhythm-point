@@ -19,7 +19,7 @@ export default function AboutEventPage() {
     const time = date.toLocaleString("ru-RU", { hour: "2-digit", minute: "2-digit" });
 
     return (
-        <main className={`${styles.about_event} flex_column section_gap`}>
+        <main className="flex_column section_gap">
             <section className={styles.header}>
                 <Image className={styles.header_back_img} src={info.back_img} alt={info.name} />
                 <div className={`${styles.header_info} flex_column flex_sb`} >

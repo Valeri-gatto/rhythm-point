@@ -23,23 +23,23 @@ export default function Payment() {
             <div className={`${styles.payment_container} flex_column`}>
                 {payment.map((el, idx) => {
                     return (<>
-                        <label className={styles.payment_card} key={idx} onClick={() => dispatch({ type: 'addCard', card: el.name })}>
+                        <label className={styles.payment_card} key={idx} onClick={() => dispatch({ type: 'addCard', card: el.name })} id={`label-for-${el.name}`}>
                             <div className="flex gap_s">
                                 {el.icon}
                                 <p>{el.name}</p>
                             </div>
-                            <input className={styles.card_input} type="radio" name="radio" />
+                            <input className={styles.card_input} type="radio" name="radio" aria-labelledby={`label-for-${el.name}`} />
                             <span className={styles.payment_check_mark}></span>
                         </label>
                         <hr className={styles.line} aria-hidden="true" />
                     </>)
                 })}
                 <label className={styles.payment_card} onClick={() => dispatch({ type: 'addCard', card: 'another' })}>
-                    <div className="flex gap_s">
+                    <div className="flex gap_s" id="label-for-another-card">
                         <AddCard className={`${styles.add_card} icon_payment`} />
                         <p>Другая карта</p>
                     </div>
-                    <input className={styles.card_input} type="radio" name="radio" />
+                    <input className={styles.card_input} type="radio" name="radio" aria-labelledby="label-for-another-card" />
                     <span className={styles.payment_check_mark}></span>
                 </label>
             </div>
