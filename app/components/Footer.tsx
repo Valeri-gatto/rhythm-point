@@ -73,46 +73,48 @@ export default function Footer() {
 
     return (
         <footer className={styles.footer}>
-            <div className="flex_column gap_l">
-                <Logo className="logo" />
-                <div className="flex flex_column">
-                    <p className="bold">Следи за нами</p>
-                    <div className={`${styles.social_media} flex`}>
-                        <Vk />
-                        <Instagram />
-                        <Youtube />
-                        <Telegram />
-                    </div>
-                </div>
-                <p className={styles.copyright}>
-                    &copy;2025 Точка ритма <br />
-                    Все права защищены
-                </p>
-            </div>
-
-            {size === "PC" ?
-                <div className={styles.inner_structure}>
-                    {footer_info.map(column =>
-                        <div className="flex_column gap_s" key={column.name}>
-                            <h3 className="bold">{column.name}</h3>
-                            {column.value}
+            <div className={`${styles.footer_inner} container`}>
+                <div className="flex_column gap_l">
+                    <Logo className="logo" />
+                    <div className="flex flex_column">
+                        <p className="bold">Следи за нами</p>
+                        <div className={`${styles.social_media} flex`}>
+                            <Vk />
+                            <Instagram />
+                            <Youtube />
+                            <Telegram />
                         </div>
-                    )}
-                </div>
-                :
-                <div className={styles.inner_aside_structure}>
-                    <div>
-                        <ul className={`list flex_column ${styles.list}`}>
-                            {footer_info.map((column, idx) =>
-                                <li key={column.name}>
-                                    <a className={idx === shownFooter ? "link link_active" : "link"} onClick={() => handleFooterClick(idx)}>{column.name}</a>
-                                </li>
-                            )}
-                        </ul>
                     </div>
-                    <div>{footer_info[shownFooter].value}</div>
+                    <p className={styles.copyright}>
+                        &copy;2025 Точка ритма <br />
+                        Все права защищены
+                    </p>
                 </div>
-            }
+
+                {size === "PC" ?
+                    <div className={styles.inner_structure}>
+                        {footer_info.map(column =>
+                            <div className="flex_column gap_s" key={column.name}>
+                                <h3 className="bold">{column.name}</h3>
+                                {column.value}
+                            </div>
+                        )}
+                    </div>
+                    :
+                    <div className={styles.inner_aside_structure}>
+                        <div>
+                            <ul className={`list flex_column ${styles.list}`}>
+                                {footer_info.map((column, idx) =>
+                                    <li key={column.name}>
+                                        <a className={idx === shownFooter ? "link link_active" : "link"} onClick={() => handleFooterClick(idx)}>{column.name}</a>
+                                    </li>
+                                )}
+                            </ul>
+                        </div>
+                        <div>{footer_info[shownFooter].value}</div>
+                    </div>
+                }
+            </div>
         </footer >
     )
 }

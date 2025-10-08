@@ -1,12 +1,16 @@
 .header {
     background-color: var(--blck-900);
     font-size: var(--fs-500);
-    padding: 1.5rem;
-    z-index: 3;
-    max-height: 80px;
-    width: 100%;
     position: relative;
+}
+
+.header_inner {
+    position: relative;
+    z-index: 3;
     border-bottom: white 1px solid;
+    padding: 1.5rem;
+    width: 100%;
+    max-height: 80px;
 }
 
 .header_position {

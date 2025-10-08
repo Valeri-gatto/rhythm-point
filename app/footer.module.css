@@ -2,6 +2,9 @@
     background-color: var(--blck-900);
     font-size: var(--fs-400);
     padding: 2rem;
+}
+
+.footer_inner {
     display: flex;
     justify-content: space-between;
     flex-direction: column-reverse;
@@ -9,7 +12,7 @@
 }
 
 @media screen and (min-width: 30rem) {
-    .footer {
+    .footer_inner {
         flex-direction: row;
     }
 }

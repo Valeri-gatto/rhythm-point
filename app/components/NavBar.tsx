@@ -22,8 +22,8 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
     }, [size]);
 
     return (
-        <>
-            <nav className={`${styles.header} flex_sb`}>
+        <div className="container">
+            <nav className={`${styles.header_inner} flex_sb`}>
                 <Logo className="logo" />
                 {
                     size === "PC" ?
@@ -47,6 +47,6 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
                 }
                 {subHeaderMenus}
             </div >
-        </>
+        </div >
     )
 }

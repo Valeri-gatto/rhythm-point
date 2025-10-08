@@ -46,13 +46,15 @@ export default function RootLayout({
         <div className={styles.back_img_container}>
           <Image className={styles.back_img} src={backImg} alt="background" loading="eager" priority={true} />
         </div>
-        <div className="container">
-          <div className={styles.back_img_container_wav}></div>
-          <div className={styles.top_content}>
-            <Header />
-            {children}
-            <Footer />
+        <div className={styles.top_content}>
+          <Header />
+          <div className="container">
+            <div className={styles.back_img_container_wav}></div>
+            <div className={styles.top_content}>
+              {children}
+            </div>
           </div>
+          <Footer />
         </div>
       </body >
     </html >

@@ -41,7 +41,7 @@ export default function Header() {
     </>
 
 
-    return (<header>
+    return <header className={styles.header}>
         <NavBar tags={tags} locationBtn={locationBtn} subHeaderMenus={subHeaderMenus} />
-    </header>)
+    </header>
 }
