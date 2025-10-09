@@ -1,4 +1,4 @@
-import styles from "@/app/events/buying.module.css"
+import styles from "@/app/[city]/events/buying.module.css"
 import Sbp from "@/public/icons/payment/sbp.svg"
 import Mastercard from "@/public/icons/payment/mastercard.svg"
 import Mir from "@/public/icons/payment/mir.svg"

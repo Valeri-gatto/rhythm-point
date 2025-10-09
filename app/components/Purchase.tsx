@@ -1,5 +1,5 @@
 import { useInformation } from "@/providers/purchase-provider"
-import styles from "@/app/events/buying.module.css"
+import styles from "@/app/[city]/events/buying.module.css"
 import Button from "@/app/components/Button"
 import Seating from "@/app/components/Seating"
 import ContactInformation from "@/app/components/ContactInformation"

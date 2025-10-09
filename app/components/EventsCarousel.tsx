@@ -1,17 +1,17 @@
 'use client'
 
-import { useRef, useSyncExternalStore } from "react"
+import { useRef } from "react"
 import styles from "@/app/home.module.css"
 import Slider from "@/public/icons/slider.svg"
 import { EventsCarouselProps } from "@/app/type"
-import { CityStore } from "@/app/contexts/CityContext"
 import { events } from "@/app/data/events"
 import EventCard from "@/app/components/EventCard"
+import { useParams } from "next/navigation"
+import { getRussianCity } from "../data/cities"
 
 export default function EventsCarousel({ genre }: EventsCarouselProps) {
+    const city = getRussianCity(useParams<{ city: string }>().city);
     const scroll_block = useRef<HTMLDivElement>(null);
-    const selectedCity = useSyncExternalStore(CityStore.subscribe, CityStore.getSnapshot);
-    const city = selectedCity.city;
 
     const shownEvents = genre ?
         events.filter(inf => inf.genre === genre) : events;

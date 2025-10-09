@@ -1,5 +1,5 @@
 import { SeatProps } from "@/app/type"
-import styles from "@/app/events/buying.module.css"
+import styles from "@/app/[city]/events/buying.module.css"
 
 export default function Seat({ sector, seat, isSelected, onSeatClick }: SeatProps) {
     const getSeatClassName = () => {

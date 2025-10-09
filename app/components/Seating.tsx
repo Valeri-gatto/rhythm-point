@@ -1,4 +1,4 @@
-import styles from "@/app/events/buying.module.css"
+import styles from "@/app/[city]/events/buying.module.css"
 import { groupSeatsByRow, seatsData } from "@/app/data/seating"
 import Close from "@/public/icons/group.svg"
 import { useInformation } from "@/providers/purchase-provider"

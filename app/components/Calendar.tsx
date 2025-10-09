@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { CalendarProps } from "@/app/type"
-import styles from "@/app/events/events.module.css"
+import styles from "@/app/[city]/events/events.module.css"
 import Slider from "../../public/icons/slider.svg"
 
 function generateCalendar(days = 31): Date[] {

@@ -1,17 +1,18 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
-import { CityStore } from "@/app/contexts/CityContext"
 import { AllRusEvents, AllRusGenres, EventInfo } from "@/app/type"
 import { events_rus_type, genres_rus_list } from "@/app/data/genres"
 import { events } from "@/app/data/events"
-import styles from "@/app/events/events.module.css"
+import styles from "@/app/[city]/events/events.module.css"
 import AngleUp from "@/public/icons/angle-up.svg"
 import AngleDown from "@/public/icons/angle-down.svg"
 import melody from "@/public/img/test/melody.png"
 import EventCard from "@/app/components/EventCard"
 import Calendar from "@/app/components/Calendar"
+import { getRussianCity } from "@/app/data/cities"
+import { useParams } from "next/navigation"
 
 function timeInRange(d: number, range: [Date, Date]): boolean {
     d *= 1000
@@ -26,8 +27,7 @@ export default function EventsPage() {
     const [selectedGenre, setSelectedGenre] = useState<AllRusGenres | undefined>(undefined);
     const [selectedDays, setSelectedDays] = useState<[Date, Date] | undefined>(undefined);
 
-    const selectedCity = useSyncExternalStore(CityStore.subscribe, CityStore.getSnapshot);
-    const city = selectedCity.city;
+    const city = getRussianCity(useParams<{ city: string }>().city);
 
     function selectDays(d: [Date, Date]) {
         if (selectedDays === undefined || selectedDays[0].getTime() !== d[0].getTime() || selectedDays[1].getTime() !== d[1].getTime()) {
