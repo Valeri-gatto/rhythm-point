@@ -46,7 +46,7 @@ export default function EventsPage() {
 
 
     return (
-        <main className={`${styles.events} flex-column section-inner_gap`}>
+        <main className={`${styles.events} flex-column section-inner-gap`}>
             <h1 className="section-header">События в городе {city}</h1>
             <Calendar setSelectedDays={selectDays} />
             <div className={styles.filters}>

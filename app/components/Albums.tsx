@@ -5,7 +5,7 @@ import styles from "@/app/genres/aboutGenre.module.css"
 
 export default function Albums({ albums }: GenreAlbumsProps) {
     return (
-        <section className="flex-column section-inner_gap">
+        <section className="flex-column section-inner-gap">
             <h1 className="section-header">Популярные альбомы</h1>
             <div className={styles.albums}>
                 {albums.map((album, idx) => {

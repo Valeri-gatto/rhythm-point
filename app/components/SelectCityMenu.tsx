@@ -52,19 +52,19 @@ export default function SelectCityMenu({ city, setSelected, btnRef }: SelectCity
 
 
     return (
-        <div className={`${styles["choose-city"]} flex-column`} ref={containerEl} >
-            <div className={`${styles["choose-city-container"]} flex-column`}>
+        <div className={`${styles["select-city"]} flex-column`} ref={containerEl} >
+            <div className={`${styles["select-city-container"]} flex-column`}>
                 <div className="flex-sb bold" id="label-for-city">
                     <span>Выберите город</span>
                     <div className={styles["icon-close"]} onClick={() => setSelected(null)} role="button">
                         <Close />
                     </div>
                 </div>
-                <input aria-labelledby="label-of-city" value={searchTerm} placeholder={city} className={styles["choose-city-input"]} type="text" onChange={(e) => setSearchTerm(e.target.value)} />
+                <input aria-labelledby="label-of-city" value={searchTerm} placeholder={city} className={styles["select-city-input"]} type="text" onChange={(e) => setSearchTerm(e.target.value)} />
             </div>
-            <ul className={`${styles["choose-city-list"]} flex-column list`}>
+            <ul className={`${styles["select-city-list"]} flex-column list`}>
                 {listOfCities.map((city: string, idx: number) => {
-                    return <li key={idx} className={styles["choose-city-list-item"]} onClick={() => select(city)}>{city}</li>
+                    return <li key={idx} className={styles["select-city-list-item"]} onClick={() => select(city)}>{city}</li>
                 })
                 }
             </ul>

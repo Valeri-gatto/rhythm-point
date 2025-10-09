@@ -27,10 +27,10 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
     }
 
     return (
-        <section className="flex-column section-inner_gap">
+        <section className="flex-column section-inner-gap">
             <h1 className="section-header">События в городе {city}</h1>
             <div className={styles["events-container"]}>
-                <button className="button-nav_prev" onClick={() => { handleClick('left') }}>
+                <button className="button-nav-prev" onClick={() => { handleClick('left') }}>
                     <Slider className="slider" />
                 </button>
                 <div className={styles.events} ref={scroll_block}>

@@ -38,14 +38,14 @@ export default function AboutEventPage() {
                 </ div>
             </section>
             <div className={`${styles["about-event-inner"]} flex-column section-gap`}>
-                <section className="flex-column section-inner_gap">
+                <section className="flex-column section-inner-gap">
                     <h1 className="section-header">О концерте</h1>
                     <p>В новом шоу «Навсегда» {info.name} представит новую временную историю своей жизни, с самыми яркими её моментами, запечатлёнными в невероятных инсталляциях, с космическим светом и масштабным живым звуком. Это будет показано через череду песен, отражающих разные периоды её творчества. В шоу войдут как песни из нового, долгожданного альбома, так и уже полюбившиеся слушателям хиты в новом звучании. На два часа зритель попадёт под купол не только музыки и жизни, а также проникнет в закулисье артиста! Каждый сможет почувствовать себя частью этого грандиозного шоу</p>
                 </section>
                 <PurchaseProvider eventName={info}>
                     <Purchase />
                 </PurchaseProvider>
-                <section className="flex-column section-inner_gap">
+                <section className="flex-column section-inner-gap">
                     <h1 className="section-header">Адрес</h1>
                     <MapProvider lat={info.coordinates.lat} lng={info.coordinates.lng}>
                         <div>

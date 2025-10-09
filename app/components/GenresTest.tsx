@@ -86,7 +86,7 @@ export default function GenresTest() {
                         {test[stageTest].answers.map((answer, index) => {
                             return (
                                 <label className={styles["test-answer"]} key={index} onClick={() => selectedAnswer(index)} id={`label-for-${answer.text}`} role="button"> {answer.text}
-                                    <input aria-labelledby={`label-for-${answer.text}`} className={styles["test-input"]} type="radio" name="radio" checked={choices[stageTest] === index} />
+                                    <input aria-labelledby={`label-for-${answer.text}`} className={styles["test-input"]} type="radio" name="radio" checked={choices[stageTest] === index} readOnly />
                                     <span className={styles["test-check-mark"]}></span>
                                 </label>
                             )

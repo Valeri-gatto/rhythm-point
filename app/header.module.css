@@ -54,7 +54,7 @@
     }
 }
 
-@media screen and (width <= 35rem) {
+@media screen and (width <=35rem) {
     @keyframes burger-menu-slide {
         100% {
             transform: translateY(0%);
@@ -78,7 +78,7 @@
     border: none;
 }
 
-.choose-city {
+.select-city {
     position: absolute;
     right: 0;
     top: 0;
@@ -94,21 +94,21 @@
     transform: translateY(-100%);
 }
 
-.choose-city-container {
+.select-city-container {
     padding: 1em;
     gap: var(--gap-s);
     border-bottom: 1px var(--wht-600) solid;
     width: 100%;
 }
 
-.choose-city-input {
+.select-city-input {
     border-radius: 1.6rem;
     background: var(--wht-600);
     backdrop-filter: blur(10px);
     padding: 0.36em 0.72em;
 }
 
-.choose-city-list {
+.select-city-list {
     overflow-y: scroll;
     gap: var(--gap-s);
     align-self: stretch;
@@ -116,24 +116,24 @@
     padding-left: 1em;
 }
 
-.choose-city-list::-webkit-scrollbar {
+.select-city-list::-webkit-scrollbar {
     background-color: var(--wht-700);
     width: 5px;
 }
 
-.choose-city-list::-webkit-scrollbar-button {
+.select-city-list::-webkit-scrollbar-button {
     display: none;
 }
 
-.choose-city-list::-webkit-scrollbar-thumb {
+.select-city-list::-webkit-scrollbar-thumb {
     background-color: var(--wht-900);
 }
 
-.chose-city-list-item {
+.select-city-list-item {
     cursor: pointer;
 }
 
-.chose-city-list-item:hover {
+.select-city-list-item:hover {
     font-weight: 700;
 }
 

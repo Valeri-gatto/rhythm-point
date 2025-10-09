@@ -25,7 +25,7 @@ export default function Seating() {
             <div className={`${styles.scene} flex-column`}>
                 <div className={`${styles["prices-container"]} flex`}>
                     {Object.values(hallData.sectors).map((sector, idx) => <div className={`${styles.price} flex-sb`} key={idx}>
-                        <span className={styles["prices-color"]} style={{ backgroundColor: `${sector.color}` }}></span>
+                        <span className={styles["price-color"]} style={{ backgroundColor: `${sector.color}` }}></span>
                         <span>{new Intl.NumberFormat("ru-RU").format(sector.price)}</span></div>)}
                 </div>
 

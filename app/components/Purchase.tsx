@@ -18,7 +18,7 @@ export default function Purchase() {
     </>
 
     return (
-        <section className="flex-column section-inner_gap">
+        <section className="flex-column section-inner-gap">
             <h1 className="section-header">Покупка билетов</h1>
             <div className="flex-column gap-l">
                 <div className="flex-column gap-s">

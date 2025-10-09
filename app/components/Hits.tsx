@@ -34,7 +34,7 @@ export default function Hits({ playlist }: GenreHitsProps) {
     }
 
     return (
-        <section className="flex-column section-inner_gap">
+        <section className="flex-column section-inner-gap">
             <h1 className="section-header">Хиты месяца</h1>
             <div className="flex">
                 {madeCard()}
