@@ -163,7 +163,7 @@
     gap: var(--gap-m);
 }
 
-@media screen and (width >= 30rem) {
+@media screen and (width >=30rem) {
     .data {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
@@ -234,7 +234,7 @@
     appearance: none;
 }
 
-@media screen and (width >= 30rem) {
+@media screen and (width >=30rem) {
     .code-num {
         font-size: var(--fs-600);
     }
@@ -254,7 +254,7 @@
     flex-basis: 40%;
 }
 
-@media screen and (width <= 30rem) {
+@media screen and (width <=30rem) {
     .payment {
         flex-direction: column;
     }
@@ -279,9 +279,6 @@
     position: relative;
     padding: 0.4em;
     cursor: pointer;
-    user-select: none;
-    user-select: none;
-    user-select: none;
     user-select: none;
 }
 
@@ -314,10 +311,6 @@
     display: none;
 }
 
-.card-input:checked+.payment-check-mark::after {
-    display: block;
-}
-
 .payment-card .payment-check-mark::after {
     top: 5px;
     left: 5px;
@@ -325,6 +318,10 @@
     height: 10px;
     border-radius: 50%;
     background: var(--wht-900);
+}
+
+.card-input:checked+.payment-check-mark::after {
+    display: block;
 }
 
 .line {

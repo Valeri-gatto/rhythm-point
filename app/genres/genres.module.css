@@ -14,7 +14,7 @@
     object-fit: contain;
 }
 
-@media screen and (width <= 30rem) {
+@media screen and (width <=30rem) {
     .test {
         flex-basis: 100%;
     }
@@ -34,9 +34,6 @@
     position: relative;
     padding-left: 35px;
     margin-bottom: 0.5rem;
-    user-select: none;
-    user-select: none;
-    user-select: none;
     user-select: none;
 }
 
@@ -59,22 +56,18 @@
     border-radius: 50%;
 }
 
-.test-answer:hover .test-input+.test-check-mark {
-    background-color: var(--wht-700);
-}
-
 .test-input:checked+.test-check-mark {
     background-color: var(--prpl-900) !important;
+}
+
+.test-answer:hover .test-input+.test-check-mark {
+    background-color: var(--wht-700);
 }
 
 .test-check-mark::after {
     content: "";
     position: absolute;
     display: none;
-}
-
-.test-input:checked+.test-check-mark::after {
-    display: block;
 }
 
 .test-answer .test-check-mark::after {
@@ -84,4 +77,8 @@
     height: 8px;
     border-radius: 50%;
     background: var(--wht-900);
+}
+
+.test-input:checked+.test-check-mark::after {
+    display: block;
 }
