@@ -1,16 +1,20 @@
-import { notFound } from "next/navigation"
+'use client'
+
+import { notFound, useParams } from "next/navigation"
+import { setCookie } from "cookies-next"
 import { getRussianCity } from "@/app/data/cities"
 
-export default async function LayoutCity({
-    children,
-    params
+export default function LayoutCity({
+    children
 }: LayoutProps<'/[city]'>) {
-    const city = (await params).city;
+    const city = useParams<{ city: string }>().city;
     if (!getRussianCity(city)) {
         notFound()
     }
+    setCookie('city', city, {
+        path: "/",
+        maxAge: 365 * 24 * 60 * 60,
+    });
 
-    return (
-        { children }
-    )
+    return children
 }

@@ -1,43 +1,65 @@
 'use client'
 
-import { createRef, useState, useSyncExternalStore } from 'react'
-import { usePathname } from 'next/navigation'
+import { useCookiesNext } from "cookies-next"
+import { createRef, useEffect, useState } from 'react'
+import { useParams, usePathname, useRouter } from 'next/navigation'
 import styles from "@/app/header.module.css"
 import Place from "@/public/icons/place.svg"
-import { CityStore, confirmationNotNeeded, setCurrentCityIdx } from "@/app/contexts/CityContext"
 import NavBar from "@/app/components/NavBar"
 import Tags from "@/app/components/Tags"
 import ConfirmCityMenu from "@/app/components/ConfirmCityMenu"
 import SelectCityMenu from "@/app/components/SelectCityMenu"
+import { getRussianCity } from '../data/cities'
 
 
 export default function Header() {
-    const selectedCity = useSyncExternalStore(CityStore.subscribe, CityStore.getSnapshot);
+    const router = useRouter();
+    const { hasCookie, setCookie } = useCookiesNext();
     const [shownSelectCityMenu, setShownSelectCityMenu] = useState(false);
+    const [cityNeedsConfirmation, setCityNeedsConfirmation] = useState(false);
     const pathname = usePathname();
+    const city = useParams<{ city: string }>().city;
+    const rusCity = getRussianCity(city);
 
-    function handleUserSelection(index: number | null) {
+    useEffect(() => {
+        setCityNeedsConfirmation(!document.cookie.includes("cityConfirmed"));
+    }, [hasCookie])
+
+    function handleUserSelection(newCity: string | null) {
         setShownSelectCityMenu(false);
-        if (index === null) {
+        if (newCity === null) {
             return
         }
-        setCurrentCityIdx(index);
+        setCookie('cityConfirmed', "1", {
+            path: "/",
+            maxAge: 365 * 24 * 60 * 60,
+        });
+        // setCookie('city', newCity);
+        // setCurrentCityIdx(newCity);
+        setCityNeedsConfirmation(false)
+        if (city !== newCity) {
+            // TODO: preserve path
+            router.replace(`/${newCity}`)
+        }
     }
 
     function changeCity() {
         setShownSelectCityMenu(true);
-        confirmationNotNeeded();
+        setCookie('cityConfirmed', "1");
     }
+
     const btnEl = createRef<HTMLButtonElement>();
-    const tags = <Tags activePath={pathname} />;
+    const tags = <Tags city={city} activePath={pathname} />;
     const locationBtn = <div className={styles["location-btn-container"]}>
         <Place />
-        <button ref={btnEl} className={`${styles["location-btn"]} bold`} onClick={() => { setShownSelectCityMenu(!shownSelectCityMenu); confirmationNotNeeded(); }}>{selectedCity.city}</button>
+        <button ref={btnEl} className={`${styles["location-btn"]} bold`} onClick={() => { setShownSelectCityMenu(!shownSelectCityMenu); setCookie('cityConfirmed', "1") }}>
+            {rusCity}
+        </button>
     </div>;
 
     const subHeaderMenus = <>
-        {selectedCity.needsConfirmation && <ConfirmCityMenu city={selectedCity.city} change={changeCity} confirm={() => { handleUserSelection(selectedCity.cityIdx) }} />}
-        {shownSelectCityMenu && <SelectCityMenu city={selectedCity.city} setSelected={handleUserSelection} btnRef={btnEl} />}
+        {cityNeedsConfirmation && <ConfirmCityMenu change={changeCity} confirm={() => { handleUserSelection(city) }} />}
+        {shownSelectCityMenu && <SelectCityMenu setSelected={handleUserSelection} btnRef={btnEl} />}
     </>
 
 

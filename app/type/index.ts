@@ -18,7 +18,8 @@ export type EventInfo = {
 }
 
 export type TagsProps = {
-    activePath: string
+    activePath: string,
+    city: string
 }
 
 export type NavBarProps = {
@@ -28,14 +29,12 @@ export type NavBarProps = {
 }
 
 export type ConfirmCityMenuProps = {
-    city: string,
     change: () => void,
     confirm: () => void
 }
 
 export type SelectCityMenuProps = {
-    city: string,
-    setSelected: (n: number | null) => void,
+    setSelected: (s: string | null) => void,
     btnRef: React.RefObject<HTMLButtonElement | null>
 }
 
@@ -205,6 +204,12 @@ export type SeatProps = {
     onSeatClick: () => void
 }
 
+export type LatLong = [number, number];
+
+export type CitiesProps = {
+    rus: string,
+    coords: LatLong
+}
 export type UIState = 'inactive' | 'active' | 'disabled';
 export type DataState = 'editing' | 'validating' | 'invalid' | 'valid';
 export type EmailCode = string[];
