@@ -1,8 +1,8 @@
 'use client'
 
-import { useCookiesNext } from "cookies-next"
+import { setCookie } from "cookies-next"
 import { createRef, useEffect, useState } from 'react'
-import { useParams, usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import styles from "@/app/header.module.css"
 import Place from "@/public/icons/place.svg"
 import NavBar from "@/app/components/NavBar"
@@ -12,18 +12,18 @@ import SelectCityMenu from "@/app/components/SelectCityMenu"
 import { getRussianCity } from '../data/cities'
 
 
-export default function Header() {
+export default function Header({ city: cityInit, cityConfirmed: cityConfirmedInit }: { city: string, cityConfirmed: boolean }) {
     const router = useRouter();
-    const { hasCookie, setCookie } = useCookiesNext();
     const [shownSelectCityMenu, setShownSelectCityMenu] = useState(false);
-    const [cityNeedsConfirmation, setCityNeedsConfirmation] = useState(false);
+    const [city, setCity] = useState(cityInit);
+    const [cityConfirmed, setCityConfirmed] = useState(cityConfirmedInit);
+    const [rusCity, setRusCity] = useState(getRussianCity(city));
     const pathname = usePathname();
-    const city = useParams<{ city: string }>().city;
-    const rusCity = getRussianCity(city);
 
     useEffect(() => {
-        setCityNeedsConfirmation(!document.cookie.includes("cityConfirmed"));
-    }, [hasCookie])
+        setRusCity(getRussianCity(city))
+    }, [city])
+
 
     function handleUserSelection(newCity: string | null) {
         setShownSelectCityMenu(false);
@@ -34,18 +34,30 @@ export default function Header() {
             path: "/",
             maxAge: 365 * 24 * 60 * 60,
         });
-        // setCookie('city', newCity);
-        // setCurrentCityIdx(newCity);
-        setCityNeedsConfirmation(false)
+        setCookie('city', newCity, {
+            path: "/",
+            maxAge: 365 * 24 * 60 * 60,
+        });
+        setCityConfirmed(true)
         if (city !== newCity) {
-            // TODO: preserve path
-            router.replace(`/${newCity}`)
+            setCity(newCity)
+            if (pathname.startsWith("/cities")) {
+                if (pathname.match(/^\/cities\/[a-zA-Z\-]+\/events/)) {
+                    router.replace(`/cities/${newCity}/events`)
+                } else {
+                    router.replace(`/cities/${newCity}`)
+                }
+            }
         }
     }
 
     function changeCity() {
         setShownSelectCityMenu(true);
-        setCookie('cityConfirmed', "1");
+        setCityConfirmed(true);
+        setCookie('cityConfirmed', "1", {
+            path: "/",
+            maxAge: 365 * 24 * 60 * 60,
+        });
     }
 
     const btnEl = createRef<HTMLButtonElement>();
@@ -58,7 +70,7 @@ export default function Header() {
     </div>;
 
     const subHeaderMenus = <>
-        {cityNeedsConfirmation && <ConfirmCityMenu change={changeCity} confirm={() => { handleUserSelection(city) }} />}
+        {!cityConfirmed && <ConfirmCityMenu change={changeCity} confirm={() => { handleUserSelection(city) }} />}
         {shownSelectCityMenu && <SelectCityMenu setSelected={handleUserSelection} btnRef={btnEl} />}
     </>
 

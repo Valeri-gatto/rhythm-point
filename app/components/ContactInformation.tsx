@@ -1,6 +1,6 @@
 import Input from "react-phone-number-input"
 import { useInformation } from "@/providers/purchase-provider"
-import styles from "@/app/[city]/events/buying.module.css"
+import styles from "@/app/cities/[city]/events/buying.module.css"
 import { SignUpFormState } from "@/app/type"
 
 export default function ContactInformation() {

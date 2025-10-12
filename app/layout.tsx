@@ -6,6 +6,7 @@ import backImg from "@/public/img/background/background.png"
 import styles from "@/app/home.module.css"
 import Header from "@/app/components/Header"
 import Footer from "@/app/components/Footer"
+import { cookies } from "next/headers"
 
 export const metadata: Metadata = {
   title: "Music",
@@ -35,11 +36,15 @@ const font_vela = localFont({
   ]
 })
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookiesStore = await cookies();
+  const city = cookiesStore.get("city")?.value || "";
+  const cityConfirmed = cookiesStore.get("cityConfirmed")?.value === "1";
+
   return (
     <html lang="en">
       <body className={`${font_vela.className} ${font_south.variable} ${styles.relative}`}>
@@ -47,7 +52,7 @@ export default function RootLayout({
           <Image className={styles["back-img"]} src={backImg} alt="background" loading="eager" priority={true} />
         </div>
         <div className={styles["top-content"]}>
-          <Header />
+          <Header city={city} cityConfirmed={cityConfirmed} />
           <div className="container">
             <div className={styles["back-img-container-wav"]}></div>
             <div className={styles["top-content"]}>

@@ -2,7 +2,7 @@
 
 import { Libraries, useJsApiLoader, Marker, GoogleMap, Circle } from '@react-google-maps/api'
 import { ReactNode, useMemo } from 'react'
-import styles from "@/app/[city]/events/aboutEvent.module.css"
+import styles from "@/app/cities/[city]/events/aboutEvent.module.css"
 
 export function MapProvider({ children, lat, lng }: { children: ReactNode, lat: number, lng: number }) {
     const { isLoaded: scriptLoaded, loadError } = useJsApiLoader({

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useInformation } from "@/providers/purchase-provider"
-import styles from "@/app/[city]/events/buying.module.css"
+import styles from "@/app/cities/[city]/events/buying.module.css"
 import { DataState, EmailCode, UIState } from "@/app/type"
 
 function splitCode(code: string): EmailCode {

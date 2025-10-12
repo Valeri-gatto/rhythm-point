@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { CalendarProps } from "@/app/type"
-import styles from "@/app/[city]/events/events.module.css"
+import styles from "@/app/cities/[city]/events/events.module.css"
 import Slider from "../../public/icons/slider.svg"
 
 function generateCalendar(days = 31): Date[] {
@@ -97,7 +97,7 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
     return (<section aria-labelledby="filtered-by-date">
         <span className={`${styles.month} bold`}>{monthName(curMonth)}</span>
         <div className={styles["calendar-container"]}>
-            <button className="button-nav_prev" onClick={() => { handleClick('left') }}>
+            <button className="button-nav-prev" onClick={() => { handleClick('left') }}>
                 <Slider className={styles.slider} />
             </button>
             <div className={styles["calendar-inner"]} ref={scroll_block} onScroll={scrollCalendar}>

@@ -2,7 +2,7 @@
 
 import { notFound, usePathname } from "next/navigation"
 import Image from "next/image"
-import styles from "@/app/[city]/events/aboutEvent.module.css"
+import styles from "@/app/cities/[city]/events/aboutEvent.module.css"
 import { events } from "@/app/data/events"
 import { MapProvider } from "@/providers/map-provider"
 import { PurchaseProvider } from "@/providers/purchase-provider"
