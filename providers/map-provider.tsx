@@ -25,7 +25,7 @@ function FallbackMap({ lat, lng, loc }: { lat: number, lng: number, loc: string 
                 allowFullScreen>
             </iframe>
             :
-            <Map defaultCenter={position} defaultZoom={15} colorScheme='DARK' mapId={"34cda7d7a9b80a5c32f16e41"} style={{ width: "100%", height: "100%" }}>
+            <Map defaultCenter={position} defaultZoom={15} colorScheme='DARK' mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID!} style={{ width: "100%", height: "100%" }}>
                 <AdvancedMarker position={position} />
             </Map>
     );
