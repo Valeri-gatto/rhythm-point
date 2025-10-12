@@ -47,7 +47,7 @@ export default function AboutEventPage() {
                 </PurchaseProvider>
                 <section className="flex-column section-inner-gap">
                     <h1 className="section-header">Адрес</h1>
-                    <MapProvider lat={info.coordinates.lat} lng={info.coordinates.lng}>
+                    <MapProvider lat={info.coordinates.lat} lng={info.coordinates.lng} loc={info.location}>
                         <div>
                             <p>{info.location}</p>
                             <p>ул. Карла Маркса, 116</p>
