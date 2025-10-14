@@ -70,8 +70,8 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
     </div>;
 
     const subHeaderMenus = <>
-        {!cityConfirmed && <ConfirmCityMenu change={changeCity} confirm={() => { handleUserSelection(city) }} />}
-        {shownSelectCityMenu && <SelectCityMenu setSelected={handleUserSelection} btnRef={btnEl} />}
+        {!cityConfirmed && <ConfirmCityMenu city={city} change={changeCity} confirm={() => { handleUserSelection(city) }} />}
+        {shownSelectCityMenu && <SelectCityMenu city={city} setSelected={handleUserSelection} btnRef={btnEl} />}
     </>
 
 

@@ -2,7 +2,7 @@ import { Actions, PurchaseInformation, PurchaseProviderProps, SignUpFormStateWit
 import { createContext, useContext, useReducer } from "react"
 import { isValidPhoneNumber } from 'react-phone-number-input'
 
-const initialData: PurchaseInformation = {
+const initialData: Omit<PurchaseInformation, 'eventName'> = {
     signUpInfo: {
         name: '',
         surname: '',
@@ -22,7 +22,6 @@ const initialData: PurchaseInformation = {
     totalPrice: 0,
     emailCode: '',
     card: '',
-    eventName: undefined,
 };
 
 function informationReducer(information: PurchaseInformation, action: Actions): PurchaseInformation {
@@ -105,6 +104,7 @@ function informationReducer(information: PurchaseInformation, action: Actions): 
         case 'restart': {
             return {
                 ...initialData,
+                eventName: information.eventName,
             }
         }
         default:

@@ -33,9 +33,10 @@ export default function Purchase() {
                 {step === 3 && <Payment />}
                 {step === 4 && confirmation}
                 <div className={styles["navigation-buttons"]}>
-                    {step > 0 && <Button text='Назад' active={false} onClick={() => dispatch({ type: 'prevStep' })} />}
-                    <Button text={step === 3 ? 'Оплатить' : 'Далее'} active={true} disabled={!info.canProceed[step]} onClick={() => dispatch({ type: 'nextStep' })} />
-                    {step === stages.length && <Button text='На главную' active={true} onClick={() => { dispatch({ type: 'restart' }) }} />}
+                    {(step > 0) && (step < stages.length) && <Button text='Назад' active={false} onClick={() => dispatch({ type: 'prevStep' })} />}
+                    {step !== stages.length
+                        ? <Button text={step === 3 ? 'Оплатить' : 'Далее'} active={true} disabled={!info.canProceed[step]} onClick={() => dispatch({ type: 'nextStep' })} />
+                        : <Button text='На главную' active={true} onClick={() => { dispatch({ type: 'restart' }) }} />}
                 </div>
             </div>
         </section >

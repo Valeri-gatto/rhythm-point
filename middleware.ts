@@ -56,5 +56,6 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 }
 
 export const config: MiddlewareConfig = {
-    matcher: ["/", "/cities/:path*", "/genres/:path*"]
+    // matcher: ["/", "/cities/:path*", "/genres/:path*"]
+    matcher: ['/((?!api|_next|images|static).*)', '/']
 }

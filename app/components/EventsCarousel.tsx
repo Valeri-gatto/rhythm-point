@@ -6,11 +6,10 @@ import Slider from "@/public/icons/slider.svg"
 import { EventsCarouselProps } from "@/app/type"
 import { events } from "@/app/data/events"
 import EventCard from "@/app/components/EventCard"
-import { useParams } from "next/navigation"
 import { getRussianCity } from "../data/cities"
 
-export default function EventsCarousel({ genre }: EventsCarouselProps) {
-    const city = getRussianCity(useParams<{ city: string }>().city);
+export default function EventsCarousel({ genre, city }: EventsCarouselProps) {
+    const rusCity = getRussianCity(city);
     const scroll_block = useRef<HTMLDivElement>(null);
 
     const shownEvents = genre ?
@@ -28,7 +27,7 @@ export default function EventsCarousel({ genre }: EventsCarouselProps) {
 
     return (
         <section className="flex-column section-inner-gap">
-            <h1 className="section-header">События в городе {city}</h1>
+            <h1 className="section-header">События в городе {rusCity}</h1>
             <div className={styles["events-container"]}>
                 <button className="button-nav-prev" onClick={() => { handleClick('left') }}>
                     <Slider className="slider" />

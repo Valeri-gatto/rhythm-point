@@ -29,11 +29,13 @@ export type NavBarProps = {
 }
 
 export type ConfirmCityMenuProps = {
+    city: string,
     change: () => void,
     confirm: () => void
 }
 
 export type SelectCityMenuProps = {
+    city: string,
     setSelected: (s: string | null) => void,
     btnRef: React.RefObject<HTMLButtonElement | null>
 }
@@ -118,6 +120,7 @@ export type GenreButton = {
 
 export type EventsCarouselProps = {
     genre?: AllGenres,
+    city: string
 }
 
 export type CalendarProps = {
@@ -153,7 +156,7 @@ export type PurchaseInformation = {
     seats: string[],
     totalPrice: number,
     emailCode: string,
-    eventName: EventInfo | undefined,
+    eventName: EventInfo,
     card: string,
 }
 
@@ -210,6 +213,12 @@ export type CitiesProps = {
     rus: string,
     coords: LatLong
 }
+
+export type EventCardProps = {
+    city: string,
+    info: EventInfo,
+}
+
 export type UIState = 'inactive' | 'active' | 'disabled';
 export type DataState = 'editing' | 'validating' | 'invalid' | 'valid';
 export type EmailCode = string[];

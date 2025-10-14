@@ -22,8 +22,8 @@ export default function Payment() {
             <p className={styles["payment-title"]}>Способ оплаты</p>
             <div className={`${styles["payment-container"]} flex-column`}>
                 {payment.map((el, idx) => {
-                    return (<>
-                        <label className={styles["payment-card"]} key={idx} onClick={() => dispatch({ type: 'addCard', card: el.name })} id={`label-for-${el.name}`}>
+                    return (<div key={idx}>
+                        <label className={styles["payment-card"]} onClick={() => dispatch({ type: 'addCard', card: el.name })} id={`label-for-${el.name}`}>
                             <div className="flex gap-s">
                                 {el.icon}
                                 <p>{el.name}</p>
@@ -32,7 +32,7 @@ export default function Payment() {
                             <span className={styles["payment-check-mark"]}></span>
                         </label>
                         <hr className={styles.line} aria-hidden="true" />
-                    </>)
+                    </div>)
                 })}
                 <label className={styles["payment-card"]} onClick={() => dispatch({ type: 'addCard', card: 'another' })}>
                     <div className="flex gap-s" id="label-for-another-card">
@@ -49,8 +49,8 @@ export default function Payment() {
             <p className={styles["payment-title"]}>Информация о заказе</p>
             <div className={styles["order-info"]}>
                 <div className={styles["order-item"]}>
-                    <p className="bold">{info.eventName?.name}</p>
-                    <p>{`${day}, ${time}, ${info.eventName?.location}`}</p>
+                    <p className="bold">{info.eventName.name}</p>
+                    <p>{`${day}, ${time}, ${info.eventName.location}`}</p>
                 </div>
                 <hr className={styles.line} aria-hidden="true" />
                 <div className={styles["order-item"]}>

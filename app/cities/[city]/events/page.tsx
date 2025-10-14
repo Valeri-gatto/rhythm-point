@@ -26,8 +26,8 @@ export default function EventsPage() {
     const [selectedEvent, setSelectedEvent] = useState<AllRusEvents | undefined>(undefined);
     const [selectedGenre, setSelectedGenre] = useState<AllRusGenres | undefined>(undefined);
     const [selectedDays, setSelectedDays] = useState<[Date, Date] | undefined>(undefined);
-
-    const city = getRussianCity(useParams<{ city: string }>().city);
+    const city = useParams<{ city: string }>().city;
+    const rusCity = getRussianCity(city);
 
     function selectDays(d: [Date, Date]) {
         if (selectedDays === undefined || selectedDays[0].getTime() !== d[0].getTime() || selectedDays[1].getTime() !== d[1].getTime()) {
@@ -47,7 +47,7 @@ export default function EventsPage() {
 
     return (
         <main className={`${styles.events} flex-column section-inner-gap`}>
-            <h1 className="section-header">События в городе {city}</h1>
+            <h1 className="section-header">События в городе {rusCity}</h1>
             <Calendar setSelectedDays={selectDays} />
             <div className={styles.filters}>
                 <div className={styles["filters-container"]} onClick={() => setShownEv(!shownEv)} role="button">
@@ -56,9 +56,9 @@ export default function EventsPage() {
                         {shownEv ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
                     {shownEv && (<ul className={`${styles["filters-list"]} list flex-column flex-sb`} aria-labelledby="label-for-events">
-                        <li className={styles["filters-item"]} onClick={() => setSelectedEvent(undefined)}>Все события</li>
+                        <li className={styles["filter-item"]} onClick={() => setSelectedEvent(undefined)}>Все события</li>
                         {events_rus_type.map(ev => {
-                            return <li className={styles["filters-item"]} key={ev} onClick={() => setSelectedEvent(ev)}>{ev}</li>
+                            return <li className={styles["filter-item"]} key={ev} onClick={() => setSelectedEvent(ev)}>{ev}</li>
                         })}
                     </ul>
                     )}
@@ -69,9 +69,9 @@ export default function EventsPage() {
                         {shownGen ? <AngleUp className="angle" /> : <AngleDown className="angle" />}
                     </div>
                     {shownGen && (<ul className={`${styles["filters-list"]} list flex-column flex-sb`} aria-labelledby="label-for-genres">
-                        <li className={styles["filters-item"]} onClick={() => setSelectedGenre(undefined)}> Все жанры</li>
+                        <li className={styles["filter-item"]} onClick={() => setSelectedGenre(undefined)}> Все жанры</li>
                         {genres_rus_list.map(genre => {
-                            return <li className={styles["filters-item"]} key={genre} onClick={() => setSelectedGenre(genre)}>{genre}</li>
+                            return <li className={styles["filter-item"]} key={genre} onClick={() => setSelectedGenre(genre)}>{genre}</li>
                         })}
                     </ul>
                     )}
@@ -80,7 +80,7 @@ export default function EventsPage() {
             {
                 (cardList.length !== 0) ? (<section className={styles["events-grid"]}>
                     {cardList.map((ev, idx) => {
-                        return <EventCard key={idx} info={ev} />
+                        return <EventCard key={idx} city={city} info={ev} />
                     })}
                 </section>) : (<section className={styles["events-no-filters"]}>
                     <Image className={styles.melody} src={melody} alt="melody" />

@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react'
 import styles from "@/app/header.module.css"
 import Close from "@/public/icons/close_dark_bg.svg"
 import { SelectCityMenuProps } from "@/app/type"
-import { useParams } from 'next/navigation'
 import { cities, getRussianCity, sortedCities } from '../data/cities'
 
 function filterCities(searchText: string): string[] {
@@ -15,8 +14,7 @@ function filterCities(searchText: string): string[] {
         cities[city].rus.toLowerCase().includes(searchText.toLowerCase()));
 }
 
-export default function SelectCityMenu({ setSelected, btnRef }: SelectCityMenuProps) {
-    const city = useParams<{ city: string }>().city;
+export default function SelectCityMenu({ city, setSelected, btnRef }: SelectCityMenuProps) {
     const rusCity = getRussianCity(city);
     const [listOfCities, setListOfCities] = useState(sortedCities);
     const [searchTerm, setSearchTerm] = useState('');

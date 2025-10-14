@@ -37,7 +37,7 @@
     z-index: 3;
 }
 
-@media screen and (width <= 1060px) {
+@media screen and (width <=1060px) {
     .header-back-img {
         position: absolute;
         top: 0;
@@ -50,6 +50,10 @@
         width: 100%;
         max-width: none;
     }
+}
+
+.header-info-container {
+    width: max-content;
 }
 
 .about-event-inner {

@@ -23,7 +23,7 @@ export default function AboutEventPage() {
             <section className={styles.header}>
                 <Image className={styles["header-back-img"]} src={info.back_img} alt={info.name} />
                 <div className={`${styles["header-info"]} flex-column flex-sb`} >
-                    <div>
+                    <div className={styles["header-info-container"]}>
                         <ul className={styles["header-details"]}>
                             <li>{info.genre_name}</li>
                             <li>{info.type}</li>

@@ -2,14 +2,12 @@
 
 import Link from "next/link"
 import styles from "@/app/cities/[city]/events/events.module.css"
-import { EventInfo } from "@/app/type"
+import { EventCardProps } from "@/app/type"
 import Image from "next/image"
 import Button from "@/app/components/Button"
-import { useParams } from "next/navigation"
 
-export default function EventCard({ info }: { info: EventInfo }) {
+export default function EventCard({ info, city }: EventCardProps) {
     const date = new Date(info.ts * 1000);
-    const city = useParams<{ city: string }>().city;
     const day = date.toLocaleString("ru-RU", { month: "long", day: "numeric" });
     const time = date.toLocaleString("ru-RU", { hour: "2-digit", minute: "2-digit" });
 

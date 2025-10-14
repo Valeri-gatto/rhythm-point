@@ -1,11 +1,9 @@
 import styles from "@/app/header.module.css"
 import { ConfirmCityMenuProps } from "../type"
 import Button from "@/app/components/Button"
-import { useParams } from "next/navigation";
 import { getRussianCity } from "../data/cities";
 
-export default function ConfirmCityMenu({ change, confirm }: ConfirmCityMenuProps) {
-    const city = useParams<{ city: string }>().city;
+export default function ConfirmCityMenu({ city, change, confirm }: ConfirmCityMenuProps) {
     const rusCity = getRussianCity(city);
 
     return (
