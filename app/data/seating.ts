@@ -1,6 +1,5 @@
 import { SeatsInitialData } from "@/app/type"
 
-// id - комбинация ряда, места и сектора
 export const seatsData: SeatsInitialData = {
     seats: {
         'seat_1_1_front_sector': {

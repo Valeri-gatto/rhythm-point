@@ -34,7 +34,7 @@ function FallbackMap({ lat, lng, loc }: { lat: number, lng: number, loc: string 
 export function MapProvider({ children, lat, lng, loc }: { children: ReactNode, lat: number, lng: number, loc: string }) {
     return (
         <div className={`${styles["address-container"]} flex-column gap-s`}>
-            <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!} onError={(f) => { console.log("fffff", f); }}>
+            <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
                 <FallbackMap lat={lat} lng={lng} loc={loc}></FallbackMap>
             </APIProvider>
             {children}

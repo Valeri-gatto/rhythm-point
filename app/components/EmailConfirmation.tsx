@@ -68,28 +68,27 @@ export default function EmailConfirmation() {
     useEffect(() => {
         if (uiState === 'active') {
             // Focus on the last cell
-            const firstInput = input_nums.current?.childNodes.item(findFirstEmptyIdx(code)) as HTMLInputElement;
+            const idx = findLastNumIdx(code);
+            const firstInput = input_nums.current?.childNodes.item(idx) as HTMLInputElement;
+            // it's a horrible hack to get selection position updates working on android/chrome
+            // GOD PLEASE NO, NO, NOOOOOOOOOOO
+            setTimeout(() => {
+                firstInput.selectionEnd = 1;
+                firstInput.selectionStart = 1;
+            }, 0)
+            firstInput.value = code[idx];
             firstInput.focus();
         }
     }, [code, uiState])
 
 
-    function findLastNumIdx() {
+    function findLastNumIdx(code: EmailCode) {
         for (let index = code.length - 1; index > 0; index--) {
             if (code[index] !== '') {
                 return index;
             }
         }
         return 0;
-    }
-
-    function findFirstEmptyIdx(code: EmailCode) {
-        for (let index = 0; index < code.length - 1; index++) {
-            if (code[index] === '') {
-                return index;
-            }
-        }
-        return code.length - 1;
     }
 
     function focused() {
@@ -105,32 +104,30 @@ export default function EmailConfirmation() {
     }
 
 
-    function keyDown(ev: React.KeyboardEvent<HTMLInputElement>) {
-        ev.preventDefault();
+    function handleChange(ev: React.ChangeEvent<HTMLInputElement>) {
         if (uiState !== 'active') {
             return
         }
+        const value = ev.currentTarget.value.replaceAll(/[^0-9]/g, "");
+        const newCode = [...code];
+        const pos = findLastNumIdx(newCode);
+        newCode[pos] = "";
+        for (let i = 0; i + pos < newCode.length && i < value.length; i++) {
+            newCode[pos + i] = value[i];
+        }
+        setCode(newCode);
+    }
 
-        switch (ev.key) {
-            case ('Delete'):
-            case ('Backspace'): {
-                const newCode = [...code];
-                newCode[findLastNumIdx()] = '';
-                setCode(newCode);
-                break
-            }
-            case ('Escape'): {
-                ev.currentTarget.blur();
-                return
-            }
-            default: {
-                if (!/^[0-9]$/.test(ev.key)) {
-                    return
-                }
-                const newCode = [...code];
-                newCode[findFirstEmptyIdx(code)] = ev.key;
-                setCode(newCode);
-            }
+    function handleKeyDown(ev: React.KeyboardEvent<HTMLInputElement>) {
+        if (ev.key.length == 1 && !ev.key.match(/[0-9]/)) {
+            ev.preventDefault();
+        } else if (ev.key === "Delete") {
+            const newCode = [...code];
+            newCode[findLastNumIdx(newCode)] = '';
+            setCode(newCode);
+            ev.preventDefault();
+        } else if (ev.key === "Escape") {
+            ev.currentTarget.blur();
         }
     }
 
@@ -139,7 +136,7 @@ export default function EmailConfirmation() {
             <div className="flex-column gap-s">
                 <p>На почту <span className="bold">{email}</span> был выслан шестизначный код. Введи его в поле ниже, чтобы продолжить покупку</p>
                 <div ref={input_nums} className={dataState === styles.invalid ? styles["invalid-code"] : styles["code-container"]} onFocus={focused} onClick={focused} onBlur={blurred} role="button" >
-                    {code.map((el, idx) => <input readOnly disabled={uiState === 'disabled'} key={idx} className={`${styles["code-num"]} bold`} max="1" type="number" value={el} onKeyDown={keyDown} />)}
+                    {code.map((el, idx) => <input disabled={uiState === 'disabled'} key={idx} className={`${styles["code-num"]} bold`} inputMode="numeric" onKeyDown={handleKeyDown} type="text" value={el} onChange={handleChange} />)}
                 </div>
                 <p style={{ color: "var(--rd-900)" }}>В рамках demo введите код 000000</p>
             </div>

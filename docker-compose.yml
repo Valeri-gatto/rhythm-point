@@ -1,0 +1,19 @@
+services:
+  rhythm:
+    build: .
+    init: true
+    restart: unless-stopped
+    networks:
+      - traefik
+      - default
+    # ports:
+    #   - 5000:3000
+    labels:
+      traefik.enable: true
+      traefik.http.routers.rhythm.rule: "Host(`rhythm.bitnotes.xyz`)"
+      traefik.http.services.rhythm.loadbalancer.server.port: 3000
+
+networks:
+  traefik:
+    external: true
+

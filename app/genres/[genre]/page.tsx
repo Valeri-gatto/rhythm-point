@@ -9,12 +9,7 @@ import { cookies } from "next/headers"
 import { defaultCity } from "@/app/data/cities"
 
 export default async function AboutGenrePage() {
-    // в рамках демо рассмотрена только страница в жанре "поп", в проекте использовался бы хук usePathname
-
-    // const pathname = usePathname();
-    // if (pathname === undefined || !genres_list.includes(pathname)) {
-    //     return notFound()
-    // }
+    // only page for "pop" genre was included in the design
 
     const genre = genre_page_info.pop;
     const city = (await cookies()).get('city')?.value || defaultCity;

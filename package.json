@@ -23,6 +23,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/request-ip": "^0.0.41",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
     "stylelint": "^16.25.0",

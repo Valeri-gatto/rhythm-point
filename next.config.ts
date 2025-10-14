@@ -9,10 +9,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  output: process.env.NODE_ENV === "production" ? "standalone" : undefined,
   webpack(config) {
     // Grab the existing rule that handles SVG imports
-    const fileLoaderRule = config.module.rules.find((rule) =>
-      rule.test?.test?.('.svg'),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const fileLoaderRule = config.module.rules.find((rule: any) =>
+      rule?.test?.test?.('.svg'),
     )
 
     config.module.rules.push(

@@ -2,11 +2,23 @@ import { MiddlewareConfig, NextRequest, NextResponse } from "next/server";
 import { closest_city, defaultCity, getRussianCity } from "./app/data/cities";
 import { notFound } from "next/navigation";
 
+import { getClientIp } from "request-ip";
+
 const URLCity = /\/cities\/([a-zA-Z\-]+)/;
 const CookieParams = {
     path: "/",
     maxAge: 365 * 24 * 60 * 60,
 };
+
+const HEADERS = [
+    "x-client-ip",
+    "x-forwarded-for",
+    "x-real-ip",
+    "x-cluster-client-ip",
+    "x-forwarded",
+    "forwarded-for",
+    "forwarded",
+]
 
 export async function middleware(request: NextRequest): Promise<NextResponse> {
     let cityFromCookies = request.cookies.get("city")?.value?.trim()?.toLowerCase();
@@ -28,8 +40,19 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     if (!cityFromCookies || !getRussianCity(cityFromCookies)) {
         // detect from ip
         try {
-            const ipAddress = request.headers.get("x-forwarded-for")?.split(",", 1)[0].match(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/)?.[0] || "5.178.190.26";
-            const url = `https://free.freeipapi.com/api/json/${ipAddress}`; // to get specific ip's info
+            let ipAddress: string | undefined;
+            if (process.env.NODE_ENV === "production") {
+                ipAddress = getClientIp({
+                    headers: Object.fromEntries(HEADERS.map((hdr) => [hdr, request.headers.get(hdr) || undefined]))
+                }) ?? undefined;
+            } else {
+                ipAddress = process.env.DEFAULT_IP;
+            }
+            if (!ipAddress) {
+                console.log("ip detect failed")
+                throw new Error()
+            }
+            const url = `https://free.freeipapi.com/api/json/${ipAddress}`;
             const res = await (await fetch(url)).json();
             const { latitude: lat, longitude: long } = res;
             cityFromCookies = closest_city([lat, long]);
@@ -56,6 +79,5 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 }
 
 export const config: MiddlewareConfig = {
-    // matcher: ["/", "/cities/:path*", "/genres/:path*"]
     matcher: ['/((?!api|_next|images|static).*)', '/']
 }

@@ -35,7 +35,7 @@ export default function EventsCarousel({ genre, city }: EventsCarouselProps) {
                 <div className={styles.events} ref={scroll_block}>
                     {shownEvents.map(ev => (
                         <div key={ev.id} className={styles["event-card"]}>
-                            <EventCard info={ev} />
+                            <EventCard city={city} info={ev} />
                         </div>
                     ))}
                 </div>
