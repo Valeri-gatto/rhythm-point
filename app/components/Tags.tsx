@@ -4,7 +4,6 @@ import { TagsProps } from '../type'
 
 
 export default function Tags({ activePath, city }: TagsProps) {
-
     return (
         <>
             <Link href={`/cities/${city}`} className={activePath === "/" ? styles["tags-active"] : styles.tags}>Главная</Link>

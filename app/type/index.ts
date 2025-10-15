@@ -25,7 +25,9 @@ export type TagsProps = {
 export type NavBarProps = {
     tags: JSX.Element,
     locationBtn: JSX.Element,
-    subHeaderMenus: JSX.Element
+    subHeaderMenus: JSX.Element,
+    showBurgerMenu: boolean,
+    setShowBurgerMenu: (b: boolean) => void,
 }
 
 export type ConfirmCityMenuProps = {

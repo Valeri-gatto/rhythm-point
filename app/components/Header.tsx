@@ -15,6 +15,7 @@ import { getRussianCity } from '../data/cities'
 export default function Header({ city: cityInit, cityConfirmed: cityConfirmedInit }: { city: string, cityConfirmed: boolean }) {
     const router = useRouter();
     const [shownSelectCityMenu, setShownSelectCityMenu] = useState(false);
+    const [showBurgerMenu, setShowBurgerMenu] = useState(false);
     const [city, setCity] = useState(cityInit);
     const [cityConfirmed, setCityConfirmed] = useState(cityConfirmedInit);
     const [rusCity, setRusCity] = useState(getRussianCity(city));
@@ -26,6 +27,7 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
 
 
     function handleUserSelection(newCity: string | null) {
+        setShowBurgerMenu(false);
         setShownSelectCityMenu(false);
         if (newCity === null) {
             return
@@ -60,6 +62,7 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
         });
     }
 
+
     const btnEl = createRef<HTMLButtonElement>();
     const tags = <Tags city={city} activePath={pathname} />;
     const locationBtn = <div className={styles["location-btn-container"]}>
@@ -76,6 +79,6 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
 
 
     return <header className={styles.header}>
-        <NavBar tags={tags} locationBtn={locationBtn} subHeaderMenus={subHeaderMenus} />
+        <NavBar tags={tags} locationBtn={locationBtn} subHeaderMenus={subHeaderMenus} showBurgerMenu={showBurgerMenu} setShowBurgerMenu={setShowBurgerMenu} />
     </header>
 }

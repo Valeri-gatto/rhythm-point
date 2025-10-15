@@ -43,7 +43,7 @@
     --event-card-gap: 24px;
 }
 
-@media (width >= 35em) {
+@media (width >=35em) {
     :root {
         --fs-800: 3.8rem;
         --fs-700: 2.5rem;
@@ -55,7 +55,7 @@
     }
 }
 
-@media (width >= 45em) {
+@media (width >=45em) {
     :root {
         --fs-800: 5.5rem;
         --fs-700: 3.5rem;
@@ -144,13 +144,13 @@ h2 {
     height: auto;
 }
 
-@media (width >= 35em) {
+@media (width >=35em) {
     .logo {
         width: 10rem;
     }
 }
 
-@media (width >= 45em) {
+@media (width >=45em) {
     .logo {
         width: 13rem;
     }
@@ -304,7 +304,8 @@ h2 {
     background-color: var(--wht-800);
 }
 
-@media screen and (width <= 35rem) {
+@media screen and (width <=35rem) {
+
     .button-nav,
     .button-nav-prev {
         display: none;

@@ -1,25 +1,24 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import styles from "@/app/header.module.css"
 import Logo from "@/public/icons/logo.svg"
 import Burger from "@/public/icons/burger.svg"
 import { useWindowSize } from "@/app/contexts/SizeContext"
 import { NavBarProps } from "@/app/type"
 
-export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProps) {
-    const [showMenu, setShowMenu] = useState(false);
+export default function NavBar({ tags, locationBtn, subHeaderMenus, showBurgerMenu, setShowBurgerMenu }: NavBarProps) {
     const size = useWindowSize();
 
     function handleClick() {
-        setShowMenu(!showMenu);
+        setShowBurgerMenu(!showBurgerMenu);
     }
 
     useEffect(() => {
         if (size === "PC") {
-            setShowMenu(false);
+            setShowBurgerMenu(false);
         }
-    }, [size]);
+    }, [setShowBurgerMenu, size]);
 
     return (
         <div className="container">
@@ -28,7 +27,7 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
                 {
                     size === "PC" ?
                         <>
-                            <div className="flex-sb gap-l">
+                            <div className="flex-sb gap-l" onClick={() => setShowBurgerMenu(false)}>
                                 {tags}
                             </div>
                             {locationBtn}
@@ -37,10 +36,10 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus }: NavBarProp
                 }
             </nav >
             <div className={styles["header-position"]}>
-                {showMenu &&
+                {showBurgerMenu &&
                     <div className={`${styles["burger-menu"]} flex-sb gap-l`}>
                         {locationBtn}
-                        <div className="flex-column gap-l">
+                        <div className="flex-column gap-l" onClick={() => setShowBurgerMenu(false)}>
                             {tags}
                         </div >
                     </div >
