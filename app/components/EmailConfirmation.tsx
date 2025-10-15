@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useInformation } from "@/providers/purchase-provider"
 import styles from "@/app/cities/[city]/events/buying.module.css"
 import { DataState, EmailCode, UIState } from "@/app/type"
+import { codeCheck } from "../action"
 
 function splitCode(code: string): EmailCode {
     const length = 6;
@@ -21,32 +22,23 @@ export default function EmailConfirmation() {
     const [uiState, setUiState] = useState<UIState>(emailCode ? 'disabled' : 'inactive');
     const [dataState, setDataState] = useState<DataState>(emailCode ? 'valid' : 'editing');
 
-    function codeCheck(code: EmailCode): Promise<boolean> {
-        const codeStr = code.join('');
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                // simulating server's response
-                resolve(codeStr === '000000')
-            }, 1500);
-        })
-    }
-
     // Data state machine
     useEffect(() => {
         const codeFullyEntered = code[code.length - 1] !== '';
         switch (dataState) {
             case 'editing': {
                 if (codeFullyEntered) { // 'editing' -> 'validating'
+                    const codeStr = code.join('');
                     setDataState('validating');
-                    codeCheck(code).then((result) => {
+                    codeCheck(codeStr).then((result) => {
                         if (result) {
                             setDataState('valid');
-                            dispatch({ type: 'addEmailCode', code: code.join('') });
+                            dispatch({ type: 'addEmailCode', code: codeStr });
                         } else {
                             setDataState('invalid');
                             setUiState('inactive'); // disabled -> inactive
                         }
-                    })
+                    }).catch(() => { alert('Server error') })
                 }
                 break
             }
@@ -139,6 +131,7 @@ export default function EmailConfirmation() {
                     {code.map((el, idx) => <input disabled={uiState === 'disabled'} key={idx} className={`${styles["code-num"]} bold`} inputMode="numeric" onKeyDown={handleKeyDown} type="text" value={el} onChange={handleChange} />)}
                 </div>
                 <p style={{ color: "var(--rd-900)" }}>В рамках demo введите код 000000</p>
+                {dataState === 'invalid' && <p style={{ color: "var(--rd-900)", fontWeight: "bold" }}> Неверный код</p>}
             </div>
         </>
     )
