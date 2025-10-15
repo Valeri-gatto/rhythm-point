@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { NavBarProps } from "@/app/type";
 import styles from "@/app/header.module.css";
 import Logo from "@/public/icons/logo.svg";
@@ -23,7 +24,7 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus, showBurgerMe
   return (
     <div className="container">
       <nav className={`${styles["header-inner"]} flex-sb`}>
-        <Logo className="logo" />
+        <Link href='/'><Logo className="logo" /></Link>
         {
           size === "PC" ?
             <>
@@ -37,12 +38,12 @@ export default function NavBar({ tags, locationBtn, subHeaderMenus, showBurgerMe
       </nav >
       <div className={styles["header-position"]}>
         {showBurgerMenu &&
-                    <div className={`${styles["burger-menu"]} flex-sb gap-l`}>
-                      {locationBtn}
-                      <div className="flex-column gap-l" onClick={() => setShowBurgerMenu(false)}>
-                        {tags}
-                      </div >
-                    </div >
+          <div className={`${styles["burger-menu"]} flex-sb gap-l`}>
+            {locationBtn}
+            <div className="flex-column gap-l" onClick={() => setShowBurgerMenu(false)}>
+              {tags}
+            </div >
+          </div >
         }
         {subHeaderMenus}
       </div >
