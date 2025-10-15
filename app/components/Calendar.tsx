@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { CalendarProps } from "@/app/type"
 import styles from "@/app/cities/[city]/events/events.module.css"
-import Slider from "../../public/icons/slider.svg"
+import Slider from "@/public/icons/slider.svg"
 
 function generateCalendar(days = 31): Date[] {
     const calendar: Date[] = [];
@@ -91,7 +91,6 @@ export default function Calendar({ setSelectedDays }: CalendarProps) {
     useEffect(() => {
         setSelectedDays([calendar[startIdx ?? 0], calendar[endIdx ?? calendar.length - 1]]);
     }, [startIdx, endIdx, calendar, setSelectedDays])
-
 
 
     return (<section aria-labelledby="filtered-by-date">

@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import styles from "@/app/header.module.css"
-import { TagsProps } from '../type'
-
+import { TagsProps } from "@/app/type"
 
 export default function Tags({ activePath, city }: TagsProps) {
     return (

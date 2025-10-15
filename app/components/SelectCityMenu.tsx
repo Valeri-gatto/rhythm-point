@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import styles from "@/app/header.module.css"
 import Close from "@/public/icons/close_dark_bg.svg"
 import { SelectCityMenuProps } from "@/app/type"
-import { cities, getRussianCity, sortedCities } from '../data/cities'
+import { cities, getRussianCity, sortedCities } from "@/app/data/cities"
 
 function filterCities(searchText: string): string[] {
     if (!searchText) {

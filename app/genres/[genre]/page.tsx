@@ -1,12 +1,12 @@
 import Image from "next/image"
+import { cookies } from "next/headers"
 import styles from "@/app/genres/aboutGenre.module.css"
+import { defaultCity } from "@/app/data/cities"
 import { genre_page_info } from "@/app/data/genres"
 import GenreHistory from "@/app/components/GenreHistory"
 import Albums from "@/app/components/Albums"
 import Hits from "@/app/components/Hits"
 import EventsCarousel from "@/app/components/EventsCarousel"
-import { cookies } from "next/headers"
-import { defaultCity } from "@/app/data/cities"
 
 export default async function AboutGenrePage() {
     // only page for "pop" genre was included in the design

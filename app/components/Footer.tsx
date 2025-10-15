@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { FooterStructure } from "@/app/type"
 import styles from "@/app/footer.module.css"
 import Logo from "@/public/icons/logo.svg"
 import Vk from "@/public/icons/social/vk.svg"
@@ -12,9 +13,6 @@ import Phone from "@/public/icons/contacts/phone.svg"
 import Mail from "@/public/icons/contacts/mail.svg"
 import Navigation from "@/public/icons/contacts/navigation.svg"
 import { useWindowSize } from "@/app/contexts/SizeContext"
-import { FooterStructure } from "@/app/type"
-
-
 
 export default function Footer() {
     const [shownFooter, setShownFooter] = useState(0);

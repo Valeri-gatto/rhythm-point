@@ -3,14 +3,13 @@
 import { setCookie } from "cookies-next"
 import { createRef, useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
+import { getRussianCity } from "@/app/data/cities"
 import styles from "@/app/header.module.css"
 import Place from "@/public/icons/place.svg"
 import NavBar from "@/app/components/NavBar"
 import Tags from "@/app/components/Tags"
 import ConfirmCityMenu from "@/app/components/ConfirmCityMenu"
 import SelectCityMenu from "@/app/components/SelectCityMenu"
-import { getRussianCity } from '../data/cities'
-
 
 export default function Header({ city: cityInit, cityConfirmed: cityConfirmedInit }: { city: string, cityConfirmed: boolean }) {
     const router = useRouter();
@@ -24,7 +23,6 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
     useEffect(() => {
         setRusCity(getRussianCity(city))
     }, [city])
-
 
     function handleUserSelection(newCity: string | null) {
         setShowBurgerMenu(false);
@@ -62,7 +60,6 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
         });
     }
 
-
     const btnEl = createRef<HTMLButtonElement>();
     const tags = <Tags city={city} activePath={pathname} />;
     const locationBtn = <div className={styles["location-btn-container"]}>
@@ -76,7 +73,6 @@ export default function Header({ city: cityInit, cityConfirmed: cityConfirmedIni
         {!cityConfirmed && <ConfirmCityMenu city={city} change={changeCity} confirm={() => { handleUserSelection(city) }} />}
         {shownSelectCityMenu && <SelectCityMenu city={city} setSelected={handleUserSelection} btnRef={btnEl} />}
     </>
-
 
     return <header className={styles.header}>
         <NavBar tags={tags} locationBtn={locationBtn} subHeaderMenus={subHeaderMenus} showBurgerMenu={showBurgerMenu} setShowBurgerMenu={setShowBurgerMenu} />

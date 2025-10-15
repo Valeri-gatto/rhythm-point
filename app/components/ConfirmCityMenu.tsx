@@ -1,7 +1,7 @@
 import styles from "@/app/header.module.css"
-import { ConfirmCityMenuProps } from "../type"
+import { ConfirmCityMenuProps } from "@/app/type"
 import Button from "@/app/components/Button"
-import { getRussianCity } from "../data/cities";
+import { getRussianCity } from "@/app/data/cities"
 
 export default function ConfirmCityMenu({ city, change, confirm }: ConfirmCityMenuProps) {
     const rusCity = getRussianCity(city);

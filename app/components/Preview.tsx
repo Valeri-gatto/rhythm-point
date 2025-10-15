@@ -1,5 +1,5 @@
-import styles from "@/app/home.module.css"
 import Image from "next/image"
+import styles from "@/app/home.module.css"
 import img1 from "@/public/img/preview/prev_img1.png"
 import img2 from "@/public/img/preview/prev_img2.png"
 import img3 from "@/public/img/preview/prev_img3.png"

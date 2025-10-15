@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import { useParams } from "next/navigation"
 import { AllRusEvents, AllRusGenres, EventInfo } from "@/app/type"
 import { events_rus_type, genres_rus_list } from "@/app/data/genres"
 import { events } from "@/app/data/events"
@@ -12,7 +13,6 @@ import melody from "@/public/img/test/melody.png"
 import EventCard from "@/app/components/EventCard"
 import Calendar from "@/app/components/Calendar"
 import { getRussianCity } from "@/app/data/cities"
-import { useParams } from "next/navigation"
 
 function timeInRange(d: number, range: [Date, Date]): boolean {
     d *= 1000

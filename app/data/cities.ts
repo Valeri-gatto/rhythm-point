@@ -1,4 +1,4 @@
-import { CitiesProps, LatLong } from "@/app/type";
+import { CitiesProps, LatLong } from "@/app/type"
 
 export const defaultCity = "moscow";
 

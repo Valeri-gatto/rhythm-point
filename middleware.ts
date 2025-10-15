@@ -1,5 +1,5 @@
 import { MiddlewareConfig, NextRequest, NextResponse } from "next/server";
-import { closest_city, defaultCity, getRussianCity } from "./app/data/cities";
+import { closest_city, defaultCity, getRussianCity } from "@/app/data/cities";
 import { notFound } from "next/navigation";
 
 import { getClientIp } from "request-ip";

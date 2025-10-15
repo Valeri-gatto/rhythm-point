@@ -31,7 +31,7 @@ import guitar from "@/public/img/instruments/guitar.png"
 import piano from "@/public/img/instruments/piano.png"
 import banjo from "@/public/img/instruments/banjo.png"
 import dj_console from "@/public/img/instruments/dj_console.png"
-import { AllRusEvents, AllRusGenres, GenreButton, GenrePageInfo } from "@/app/type";
+import { AllRusEvents, AllRusGenres, GenreButton, GenrePageInfo } from "@/app/type"
 
 export const genres_list = ["pop", "rock", "hiphop", "jazz", "folk", "classical", "blues", "techno"];
 export const genres_rus_list: AllRusGenres[] = ["Поп", "Рок", "Хип-хоп", "Джаз", "Фолк", "Классика", "Блюз", "Техно"];

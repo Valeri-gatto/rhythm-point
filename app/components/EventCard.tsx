@@ -1,9 +1,9 @@
 'use client'
 
 import Link from "next/link"
-import styles from "@/app/cities/[city]/events/events.module.css"
-import { EventCardProps } from "@/app/type"
 import Image from "next/image"
+import { EventCardProps } from "@/app/type"
+import styles from "@/app/cities/[city]/events/events.module.css"
 import Button from "@/app/components/Button"
 
 export default function EventCard({ info, city }: EventCardProps) {

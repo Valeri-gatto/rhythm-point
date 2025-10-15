@@ -1,4 +1,4 @@
-import { EventInfo } from "../type";
+import { EventInfo } from "@/app/type"
 import Ev1 from "@/public/img/events/event1.png"
 import Ev2 from "@/public/img/events/event2.png"
 import Ev3 from "@/public/img/events/event3.2.png"

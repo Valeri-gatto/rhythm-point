@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
+import { cookies } from "next/headers"
+import "@/app/globals.css"
 import Image from "next/image"
-import "./globals.css"
 import localFont from "next/font/local"
 import backImg from "@/public/img/background/background.png"
 import styles from "@/app/home.module.css"
 import Header from "@/app/components/Header"
 import Footer from "@/app/components/Footer"
-import { cookies } from "next/headers"
 
 export const metadata: Metadata = {
   title: "Music",

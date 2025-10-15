@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect } from 'react'
+import { NavBarProps } from "@/app/type"
 import styles from "@/app/header.module.css"
 import Logo from "@/public/icons/logo.svg"
 import Burger from "@/public/icons/burger.svg"
 import { useWindowSize } from "@/app/contexts/SizeContext"
-import { NavBarProps } from "@/app/type"
 
 export default function NavBar({ tags, locationBtn, subHeaderMenus, showBurgerMenu, setShowBurgerMenu }: NavBarProps) {
     const size = useWindowSize();

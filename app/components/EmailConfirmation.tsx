@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useInformation } from "@/providers/purchase-provider"
 import styles from "@/app/cities/[city]/events/buying.module.css"
 import { DataState, EmailCode, UIState } from "@/app/type"
-import { codeCheck } from "../action"
+import { codeCheck } from "@/app/action"
 
 function splitCode(code: string): EmailCode {
     const length = 6;

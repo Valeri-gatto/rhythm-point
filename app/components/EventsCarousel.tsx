@@ -6,7 +6,7 @@ import Slider from "@/public/icons/slider.svg"
 import { EventsCarouselProps } from "@/app/type"
 import { events } from "@/app/data/events"
 import EventCard from "@/app/components/EventCard"
-import { getRussianCity } from "../data/cities"
+import { getRussianCity } from "@/app/data/cities"
 
 export default function EventsCarousel({ genre, city }: EventsCarouselProps) {
     const rusCity = getRussianCity(city);
