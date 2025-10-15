@@ -1,6 +1,6 @@
-import { StaticImageData } from "next/image"
-import { JSX, ReactElement, ReactNode } from "react"
-import { Value } from 'react-phone-number-input'
+import { StaticImageData } from "next/image";
+import { JSX, ReactElement, ReactNode } from "react";
+import { Value } from "react-phone-number-input";
 
 export type EventInfo = {
     id: string,
@@ -163,19 +163,19 @@ export type PurchaseInformation = {
 }
 
 export type Actions = {
-    type: 'seatClicked',
+    type: "seatClicked",
     seat: string,
     price: number,
 } | {
-    type: 'nextStep' | 'prevStep' | 'restart',
+    type: "nextStep" | "prevStep" | "restart",
 } | {
-    type: 'addContactInfo',
+    type: "addContactInfo",
     info: SignUpFormState,
 } | {
-    type: 'addEmailCode',
+    type: "addEmailCode",
     code: string,
 } | {
-    type: 'addCard',
+    type: "addCard",
     card: string,
 }
 
@@ -221,6 +221,6 @@ export type EventCardProps = {
     info: EventInfo,
 }
 
-export type UIState = 'inactive' | 'active' | 'disabled';
-export type DataState = 'editing' | 'validating' | 'invalid' | 'valid';
+export type UIState = "inactive" | "active" | "disabled";
+export type DataState = "editing" | "validating" | "invalid" | "valid";
 export type EmailCode = string[];

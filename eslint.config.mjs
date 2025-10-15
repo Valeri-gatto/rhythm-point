@@ -1,10 +1,10 @@
-import { dirname } from "path"
-import { fileURLToPath } from "url"
-import { FlatCompat } from "@eslint/eslintrc"
-import js from "@eslint/js"
-import globals from "globals"
-import tseslint from "typescript-eslint"
-import { defineConfig } from "eslint/config"
+import { dirname } from "path";
+import { fileURLToPath } from "url";
+import { FlatCompat } from "@eslint/eslintrc";
+import js from "@eslint/js";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -13,17 +13,21 @@ const compat = new FlatCompat({
 });
 
 export default defineConfig([
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  globalIgnores(["!next/"]),
   {
     ignores:
       [
         ".next/**",
         ".env",
-        "node_modules",
+        "node_modules/**",
         "public/**",
         "next.config.js",
-        "postcss.config.js"
-      ]
+        "postcss.config.js",
+        "out/**",
+        "build/**",
+        "next-env.d.ts",
+      ],
   },
   {
     languageOptions: { globals: { ...globals.browser, ...globals.node } }
@@ -49,67 +53,4 @@ export default defineConfig([
 
   js.configs.recommended,
   tseslint.configs.recommended,
-])
-
-
-// import { defineConfig } from "eslint/config";
-// import js from "@eslint/js";
-// import next from "@next/eslint-plugin-next"
-
-// import { FlatCompat } from '@eslint/eslintrc'
-
-// const compat = new FlatCompat({
-//   baseDirectory: import.meta.dirname,
-// })
-
-// export default defineConfig([
-//   ...compat.extends('next/core-web-vitals', 'next/typescript'),
-//   {
-//     files: ["**/*.ts", "**/*.js"], plugins: { js }, extends: ["js/recommended"],
-//     plugins: { next },
-//     ignores: [
-//       "node_modules/**",
-//       ".next/**",
-//       "out/**",
-//       "build/**",
-//       "next-env.d.ts",
-//     ],
-//     // extends: ["next/core-web-vitals", "next/typescript"]
-//   },
-//   {
-//     rules: {
-//       "no-unused-vars": "warn",
-//       "no-undef": "warn",
-//     },
-//   },
-// ]);
-
-
-
-
-// import cssLint from "eslint-plugin-css-modules"
-
-// const eslintConfig = [
-//   ...compat.extends("next/core-web-vitals", "next/typescript", "plugin:css-modules/recommended"),
-//   // cssLint:
-//   // {
-//   //   "plugins": [
-//   //     "css-modules"
-//   //   ],
-//   //   "extends": [
-//   //     "plugin:css-modules/recommended"
-//   //   ]
-//   // },
-//   {
-//     ignores: [
-//       "node_modules/**",
-//       ".next/**",
-//       "out/**",
-//       "build/**",
-//       "next-env.d.ts",
-//     ],
-//   },
-
-// ];
-
-// export default eslintConfig;
+]);

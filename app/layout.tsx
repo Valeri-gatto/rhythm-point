@@ -1,12 +1,12 @@
-import type { Metadata } from "next"
-import { cookies } from "next/headers"
-import "@/app/globals.css"
-import Image from "next/image"
-import localFont from "next/font/local"
-import backImg from "@/public/img/background/background.png"
-import styles from "@/app/home.module.css"
-import Header from "@/app/components/Header"
-import Footer from "@/app/components/Footer"
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import "@/app/globals.css";
+import Image from "next/image";
+import localFont from "next/font/local";
+import backImg from "@/public/img/background/background.png";
+import styles from "@/app/home.module.css";
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
   title: "Music",
@@ -17,7 +17,7 @@ const font_south = localFont({
   src: "../public/fonts/South/South.woff",
   variable: "--font-south",
   preload: true
-})
+});
 
 const font_vela = localFont({
   src: [
@@ -34,7 +34,7 @@ const font_vela = localFont({
       weight: "300",
     },
   ]
-})
+});
 
 export default async function RootLayout({
   children,

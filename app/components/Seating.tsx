@@ -1,70 +1,70 @@
-import styles from "@/app/cities/[city]/events/buying.module.css"
-import { groupSeatsByRow, seatsData } from "@/app/data/seating"
-import Close from "@/public/icons/group.svg"
-import { useInformation } from "@/providers/purchase-provider"
-import Seat from "@/app/components/Seat"
+import styles from "@/app/cities/[city]/events/buying.module.css";
+import { groupSeatsByRow, seatsData } from "@/app/data/seating";
+import Close from "@/public/icons/group.svg";
+import { useInformation } from "@/providers/purchase-provider";
+import Seat from "@/app/components/Seat";
 
 export default function Seating() {
-    const hallData = seatsData;
-    const [{ seats, totalPrice }, dispatch] = useInformation();
-    const groupedSeats = groupSeatsByRow(hallData.seats);
+  const hallData = seatsData;
+  const [{ seats, totalPrice }, dispatch] = useInformation();
+  const groupedSeats = groupSeatsByRow(hallData.seats);
 
-    function handleSeatClick(seatId: string, price: number) {
-        if (hallData.seats[seatId]?.isOccupied) {
-            return
-        }
-        dispatch({
-            type: 'seatClicked',
-            seat: seatId,
-            price,
-        })
-    };
+  function handleSeatClick(seatId: string, price: number) {
+    if (hallData.seats[seatId]?.isOccupied) {
+      return;
+    }
+    dispatch({
+      type: "seatClicked",
+      seat: seatId,
+      price,
+    });
+  };
 
-    return (
-        <div className="flex flex-column">
-            <div className={`${styles.scene} flex-column`}>
-                <div className={`${styles["prices-container"]} flex`}>
-                    {Object.values(hallData.sectors).map((sector, idx) => <div className={`${styles.price} flex-sb`} key={idx}>
-                        <span className={styles["price-color"]} style={{ backgroundColor: `${sector.color}` }}></span>
-                        <span>{new Intl.NumberFormat("ru-RU").format(sector.price)}</span></div>)}
-                </div>
+  return (
+    <div className="flex flex-column">
+      <div className={`${styles.scene} flex-column`}>
+        <div className={`${styles["prices-container"]} flex`}>
+          {Object.values(hallData.sectors).map((sector, idx) => <div className={`${styles.price} flex-sb`} key={idx}>
+            <span className={styles["price-color"]} style={{ backgroundColor: `${sector.color}` }}></span>
+            <span>{new Intl.NumberFormat("ru-RU").format(sector.price)}</span></div>)}
+        </div>
 
-                <div className={styles.seats}>
-                    <p>Сцена</p>
-                    {groupedSeats.map((row, rowNumber) => (
-                        <div key={rowNumber} className={styles["seats-row"]}>
-                            <p>{rowNumber}</p>
-                            <br />
-                            {row.map(seatId => {
-                                const seat = hallData.seats[seatId];
-                                const sector = hallData.sectors[seat.sector]
-                                return <Seat key={seatId} sector={sector} seat={seat} isSelected={seats.includes(seatId)} onSeatClick={() => handleSeatClick(seatId, sector.price)} />
-                            })}
-                            <br />
-                            <p>{rowNumber}</p>
-                        </div>
-                    ))
-                    }
-                </div>
+        <div className={styles.seats}>
+          <p>Сцена</p>
+          {groupedSeats.map((row, rowNumber) => (
+            <div key={rowNumber} className={styles["seats-row"]}>
+              <p>{rowNumber}</p>
+              <br />
+              {row.map(seatId => {
+                const seat = hallData.seats[seatId];
+                const sector = hallData.sectors[seat.sector];
+                return <Seat key={seatId} sector={sector} seat={seat} isSelected={seats.includes(seatId)} onSeatClick={() => handleSeatClick(seatId, sector.price)} />;
+              })}
+              <br />
+              <p>{rowNumber}</p>
             </div>
-            <div className="flex-sb gap-s">
-                <div className={styles["selected-seats-container"]}>
-                    {seats.map((seatId, idx) => {
-                        const seat = hallData.seats[seatId];
-                        const price = hallData.sectors[seat.sector].price;
-                        return <div key={idx} className={`${styles["selected-seats"]} flex-sb`}>
-                            <div className={`${styles["selected-seats-info"]} flex-column`}>
-                                <p className={styles.place}>{seat.row} ряд, {seat.seat_number} место</p>
-                                <p>{new Intl.NumberFormat("ru-RU").format(price)} ₽</p>
-                            </div>
-                            <Close className={styles["icon-close"]} onClick={() => handleSeatClick(seatId, price)} />
-                        </div>;
-                    })}
-                </div>
-                <div className={styles["seats-common"]}>
-                    {seats.length > 0 && <p>Выбрано билетов: <span className="bold">{seats.length} <br /> {new Intl.NumberFormat("ru-RU").format(totalPrice)}</span>₽</p>}
-                </div>
-            </div>
-        </div >
-    )
+          ))
+          }
+        </div>
+      </div>
+      <div className="flex-sb gap-s">
+        <div className={styles["selected-seats-container"]}>
+          {seats.map((seatId, idx) => {
+            const seat = hallData.seats[seatId];
+            const price = hallData.sectors[seat.sector].price;
+            return <div key={idx} className={`${styles["selected-seats"]} flex-sb`}>
+              <div className={`${styles["selected-seats-info"]} flex-column`}>
+                <p className={styles.place}>{seat.row} ряд, {seat.seat_number} место</p>
+                <p>{new Intl.NumberFormat("ru-RU").format(price)} ₽</p>
+              </div>
+              <Close className={styles["icon-close"]} onClick={() => handleSeatClick(seatId, price)} />
+            </div>;
+          })}
+        </div>
+        <div className={styles["seats-common"]}>
+          {seats.length > 0 && <p>Выбрано билетов: <span className="bold">{seats.length} <br /> {new Intl.NumberFormat("ru-RU").format(totalPrice)}</span>₽</p>}
+        </div>
+      </div>
+    </div >
+  );
 }
